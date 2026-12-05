@@ -215,9 +215,52 @@ footer{border-top:1px solid var(--b);background:rgba(4,4,4,.65);}
   .nav-links{display:none;}
   .footer-disclaimer{text-align:left;}
 }
+
+/* ═══ GOLD CARD ═══ */
+.price-card.gold{background:rgba(255,255,255,.034);border-color:rgba(255,255,255,.14);box-shadow:0 0 80px rgba(255,255,255,.05);}
+.price-card.gold::before{content:'';position:absolute;top:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,rgba(255,255,255,.45) 50%,transparent);}
+.price-badge.crown{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);color:rgba(255,255,255,.85);}
+.price-btn.gold-btn{background:#fff;color:#060606;border:none;font-weight:700;}
+.price-btn.gold-btn:hover{background:rgba(255,255,255,.88);}
+.pf-lock{color:rgba(255,255,255,.18)!important;font-size:10px;}
+.pf-locked{color:rgba(255,255,255,.22);text-decoration:line-through;text-decoration-color:rgba(255,255,255,.12);}
+
+/* ═══ LIFETIME MODAL ═══ */
+.lf-overlay{position:fixed;inset:0;background:rgba(0,0,0,.72);backdrop-filter:blur(6px);z-index:9000;display:none;align-items:center;justify-content:center;}
+.lf-overlay.open{display:flex;}
+.lf-modal{background:#0d0d0d;border:1px solid rgba(255,255,255,.12);border-radius:20px;padding:40px 36px 36px;max-width:400px;width:90%;position:relative;box-shadow:0 0 120px rgba(0,0,0,.8);}
+.lf-modal::before{content:'';position:absolute;top:0;left:0;right:0;height:1px;border-radius:20px 20px 0 0;background:linear-gradient(90deg,transparent,rgba(255,255,255,.35) 50%,transparent);}
+.lf-close{position:absolute;top:16px;right:18px;background:none;border:none;color:rgba(255,255,255,.35);font-size:20px;cursor:pointer;line-height:1;padding:4px;}
+.lf-close:hover{color:#fff;}
+.lf-title{font-size:18px;font-weight:800;color:#fff;margin-bottom:6px;letter-spacing:-.01em;}
+.lf-sub{font-size:13px;color:var(--t2);margin-bottom:28px;line-height:1.5;}
+.lf-opt{display:block;width:100%;padding:16px 20px;border-radius:12px;border:1px solid rgba(255,255,255,.10);background:var(--s);color:#fff;text-decoration:none;font-size:14px;font-weight:600;text-align:center;transition:background .15s,border-color .15s;margin-bottom:12px;cursor:pointer;}
+.lf-opt:hover{background:var(--sh);border-color:rgba(255,255,255,.22);}
+.lf-opt.primary{background:#fff;color:#060606;border-color:transparent;}
+.lf-opt.primary:hover{background:rgba(255,255,255,.88);}
+.lf-opt-label{font-size:11px;font-weight:500;color:var(--t3);display:block;margin-top:3px;}
+.lf-or{text-align:center;font-size:11px;color:var(--t3);margin-bottom:12px;letter-spacing:.06em;}
 </style>
 </head>
 <body>
+
+<!-- LIFETIME MODAL -->
+<div class="lf-overlay" id="lifetime-modal" onclick="if(event.target===this)this.classList.remove('open')">
+  <div class="lf-modal">
+    <button class="lf-close" onclick="document.getElementById('lifetime-modal').classList.remove('open')">✕</button>
+    <div class="lf-title">👑 Lifetime — 85€</div>
+    <div class="lf-sub">Choisissez votre méthode de paiement pour accéder au plan Gold.</div>
+    <a href="https://immune-backend.onrender.com/checkout/stripe/lifetime" class="lf-opt primary" target="_blank" rel="noopener">
+      💳 Carte bancaire
+      <span class="lf-opt-label">Visa · Mastercard · via Stripe</span>
+    </a>
+    <div class="lf-or">— ou —</div>
+    <a href="https://immune-gg.mysellauth.com/product/immunegg-lifetime-cs2" class="lf-opt" target="_blank" rel="noopener">
+      ₿ Bitcoin · PayPal Family
+      <span class="lf-opt-label">via SellAuth · livraison instantanée</span>
+    </a>
+  </div>
+</div>
 
 <div class="orbs"><div class="orb o1"></div><div class="orb o2"></div></div>
 
@@ -441,7 +484,7 @@ const T = {
     badge:'Currently Undetected',
     h1:'Undetected.<br>Precise.<br>Premium.',
     sub:'A private cheat shop built for people who know the difference. Invite-only. No compromises.',
-    btn_access:'Get Access',btn_discord:'Join Discord',
+    btn_access:'Get Access',btn_discord:'Join Discord',btn_lifetime:'👑 Get Gold',
     note:'🔥 Use code LAUNCH — 1st month discount · Crypto · Instant delivery',
     s_feat_label:'What we offer',
     s_feat_title:'Every feature.<br>Built to win.',
@@ -476,9 +519,21 @@ const T = {
       {num:'03',icon:'◉',name:'Pick a profile and play',desc:'Launch the loader, select your Behavioral Profile — Casual for ranked, Rage when it\'s time. Config Git snapshots your settings automatically.'},
     ],
     pricing:[
-      {tier:'Monthly',amount:'15',currency:'€',period:'per month',badge:null,features:['All features included','Instant access','All updates','Discord support'],accent:false},
-      {tier:'Quarterly',amount:'35',currency:'€',period:'per 3 months — save €10',badge:'Popular',features:['All features included','Instant access','All updates','Priority support'],accent:true},
-      {tier:'Lifetime',amount:'89',currency:'€',period:'one-time · limited slots',badge:null,features:['All features included','Lifetime updates','Priority support','10 slots max'],accent:false},
+      {tier:'Monthly',amount:'15',currency:'€',period:'per month',badge:null,accent:false,
+       features:[
+         {text:'Core features included'},{text:'Instant access'},{text:'All updates'},
+         {text:'Priority support',locked:true},{text:'Behavioral Profiles',locked:true},{text:'Beta access',locked:true},
+       ]},
+      {tier:'Quarterly',amount:'35',currency:'€',period:'per 3 months — save €10',badge:'Popular',accent:true,
+       features:[
+         {text:'All features included'},{text:'Instant access'},{text:'All updates'},
+         {text:'Priority support'},{text:'Behavioral Profiles'},
+       ]},
+      {tier:'Lifetime',amount:'85',currency:'€',period:'one-time · 10 slots max',badge:'👑 GOLD',accent:false,gold:true,
+       features:[
+         {text:'All features included'},{text:'Lifetime updates'},{text:'VIP support — private channel'},
+         {text:'Beta early access'},{text:'Gold Discord role'},{text:'Priority HWID reset'},
+       ]},
     ],
     faq:[
       {q:'Is IMMUNE.GG undetected?',a:'Yes. We\'ve been undetected for 156 days. We update within 24 hours of any detection risk and notify all users immediately via Discord.'},
@@ -493,7 +548,7 @@ const T = {
     badge:'Actuellement Indétecté',
     h1:'Indétectable.<br>Précis.<br>Premium.',
     sub:'Un shop de cheats privé pour ceux qui savent faire la différence. Places limitées. Zéro compromis.',
-    btn_access:'Obtenir l\'Accès',btn_discord:'Rejoindre Discord',
+    btn_access:'Obtenir l\'Accès',btn_discord:'Rejoindre Discord',btn_lifetime:'👑 Obtenir Gold',
     note:'Max 50 utilisateurs par produit · Paiement crypto · Livraison instantanée',
     s_feat_label:'Ce qu\'on propose',
     s_feat_title:'Chaque feature.<br>Construit pour gagner.',
@@ -528,9 +583,21 @@ const T = {
       {num:'03',icon:'◉',name:'Choisis un profil et joue',desc:'Lance le loader, sélectionne ton Profil Comportemental — Casual en ranked, Rage quand c\'est l\'heure. Config Git snapshote tes settings automatiquement.'},
     ],
     pricing:[
-      {tier:'Mensuel',amount:'15',currency:'€',period:'par mois',badge:null,features:['Toutes les features','Accès immédiat','Toutes les mises à jour','Support Discord'],accent:false},
-      {tier:'Trimestriel',amount:'35',currency:'€',period:'par 3 mois — économise 10€',badge:'Populaire',features:['Toutes les features','Accès immédiat','Toutes les mises à jour','Support prioritaire'],accent:true},
-      {tier:'À Vie',amount:'89',currency:'€',period:'unique · slots limités',badge:null,features:['Toutes les features','Mises à jour à vie','Support prioritaire','Max 10 slots'],accent:false},
+      {tier:'Mensuel',amount:'15',currency:'€',period:'par mois',badge:null,accent:false,
+       features:[
+         {text:'Features de base incluses'},{text:'Accès immédiat'},{text:'Mises à jour incluses'},
+         {text:'Support prioritaire',locked:true},{text:'Profils comportementaux',locked:true},{text:'Accès bêta',locked:true},
+       ]},
+      {tier:'Trimestriel',amount:'35',currency:'€',period:'par 3 mois — économise 10€',badge:'Populaire',accent:true,
+       features:[
+         {text:'Toutes les features'},{text:'Accès immédiat'},{text:'Toutes les mises à jour'},
+         {text:'Support prioritaire'},{text:'Profils comportementaux'},
+       ]},
+      {tier:'À Vie',amount:'85',currency:'€',period:'unique · 10 slots max',badge:'👑 GOLD',accent:false,gold:true,
+       features:[
+         {text:'Toutes les features'},{text:'Mises à jour à vie'},{text:'Support VIP — canal privé'},
+         {text:'Accès bêta en avant-première'},{text:'Rôle Gold Discord'},{text:'Reset HWID prioritaire'},
+       ]},
     ],
     faq:[
       {q:'IMMUNE.GG est indétecté ?',a:'Oui. On est indétecté depuis 156 jours. On met à jour en moins de 24h à tout risque de détection et on notifie tous les users immédiatement via Discord.'},
@@ -545,7 +612,7 @@ const T = {
     badge:'Actualmente No Detectado',
     h1:'No Detectado.<br>Preciso.<br>Premium.',
     sub:'Una tienda privada de cheats para los que saben la diferencia. Plazas limitadas. Sin compromisos.',
-    btn_access:'Obtener Acceso',btn_discord:'Unirse a Discord',
+    btn_access:'Obtener Acceso',btn_discord:'Unirse a Discord',btn_lifetime:'👑 Obtener Gold',
     note:'Máx 50 usuarios por producto · Pagos crypto · Entrega instantánea',
     s_feat_label:'Lo que ofrecemos',
     s_feat_title:'Cada función.<br>Construido para ganar.',
@@ -580,9 +647,21 @@ const T = {
       {num:'03',icon:'◉',name:'Elige un perfil y juega',desc:'Lanza el loader, selecciona tu Perfil de Comportamiento — Casual en ranked, Rage cuando toca. Config Git guarda tu config automáticamente.'},
     ],
     pricing:[
-      {tier:'Mensual',amount:'15',currency:'€',period:'por mes',badge:null,features:['Todas las funciones','Acceso instantáneo','Todas las actualizaciones','Soporte Discord'],accent:false},
-      {tier:'Trimestral',amount:'35',currency:'€',period:'por 3 meses — ahorra €10',badge:'Popular',features:['Todas las funciones','Acceso instantáneo','Todas las actualizaciones','Soporte prioritario'],accent:true},
-      {tier:'De Por Vida',amount:'89',currency:'€',period:'único · slots limitados',badge:null,features:['Todas las funciones','Actualizaciones de por vida','Soporte prioritario','Máx 10 slots'],accent:false},
+      {tier:'Mensual',amount:'15',currency:'€',period:'por mes',badge:null,accent:false,
+       features:[
+         {text:'Funciones básicas incluidas'},{text:'Acceso instantáneo'},{text:'Todas las actualizaciones'},
+         {text:'Soporte prioritario',locked:true},{text:'Perfiles de Comportamiento',locked:true},{text:'Acceso beta',locked:true},
+       ]},
+      {tier:'Trimestral',amount:'35',currency:'€',period:'por 3 meses — ahorra €10',badge:'Popular',accent:true,
+       features:[
+         {text:'Todas las funciones'},{text:'Acceso instantáneo'},{text:'Todas las actualizaciones'},
+         {text:'Soporte prioritario'},{text:'Perfiles de Comportamiento'},
+       ]},
+      {tier:'De Por Vida',amount:'85',currency:'€',period:'único · 10 slots máx',badge:'👑 GOLD',accent:false,gold:true,
+       features:[
+         {text:'Todas las funciones'},{text:'Actualizaciones de por vida'},{text:'Soporte VIP — canal privado'},
+         {text:'Acceso beta anticipado'},{text:'Rol Gold Discord'},{text:'Reset HWID prioritario'},
+       ]},
     ],
     faq:[
       {q:'¿IMMUNE.GG no es detectado?',a:'Sí. Llevamos 156 días sin ser detectados. Actualizamos en 24h ante cualquier riesgo de detección y notificamos a todos los usuarios vía Discord.'},
@@ -597,7 +676,7 @@ const T = {
     badge:'Aktuell Undetected',
     h1:'Undetected.<br>Präzise.<br>Premium.',
     sub:'Ein privater Cheat-Shop für die, die den Unterschied kennen. Limitierte Plätze. Keine Kompromisse.',
-    btn_access:'Zugang erhalten',btn_discord:'Discord beitreten',
+    btn_access:'Zugang erhalten',btn_discord:'Discord beitreten',btn_lifetime:'👑 Gold holen',
     note:'Max 50 Nutzer pro Produkt · Krypto-Zahlung · Sofortzugang',
     s_feat_label:'Was wir bieten',
     s_feat_title:'Jedes Feature.<br>Gebaut um zu gewinnen.',
@@ -632,9 +711,21 @@ const T = {
       {num:'03',icon:'◉',name:'Profil wählen und spielen',desc:'Starte den Loader, wähle dein Verhaltensprofil — Casual für Ranked, Rage wenn es Zeit ist. Config Git speichert alles automatisch.'},
     ],
     pricing:[
-      {tier:'Monatlich',amount:'15',currency:'€',period:'pro Monat',badge:null,features:['Alle Features','Sofortzugang','Alle Updates','Discord-Support'],accent:false},
-      {tier:'Quartalsweise',amount:'35',currency:'€',period:'pro 3 Monate — spare €10',badge:'Beliebt',features:['Alle Features','Sofortzugang','Alle Updates','Prioritäts-Support'],accent:true},
-      {tier:'Lifetime',amount:'89',currency:'€',period:'einmalig · limitierte Slots',badge:null,features:['Alle Features','Lifetime-Updates','Prioritäts-Support','Max 10 Slots'],accent:false},
+      {tier:'Monatlich',amount:'15',currency:'€',period:'pro Monat',badge:null,accent:false,
+       features:[
+         {text:'Basis-Features inklusive'},{text:'Sofortzugang'},{text:'Alle Updates'},
+         {text:'Prioritäts-Support',locked:true},{text:'Verhaltensprofile',locked:true},{text:'Beta-Zugang',locked:true},
+       ]},
+      {tier:'Quartalsweise',amount:'35',currency:'€',period:'pro 3 Monate — spare €10',badge:'Beliebt',accent:true,
+       features:[
+         {text:'Alle Features'},{text:'Sofortzugang'},{text:'Alle Updates'},
+         {text:'Prioritäts-Support'},{text:'Verhaltensprofile'},
+       ]},
+      {tier:'Lifetime',amount:'85',currency:'€',period:'einmalig · 10 Slots max',badge:'👑 GOLD',accent:false,gold:true,
+       features:[
+         {text:'Alle Features'},{text:'Lifetime-Updates'},{text:'VIP-Support — privater Kanal'},
+         {text:'Frühzeitiger Beta-Zugang'},{text:'Gold-Discord-Rolle'},{text:'Prioritäts-HWID-Reset'},
+       ]},
     ],
     faq:[
       {q:'Ist IMMUNE.GG undetected?',a:'Ja. Wir sind seit 156 Tagen undetected. Wir updaten innerhalb von 24 Stunden bei jedem Erkennungsrisiko und benachrichtigen alle User sofort via Discord.'},
@@ -706,16 +797,25 @@ function renderPricing(t){
   const grid = document.getElementById('price-grid');
   const urls = selectedGame.products || ['#','#','#'];
   grid.innerHTML = t.pricing.map((p,i)=>`
-    <div class="price-card${p.accent?' featured':''} reveal">
-      ${p.badge?`<div class="price-badge">${p.badge}</div>`:''}
+    <div class="price-card${p.accent?' featured':''}${p.gold?' gold':''} reveal">
+      ${p.badge?`<div class="price-badge${p.gold?' crown':''}">${p.badge}</div>`:''}
       <div class="price-tier">${p.tier}</div>
       <div class="price-amount"><span class="price-currency">${p.currency}</span>${p.amount}</div>
       <div class="price-period">${p.period}</div>
       <div class="price-divider"></div>
       <div class="price-features">
-        ${p.features.map(f=>`<div class="pf"><div class="pf-check">✓</div>${f}</div>`).join('')}
+        ${p.features.map(f=>{
+          const isLocked = typeof f==='object'&&f.locked;
+          const text = typeof f==='object'?f.text:f;
+          return isLocked
+            ? `<div class="pf"><div class="pf-check pf-lock">🔒</div><span class="pf-locked">${text}</span></div>`
+            : `<div class="pf"><div class="pf-check">✓</div>${text}</div>`;
+        }).join('')}
       </div>
-      <a href="${urls[i]||'#'}" target="_blank" rel="noopener" class="price-btn ${p.accent?'accent':'muted'}">${t.btn_access}</a>
+      ${p.gold
+        ? `<button class="price-btn gold-btn" onclick="document.getElementById('lifetime-modal').classList.add('open')">${t.btn_lifetime||'👑 Get Gold'}</button>`
+        : `<a href="${urls[i]||'#'}" target="_blank" rel="noopener" class="price-btn ${p.accent?'accent':'muted'}">${t.btn_access}</a>`
+      }
     </div>
   `).join('');
 }
