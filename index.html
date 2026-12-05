@@ -1,0 +1,815 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>IMMUNE.GG</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+:root{
+  --bg:#060606;
+  --s:rgba(255,255,255,.026);
+  --sh:rgba(255,255,255,.042);
+  --b:rgba(255,255,255,.058);
+  --bh:rgba(255,255,255,.10);
+  --t1:rgba(255,255,255,.95);
+  --t2:rgba(185,185,185,.78);
+  --t3:rgba(100,100,100,.65);
+  --mono:'JetBrains Mono',monospace;
+}
+html{scroll-behavior:smooth;}
+body{font-family:'Inter',-apple-system,sans-serif;background:var(--bg);color:var(--t1);overflow-x:hidden;}
+
+/* ═══ ORB — subtle depth ═══ */
+.orbs{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden;}
+.orb{position:absolute;border-radius:50%;filter:blur(120px);pointer-events:none;}
+.o1{width:700px;height:700px;background:radial-gradient(circle,rgba(255,255,255,.028),transparent 65%);top:-200px;left:-150px;animation:fm1 24s ease-in-out infinite alternate;}
+.o2{width:600px;height:600px;background:radial-gradient(circle,rgba(255,255,255,.018),transparent 65%);bottom:-200px;right:-120px;animation:fm2 20s ease-in-out infinite alternate;}
+@keyframes fm1{to{transform:translate(50px,40px);}}
+@keyframes fm2{to{transform:translate(-40px,-50px);}}
+
+.wrap{position:relative;z-index:1;}
+
+/* ═══ NAV ═══ */
+nav{
+  position:fixed;top:0;left:0;right:0;z-index:100;
+  height:56px;display:flex;align-items:center;
+  padding:0 max(24px,calc((100vw - 1100px)/2));
+  background:rgba(6,6,6,.72);
+  backdrop-filter:blur(28px) saturate(140%);
+  -webkit-backdrop-filter:blur(28px) saturate(140%);
+  border-bottom:1px solid var(--b);
+}
+.nav-logo{font-size:13px;font-weight:800;letter-spacing:.20em;color:var(--t1);text-decoration:none;display:flex;align-items:center;gap:7px;}
+.nav-logo-dot{width:6px;height:6px;border-radius:50%;background:#fff;box-shadow:0 0 10px rgba(255,255,255,.45);}
+.nav-links{display:flex;align-items:center;margin-left:36px;flex:1;}
+.nav-links a{font-size:13px;font-weight:500;color:var(--t2);text-decoration:none;padding:5px 13px;border-radius:6px;transition:color .13s,background .13s;}
+.nav-links a:hover{color:var(--t1);background:var(--s);}
+.nav-right{margin-left:auto;display:flex;align-items:center;gap:10px;}
+.lang-sw{display:flex;gap:2px;}
+.lang-btn{padding:3px 7px;border-radius:4px;font-size:10px;font-weight:700;letter-spacing:.06em;border:none;background:transparent;color:var(--t3);cursor:pointer;transition:color .13s,background .13s;}
+.lang-btn:hover,.lang-btn.on{color:var(--t1);background:var(--s);}
+.nav-cta{padding:7px 16px;border-radius:7px;font-size:12px;font-weight:700;letter-spacing:.05em;border:1px solid var(--bh);background:transparent;color:var(--t1);cursor:pointer;text-decoration:none;transition:background .15s,transform .2s cubic-bezier(.34,1.56,.64,1);}
+.nav-cta:hover{background:var(--s);transform:translateY(-1px);}
+
+/* ═══ HERO ═══ */
+.hero{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:120px 24px 80px;max-width:1100px;margin:0 auto;}
+.hero-badge{display:inline-flex;align-items:center;gap:7px;padding:5px 14px;border-radius:999px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.10);font-size:11px;font-weight:600;letter-spacing:.05em;color:var(--t2);margin-bottom:28px;}
+.badge-dot{width:5px;height:5px;border-radius:50%;background:#fff;animation:blink 2.4s ease-in-out infinite;}
+@keyframes blink{0%,100%{opacity:1;}50%{opacity:.35;}}
+h1{font-size:clamp(50px,8.5vw,88px);font-weight:900;line-height:1.03;letter-spacing:-.025em;color:#fff;margin-bottom:22px;}
+.hero-sub{font-size:clamp(15px,2.2vw,18px);font-weight:400;color:var(--t2);max-width:500px;margin:0 auto 36px;line-height:1.65;}
+.hero-btns{display:flex;align-items:center;gap:10px;justify-content:center;flex-wrap:wrap;margin-bottom:14px;}
+.btn-primary{padding:12px 26px;border-radius:9px;font-size:14px;font-weight:700;letter-spacing:.04em;background:#fff;border:none;color:#000;cursor:pointer;text-decoration:none;box-shadow:0 0 36px rgba(255,255,255,.12),0 8px 24px rgba(0,0,0,.35);transition:transform .2s cubic-bezier(.34,1.56,.64,1),box-shadow .2s,opacity .15s;}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 0 56px rgba(255,255,255,.18),0 12px 32px rgba(0,0,0,.38);opacity:.92;}
+.btn-secondary{padding:12px 22px;border-radius:9px;font-size:14px;font-weight:600;background:var(--s);border:1px solid var(--b);color:var(--t2);cursor:pointer;text-decoration:none;transition:background .14s,color .14s,transform .2s cubic-bezier(.34,1.56,.64,1);}
+.btn-secondary:hover{background:var(--sh);color:var(--t1);transform:translateY(-2px);}
+.hero-note{font-size:12px;color:var(--t3);letter-spacing:.02em;}
+
+/* ═══ PREVIEW ═══ */
+.preview-wrap{margin:50px auto 0;width:100%;max-width:900px;position:relative;}
+.preview-glow{position:absolute;inset:-50px;background:radial-gradient(ellipse at 50% 50%,rgba(255,255,255,.045),transparent 70%);pointer-events:none;filter:blur(40px);}
+.preview-frame{position:relative;border-radius:17px;padding:1px;background:conic-gradient(from 215deg,rgba(255,255,255,.28),rgba(160,160,160,.14),rgba(255,255,255,.08),rgba(200,200,200,.18),rgba(255,255,255,.14),rgba(150,150,150,.10),rgba(255,255,255,.28));box-shadow:0 0 60px rgba(255,255,255,.04),0 32px 90px rgba(0,0,0,.70),0 80px 160px rgba(0,0,0,.55);}
+.preview-win{border-radius:16px;overflow:hidden;background:rgba(8,8,8,.90);backdrop-filter:blur(40px);}
+.pw-bar{height:34px;display:flex;align-items:center;padding:0 14px;gap:9px;background:rgba(4,4,4,.75);border-bottom:1px solid rgba(255,255,255,.040);}
+.pw-logo{font-size:10px;font-weight:800;letter-spacing:.18em;color:rgba(255,255,255,.80);}
+.pw-logo-dot{width:5px;height:5px;border-radius:50%;background:rgba(255,255,255,.75);}
+.pw-sp{flex:1;}
+.pw-ver{font-size:9px;font-family:var(--mono);color:rgba(255,255,255,.22);}
+.pw-ctrls{display:flex;gap:5px;}
+.pw-ctrl{width:10px;height:10px;border-radius:50%;}
+.pw-body{display:flex;height:320px;}
+.pw-side{width:106px;flex-shrink:0;background:rgba(4,4,4,.55);border-right:1px solid rgba(255,255,255,.036);padding:12px 8px;display:flex;flex-direction:column;gap:1px;}
+.pw-ni{padding:7px 10px;border-radius:7px;font-size:9.5px;font-weight:500;color:rgba(255,255,255,.28);cursor:default;}
+.pw-ni.on{color:rgba(255,255,255,.88);background:rgba(255,255,255,.055);border:1px solid rgba(255,255,255,.08);}
+.pw-ni.on::before{content:'';position:absolute;left:0;top:20%;bottom:20%;width:2px;background:linear-gradient(180deg,transparent,rgba(255,255,255,.75),transparent);border-radius:1px;}
+.pw-ni.on{position:relative;}
+.pw-sec{font-size:7.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:rgba(255,255,255,.18);padding:4px 10px 2px;}
+.pw-main{flex:1;padding:12px 14px;display:flex;flex-direction:column;gap:7px;overflow:hidden;}
+.pw-stab{display:flex;gap:2px;margin-bottom:4px;}
+.pw-st{padding:3.5px 9px;border-radius:4px;font-size:8.5px;font-weight:600;color:rgba(255,255,255,.28);}
+.pw-st.on{color:rgba(255,255,255,.85);background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.08);}
+.pw-gh{font-size:7.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.25);margin:2px 0;}
+.pw-panel{background:rgba(255,255,255,.013);border:1px solid rgba(255,255,255,.042);border-radius:8px;overflow:hidden;}
+.pw-row{display:flex;align-items:center;padding:7px 11px;border-bottom:1px solid rgba(255,255,255,.028);font-size:9.5px;font-weight:500;color:rgba(255,255,255,.60);}
+.pw-row:last-child{border-bottom:none;}
+.pw-row-sp{flex:1;}
+.pw-tog{width:24px;height:14px;border-radius:7px;flex-shrink:0;}
+.pw-tog.on{background:rgba(255,255,255,.75);}
+.pw-tog.off{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.055);}
+.pw-swatch{width:12px;height:12px;border-radius:3px;margin-right:5px;flex-shrink:0;}
+.pw-status{height:22px;display:flex;align-items:center;padding:0 14px;background:rgba(4,4,4,.55);border-top:1px solid rgba(255,255,255,.032);font-size:8px;font-family:var(--mono);color:rgba(255,255,255,.28);}
+.pw-udot{width:5px;height:5px;border-radius:50%;background:rgba(255,255,255,.85);margin-right:5px;animation:blink 2.4s ease-in-out infinite;}
+.pw-w{color:rgba(255,255,255,.80);font-weight:600;}
+.pw-sep{width:1px;height:10px;background:rgba(255,255,255,.10);margin:0 8px;}
+
+/* ═══ STATS ═══ */
+.stats-wrap{margin:0 auto 100px;max-width:1100px;padding:0 24px;}
+.stats-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--b);border-radius:16px;overflow:hidden;border:1px solid var(--b);}
+.stat{background:var(--bg);padding:28px 24px;text-align:center;transition:background .15s;}
+.stat:hover{background:var(--s);}
+.stat-val{font-size:40px;font-weight:900;letter-spacing:-.025em;color:#fff;display:block;margin-bottom:5px;}
+.stat-lbl{font-size:12px;font-weight:500;color:var(--t3);letter-spacing:.03em;}
+
+/* ═══ SHARED SECTION ═══ */
+.sec{margin:0 auto 100px;max-width:1100px;padding:0 24px;}
+.sec-label{font-size:11px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:rgba(255,255,255,.45);margin-bottom:12px;}
+.sec-title{font-size:clamp(28px,4vw,42px);font-weight:800;letter-spacing:-.018em;color:#fff;margin-bottom:14px;line-height:1.12;}
+.sec-sub{font-size:15px;color:var(--t2);max-width:460px;line-height:1.65;}
+
+/* ═══ FEAT CARDS ═══ */
+.feat-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:50px;}
+.feat-card{padding:24px;border-radius:14px;background:var(--s);border:1px solid var(--b);position:relative;overflow:hidden;transition:background .18s,border-color .18s,transform .22s cubic-bezier(.34,1.56,.64,1);}
+.feat-card::before{content:'';position:absolute;top:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,rgba(255,255,255,.12) 50%,transparent);}
+.feat-card:hover{background:var(--sh);border-color:var(--bh);transform:translateY(-3px);}
+.feat-icon{width:36px;height:36px;border-radius:9px;background:rgba(255,255,255,.04);border:1px solid var(--b);display:flex;align-items:center;justify-content:center;font-size:16px;margin-bottom:14px;color:rgba(255,255,255,.65);}
+.feat-name{font-size:15.5px;font-weight:700;color:#fff;margin-bottom:7px;}
+.feat-desc{font-size:13px;color:var(--t2);line-height:1.62;}
+.feat-tags{display:flex;flex-wrap:wrap;gap:5px;margin-top:14px;}
+.tag{padding:3px 9px;border-radius:5px;font-size:10px;font-weight:600;font-family:var(--mono);background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);color:rgba(255,255,255,.45);}
+
+/* ═══ PRICING ═══ */
+.price-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:50px;}
+.price-card{padding:28px 24px;border-radius:16px;background:var(--s);border:1px solid var(--b);display:flex;flex-direction:column;position:relative;overflow:hidden;transition:transform .22s cubic-bezier(.34,1.56,.64,1),border-color .18s;}
+.price-card:hover{transform:translateY(-4px);}
+.price-card.featured{background:rgba(255,255,255,.042);border-color:rgba(255,255,255,.12);box-shadow:0 0 60px rgba(255,255,255,.04);}
+.price-card.featured::before{content:'';position:absolute;top:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,rgba(255,255,255,.35) 50%,transparent);}
+.price-badge{position:absolute;top:16px;right:16px;padding:3px 9px;border-radius:5px;font-size:9.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.12);color:rgba(255,255,255,.65);}
+.price-tier{font-size:12px;font-weight:700;letter-spacing:.10em;text-transform:uppercase;color:var(--t3);margin-bottom:10px;}
+.price-amount{font-size:48px;font-weight:900;letter-spacing:-.03em;color:#fff;display:flex;align-items:flex-start;gap:3px;line-height:1;margin-bottom:4px;}
+.price-currency{font-size:22px;font-weight:600;margin-top:8px;color:var(--t2);}
+.price-period{font-size:13px;color:var(--t3);margin-bottom:20px;}
+.price-divider{height:1px;background:var(--b);margin:16px 0;}
+.price-features{display:flex;flex-direction:column;gap:9px;margin-bottom:24px;flex:1;}
+.pf{display:flex;align-items:center;gap:9px;font-size:13px;color:var(--t2);}
+.pf-check{width:16px;height:16px;border-radius:4px;background:rgba(255,255,255,.04);border:1px solid var(--b);flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:9px;color:rgba(255,255,255,.60);}
+.price-btn{width:100%;padding:11px;border-radius:9px;border:none;cursor:pointer;font-size:13px;font-weight:700;letter-spacing:.04em;font-family:'Inter',sans-serif;transition:transform .2s cubic-bezier(.34,1.56,.64,1),opacity .15s;}
+.price-btn:hover{transform:translateY(-2px);}
+.price-btn.accent{background:#fff;color:#000;}
+.price-btn.muted{background:var(--sh);color:var(--t2);border:1px solid var(--b);}
+.price-note{text-align:center;margin-top:18px;font-size:12px;color:var(--t3);}
+
+/* ═══ FAQ ═══ */
+.faq-list{margin-top:50px;display:flex;flex-direction:column;gap:4px;}
+.faq-item{border-radius:12px;overflow:hidden;background:var(--s);border:1px solid var(--b);}
+.faq-q{display:flex;align-items:center;justify-content:space-between;padding:16px 20px;cursor:pointer;font-size:14px;font-weight:600;color:#fff;transition:background .12s;user-select:none;}
+.faq-q:hover{background:var(--sh);}
+.faq-arr{color:rgba(255,255,255,.45);font-size:16px;transition:transform .25s cubic-bezier(.34,1.56,.64,1);flex-shrink:0;}
+.faq-a{display:none;padding:0 20px 16px;font-size:13.5px;color:var(--t2);line-height:1.72;}
+.faq-item.open .faq-arr{transform:rotate(135deg);}
+.faq-item.open .faq-a{display:block;}
+
+/* ═══ CLOSING ═══ */
+.closing{text-align:center;padding:80px 24px 120px;max-width:1100px;margin:0 auto;}
+.closing h2{font-size:clamp(34px,5vw,60px);font-weight:900;letter-spacing:-.025em;margin-bottom:14px;color:#fff;}
+.closing p{font-size:16px;color:var(--t2);margin-bottom:36px;}
+.closing-note{margin-top:16px;font-size:12px;color:var(--t3);}
+
+/* ═══ FOOTER ═══ */
+footer{border-top:1px solid var(--b);background:rgba(4,4,4,.65);}
+.footer-inner{max-width:1100px;margin:0 auto;padding:52px 24px 36px;display:grid;grid-template-columns:1.6fr 1fr 1fr 1fr;gap:40px;}
+.footer-logo{font-size:13px;font-weight:800;letter-spacing:.20em;color:#fff;display:flex;align-items:center;gap:7px;margin-bottom:12px;}
+.footer-brand p{font-size:12.5px;color:var(--t3);line-height:1.6;max-width:220px;}
+.footer-col h4{font-size:11px;font-weight:700;letter-spacing:.10em;text-transform:uppercase;color:var(--t3);margin-bottom:14px;}
+.footer-col a{display:block;font-size:13px;color:var(--t2);text-decoration:none;padding:3px 0;transition:color .12s;}
+.footer-col a:hover{color:#fff;}
+.footer-bottom{max-width:1100px;margin:0 auto;padding:18px 24px;border-top:1px solid var(--b);display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;}
+.footer-bottom p{font-size:12px;color:var(--t3);}
+.footer-disclaimer{font-size:11px;color:rgba(255,255,255,.18);max-width:420px;text-align:right;line-height:1.5;}
+
+/* ═══ HOW IT WORKS ═══ */
+.how-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:50px;}
+.how-step{padding:28px 24px;border-radius:14px;background:var(--s);border:1px solid var(--b);position:relative;overflow:hidden;transition:background .18s,border-color .18s,transform .22s cubic-bezier(.34,1.56,.64,1);display:flex;flex-direction:column;}
+.how-step::before{content:'';position:absolute;top:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,rgba(255,255,255,.10) 50%,transparent);}
+.how-step:hover{background:var(--sh);border-color:var(--bh);transform:translateY(-3px);}
+.how-num{font-size:10px;font-weight:800;letter-spacing:.18em;color:rgba(255,255,255,.18);font-family:var(--mono);margin-bottom:20px;}
+.how-icon{font-size:20px;margin-bottom:14px;color:rgba(255,255,255,.65);}
+.how-name{font-size:15.5px;font-weight:700;color:#fff;margin-bottom:8px;}
+.how-desc{font-size:13px;color:var(--t2);line-height:1.65;flex:1;}
+@media(max-width:780px){.how-grid{grid-template-columns:1fr;}}
+
+/* ═══ GAME SELECTOR ═══ */
+.game-grid{display:flex;gap:12px;margin-top:44px;flex-wrap:wrap;}
+.game-card{flex:1;min-width:150px;max-width:200px;padding:20px 18px 16px;border-radius:14px;background:var(--s);border:1px solid var(--b);cursor:pointer;position:relative;transition:background .15s,border-color .18s,transform .22s cubic-bezier(.34,1.56,.64,1);display:flex;flex-direction:column;gap:9px;user-select:none;}
+.game-card:hover:not(.locked){background:var(--sh);border-color:var(--bh);transform:translateY(-3px);}
+.game-card.active{background:rgba(255,255,255,.055);border-color:rgba(255,255,255,.18);box-shadow:0 0 40px rgba(255,255,255,.04);}
+.game-card.active::before{content:'';position:absolute;top:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,rgba(255,255,255,.32) 50%,transparent);}
+.game-card.locked{cursor:not-allowed;opacity:.35;}
+.game-card-icon{font-size:20px;color:rgba(255,255,255,.60);}
+.game-card-name{font-size:14px;font-weight:700;color:#fff;line-height:1.2;}
+.game-card-abbr{font-size:9.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--t3);font-family:var(--mono);}
+.game-card-badge{font-size:9px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;padding:2px 7px;border-radius:4px;width:fit-content;margin-top:2px;}
+.game-card-badge.live{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);color:rgba(255,255,255,.55);}
+.game-card-badge.soon{background:rgba(255,255,255,.025);border:1px solid rgba(255,255,255,.06);color:rgba(255,255,255,.22);}
+@media(max-width:780px){.game-grid{gap:8px;}.game-card{min-width:120px;}}
+
+/* ═══ SCROLL REVEAL ═══ */
+.reveal{opacity:0;transform:translateY(26px);transition:opacity .62s cubic-bezier(.22,1,.36,1),transform .62s cubic-bezier(.22,1,.36,1);}
+.reveal.in{opacity:1;transform:translateY(0);}
+
+@media(max-width:780px){
+  .feat-grid,.price-grid{grid-template-columns:1fr;}
+  .stats-grid{grid-template-columns:repeat(2,1fr);}
+  .footer-inner{grid-template-columns:1fr 1fr;}
+  .nav-links{display:none;}
+  .footer-disclaimer{text-align:left;}
+}
+</style>
+</head>
+<body>
+
+<div class="orbs"><div class="orb o1"></div><div class="orb o2"></div></div>
+
+<div class="wrap">
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-logo"><div class="nav-logo-dot"></div>IMMUNE.GG</a>
+  <div class="nav-links">
+    <a href="#features" data-i18n="nav_features">Features</a>
+    <a href="#games" data-i18n="nav_pricing">Pricing</a>
+    <a href="#faq" data-i18n="nav_faq">FAQ</a>
+    <a href="#">Discord</a>
+  </div>
+  <div class="nav-right">
+    <div class="lang-sw" id="langSw"></div>
+    <a href="#games" class="nav-cta" data-i18n="nav_cta">Get Access</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-badge reveal"><div class="badge-dot"></div><span data-i18n="badge">Currently Undetected</span></div>
+  <h1 class="reveal" data-i18n-html="h1">Undetected.<br>Precise.<br>Premium.</h1>
+  <p class="hero-sub reveal" data-i18n="sub">A private cheat shop built for people who know the difference. Invite-only. No compromises.</p>
+  <div class="hero-btns reveal">
+    <a href="#pricing" class="btn-primary" data-i18n="btn_access">Get Access</a>
+    <a href="#" class="btn-secondary" data-i18n="btn_discord">Join Discord</a>
+  </div>
+  <p class="hero-note reveal" data-i18n="note">🔥 Use code LAUNCH — 1st month discount · Crypto · Instant delivery</p>
+
+  <!-- PREVIEW -->
+  <div class="preview-wrap reveal">
+    <div class="preview-glow"></div>
+    <div class="preview-frame">
+      <div class="preview-win">
+        <div class="pw-bar">
+          <div class="pw-logo-dot"></div><span class="pw-logo">IMMUNE.GG</span>
+          <span class="pw-sp"></span><span class="pw-ver">v2.3.0-stable</span>
+          <div class="pw-ctrls">
+            <div class="pw-ctrl" style="background:rgba(255,255,255,.18);"></div>
+            <div class="pw-ctrl" style="background:rgba(255,255,255,.26);"></div>
+            <div class="pw-ctrl" style="background:rgba(255,255,255,.18);"></div>
+          </div>
+        </div>
+        <div class="pw-body">
+          <div class="pw-side">
+            <div class="pw-sec">Main</div>
+            <div class="pw-ni">Legit</div>
+            <div class="pw-ni">Rage</div>
+            <div class="pw-sec" style="margin-top:5px;">Render</div>
+            <div class="pw-ni">Visuals</div>
+            <div class="pw-ni">Misc</div>
+            <div class="pw-sec" style="margin-top:5px;">Settings</div>
+            <div class="pw-ni on">Config</div>
+          </div>
+          <div class="pw-main">
+            <div class="pw-stab">
+              <div class="pw-st on">Profiles</div>
+              <div class="pw-st">Git History</div>
+            </div>
+            <div class="pw-gh">Active Profile</div>
+            <div class="pw-panel">
+              <div class="pw-row" style="font-family:var(--mono);font-size:9px;">
+                <span class="pw-row-sp" style="color:rgba(255,255,255,.85);">ranked</span>
+                <span style="font-size:8px;color:rgba(255,255,255,.30);">clean</span>
+              </div>
+              <div style="display:flex;align-items:center;gap:6px;padding:5px 11px;">
+                <span style="font-size:7.5px;color:rgba(255,255,255,.30);flex-shrink:0;letter-spacing:.08em;">RISK</span>
+                <div style="flex:1;height:3px;border-radius:2px;background:rgba(255,255,255,.07);overflow:hidden;">
+                  <div style="width:12%;height:100%;background:rgba(255,255,255,.52);border-radius:2px;"></div>
+                </div>
+                <span style="font-size:7.5px;font-family:var(--mono);color:rgba(255,255,255,.45);">0.12</span>
+              </div>
+            </div>
+            <div class="pw-gh" style="margin-top:5px;">Presets</div>
+            <div style="display:flex;gap:4px;">
+              <div style="flex:1;text-align:center;padding:4px 0;border-radius:5px;font-size:8px;font-weight:600;background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.07);color:rgba(255,255,255,.40);">Casual</div>
+              <div style="flex:1;text-align:center;padding:4px 0;border-radius:5px;font-size:8px;font-weight:700;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);color:rgba(255,255,255,.88);">Ranked</div>
+              <div style="flex:1;text-align:center;padding:4px 0;border-radius:5px;font-size:8px;font-weight:600;background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.07);color:rgba(255,255,255,.40);">Rage</div>
+            </div>
+            <div class="pw-gh" style="margin-top:5px;">Saved Profiles</div>
+            <div class="pw-panel">
+              <div class="pw-row" style="font-size:8.5px;color:rgba(255,255,255,.32);">default</div>
+              <div class="pw-row" style="font-size:8.5px;color:rgba(255,255,255,.85);background:rgba(255,255,255,.04);">▶ ranked</div>
+              <div class="pw-row" style="font-size:8.5px;color:rgba(255,255,255,.32);border-bottom:none;">clutch_mode</div>
+            </div>
+          </div>
+        </div>
+        <div class="pw-status">
+          <div class="pw-udot"></div><span class="pw-w">UNDETECTED</span>
+          <div class="pw-sep"></div><span>Profile: ranked</span>
+          <div class="pw-sep"></div><span>Risk 0.12</span>
+          <div class="pw-sep"></div><span>Snap #47</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- STATS -->
+<div class="stats-wrap">
+  <div class="stats-grid">
+    <div class="stat reveal"><span class="stat-val">156</span><span class="stat-lbl" data-i18n="stat_days">Days Undetected</span></div>
+    <div class="stat reveal"><span class="stat-val">48</span><span class="stat-lbl" data-i18n="stat_users">Active Users</span></div>
+    <div class="stat reveal"><span class="stat-val">&lt;24h</span><span class="stat-lbl" data-i18n="stat_update">Update Turnaround</span></div>
+    <div class="stat reveal"><span class="stat-val">3</span><span class="stat-lbl" data-i18n="stat_games">Supported Games</span></div>
+  </div>
+</div>
+
+<!-- FEATURES -->
+<div class="sec" id="features">
+  <div class="sec-label reveal" data-i18n="s_feat_label">What we offer</div>
+  <div class="sec-title reveal" data-i18n-html="s_feat_title">Every feature.<br>Built to win.</div>
+  <div class="sec-sub reveal" data-i18n="s_feat_sub">Not a paste. Not a reskin. Every line is written from the ground up.</div>
+  <div class="feat-grid" id="feat-grid"></div>
+</div>
+
+<!-- HOW IT WORKS -->
+<div class="sec" id="how">
+  <div class="sec-label reveal" data-i18n="s_how_label">How it works</div>
+  <div class="sec-title reveal" data-i18n-html="s_how_title">Three steps.<br>That's it.</div>
+  <div class="sec-sub reveal" data-i18n="s_how_sub">No technical knowledge required. The loader handles everything automatically.</div>
+  <div class="how-grid" id="how-grid"></div>
+</div>
+
+<!-- GAME SELECTOR -->
+<div class="sec" id="games">
+  <div class="sec-label reveal" data-i18n="s_game_label">Choose your game</div>
+  <div class="sec-title reveal" data-i18n-html="s_game_title">Pick a game.<br>Get access.</div>
+  <div class="game-grid" id="game-grid"></div>
+</div>
+
+<!-- PRICING -->
+<div class="sec" id="pricing">
+  <div class="sec-label reveal" data-i18n="s_price_label">Pricing</div>
+  <div class="sec-title reveal" data-i18n="s_price_title">Simple. No tricks.</div>
+  <div class="sec-sub reveal" data-i18n="s_price_sub">Pay crypto. Get instant access. Use code LAUNCH for your first month discount.</div>
+  <div class="price-grid" id="price-grid"></div>
+  <p class="price-note reveal" data-i18n="price_crypto">Payments via XMR · BTC · USDT TRC20 · No PayPal, no chargebacks</p>
+</div>
+
+<!-- FAQ -->
+<div class="sec" id="faq" style="max-width:720px;">
+  <div class="sec-label reveal" data-i18n="s_faq_label">FAQ</div>
+  <div class="sec-title reveal" data-i18n="s_faq_title">Common questions.</div>
+  <div class="faq-list" id="faq-list"></div>
+</div>
+
+<!-- CLOSING -->
+<div class="closing">
+  <h2 class="reveal" data-i18n-html="closing_h2">Go on.<br>Get in.</h2>
+  <p class="reveal" data-i18n="closing_p">Limited slots. When they're gone, they're gone.</p>
+  <a href="#pricing" class="btn-primary reveal" data-i18n="btn_access">Get Access</a>
+  <p class="closing-note reveal" data-i18n="closing_note">XMR · BTC · USDT TRC20 · Instant delivery</p>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <div class="footer-logo"><div class="nav-logo-dot"></div>IMMUNE.GG</div>
+      <p data-i18n="footer_tagline">A private game cheat shop. Built for precision. Limited by design.</p>
+    </div>
+    <div class="footer-col">
+      <h4 data-i18n="fc_product">Product</h4>
+      <a href="#features" data-i18n="fl_features">Features</a>
+      <a href="#pricing" data-i18n="fl_pricing">Pricing</a>
+      <a href="#faq" data-i18n="fl_faq">FAQ</a>
+    </div>
+    <div class="footer-col">
+      <h4 data-i18n="fc_community">Community</h4>
+      <a href="#" data-i18n="fl_discord">Discord</a>
+      <a href="#" data-i18n="fl_status">Status</a>
+      <a href="#" data-i18n="fl_changelog">Changelog</a>
+    </div>
+    <div class="footer-col">
+      <h4 data-i18n="fc_legal">Legal</h4>
+      <a href="#" data-i18n="fl_terms">Terms</a>
+      <a href="#" data-i18n="fl_privacy">Privacy</a>
+      <a href="#" data-i18n="fl_refund">Refund Policy</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p data-i18n="copyright">© 2026 IMMUNE.GG — All rights reserved.</p>
+    <p class="footer-disclaimer" data-i18n="disclaimer">For authorized testing purposes only. Not affiliated with any game developer or publisher.</p>
+  </div>
+</footer>
+
+</div><!-- /wrap -->
+
+<script>
+/* ═══════════════════════════════════════════
+   GAMES DATA
+═══════════════════════════════════════════ */
+const GAMES = [
+  {
+    id:'cs2',
+    name:'Counter-Strike 2',
+    abbr:'CS2',
+    icon:'⬢',
+    live:true,
+    // SellAuth product URLs — index matches pricing tier order: [Monthly, Quarterly, Lifetime]
+    products:[
+      'https://immune-gg.mysellauth.com/product/immunegg-monthly-cs2',
+      'https://immune-gg.mysellauth.com/product/immunegg-quarterly-cs2',
+      'https://immune-gg.mysellauth.com/product/immunegg-lifetime-cs2',
+    ]
+  },
+  {id:'valorant',name:'Valorant',abbr:'VAL',icon:'◈',live:false,products:null},
+  {id:'apex',name:'Apex Legends',abbr:'APX',icon:'◉',live:false,products:null},
+  {id:'rust',name:'Rust',abbr:'RUST',icon:'⬡',live:false,products:null},
+];
+let selectedGame = GAMES[0];
+
+/* ═══════════════════════════════════════════
+   TRANSLATIONS
+═══════════════════════════════════════════ */
+const T = {
+  en:{
+    badge:'Currently Undetected',
+    h1:'Undetected.<br>Precise.<br>Premium.',
+    sub:'A private cheat shop built for people who know the difference. Invite-only. No compromises.',
+    btn_access:'Get Access',btn_discord:'Join Discord',
+    note:'🔥 Use code LAUNCH — 1st month discount · Crypto · Instant delivery',
+    s_feat_label:'What we offer',
+    s_feat_title:'Every feature.<br>Built to win.',
+    s_feat_sub:'Not a paste. Not a reskin. Every line is written from the ground up for precision, stability and longevity.',
+    s_game_label:'Choose your game',s_game_title:'Pick a game.<br>Get access.',
+    s_price_label:'Pricing',s_price_title:'Simple. No tricks.',
+    s_price_sub:'Pay crypto. Get instant access. Max 50 slots per product — when it\'s full, it\'s full.',
+    price_crypto:'Payments via XMR · BTC · USDT TRC20 · No PayPal, no chargebacks',
+    s_faq_label:'FAQ',s_faq_title:'Common questions.',
+    closing_h2:'Go on.<br>Get in.',
+    closing_p:'Limited slots. When they\'re gone, they\'re gone.',
+    closing_note:'XMR · BTC · USDT TRC20 · Instant delivery',
+    footer_tagline:'A private game cheat shop. Built for precision. Limited by design.',
+    copyright:'© 2026 IMMUNE.GG — All rights reserved.',
+    disclaimer:'For authorized testing purposes only. Not affiliated with any game developer or publisher.',
+    nav_features:'Features',nav_pricing:'Pricing',nav_faq:'FAQ',nav_cta:'Get Access',
+    stat_days:'Days Undetected',stat_users:'Active Users',stat_update:'Update Turnaround',stat_games:'Supported Games',
+    s_how_label:'How it works',s_how_title:'Three steps.<br>That\'s it.',s_how_sub:'No technical knowledge required. The loader handles everything automatically.',
+    fc_product:'Product',fc_community:'Community',fc_legal:'Legal',
+    fl_features:'Features',fl_pricing:'Pricing',fl_faq:'FAQ',fl_discord:'Discord',fl_status:'Status',fl_changelog:'Changelog',fl_terms:'Terms',fl_privacy:'Privacy',fl_refund:'Refund Policy',
+    features:[
+      {icon:'◎',name:'ESP & Visuals',desc:'Box ESP, skeleton, health bars, loot filters, spectator list. Everything rendered through a DX11 overlay — invisible to screen captures and recordings.',tags:['Bone ESP','Loot Filter','Stream Proof']},
+      {icon:'◉',name:'Aimbot',desc:'Legit and rage modes. Silent aim, FOV control, smooth curves, backtrack, hitchance and min-damage filtering. Recoil Control System on roadmap. Human-like by default.',tags:['Silent Aim','Backtrack','RCS Soon']},
+      {icon:'⬡',name:'External Architecture',desc:'Runs as a fully separate process. Direct NtReadVirtualMemory calls, no DLL injection, no hooks in protected memory regions. Transparent to EAC scanners.',tags:['No DLL Inject','NtRVM Direct','EAC Safe']},
+      {icon:'◈',name:'Behavioral Profiles',desc:'Casual, Ranked and Rage presets with one click. Save unlimited named profiles. Each profile runs its own Risk Score slate — switch configs, reset your behavioral fingerprint.',tags:['Presets','Named Profiles','Risk Reset']},
+      {icon:'⟳',name:'Config Git',desc:'Every config change is timestamped and snapshotted automatically. Roll back to any of the last 50 saves in one click. No more ruined settings after a bad session.',tags:['50 Snapshots','Rollback','Auto-Save']},
+      {icon:'⬧',name:'HWID Lock & Loader',desc:'Every license is bound to your hardware. Encrypted loader, rotation on update. Your key works for you, and only you.',tags:['HWID Bound','Encrypted','Auto-Update']},
+    ],
+    how:[
+      {num:'01',icon:'⊛',name:'Buy a license',desc:'Choose your plan. Pay with card, Paysafecard, XMR, BTC or USDT. Your license key is delivered automatically within minutes.'},
+      {num:'02',icon:'⬇',name:'Download the loader',desc:'Grab the encrypted loader link from your Discord DM. HWID-locked on first launch. No installation, no leftover files.'},
+      {num:'03',icon:'◉',name:'Pick a profile and play',desc:'Launch the loader, select your Behavioral Profile — Casual for ranked, Rage when it\'s time. Config Git snapshots your settings automatically.'},
+    ],
+    pricing:[
+      {tier:'Monthly',amount:'15',currency:'€',period:'per month',badge:null,features:['All features included','Instant access','All updates','Discord support'],accent:false},
+      {tier:'Quarterly',amount:'35',currency:'€',period:'per 3 months — save €10',badge:'Popular',features:['All features included','Instant access','All updates','Priority support'],accent:true},
+      {tier:'Lifetime',amount:'89',currency:'€',period:'one-time · limited slots',badge:null,features:['All features included','Lifetime updates','Priority support','10 slots max'],accent:false},
+    ],
+    faq:[
+      {q:'Is IMMUNE.GG undetected?',a:'Yes. We\'ve been undetected for 156 days. We update within 24 hours of any detection risk and notify all users immediately via Discord.'},
+      {q:'What games are supported?',a:'We currently support selected titles — check our Discord for the current list. We build cheats one game at a time and only ship when they\'re production-ready.'},
+      {q:'How does payment work?',a:'Crypto only — Monero (XMR), Bitcoin (BTC) or USDT TRC20. After payment is confirmed on-chain, your license key is delivered automatically within minutes.'},
+      {q:'Can I transfer my license to another PC?',a:'Each license is HWID-locked to one machine. You get one reset per month. Contact support on Discord for hardware changes.'},
+      {q:'What happens during a game update?',a:'We monitor game updates as they ship. If offsets break, the loader disables the cheat automatically and we push a fix typically within a few hours.'},
+      {q:'Why only 50 users per product?',a:'Keeping the user count low keeps detection risk low. More users = more noise. We\'d rather have 50 happy customers than 500 banned ones.'},
+    ],
+  },
+  fr:{
+    badge:'Actuellement Indétecté',
+    h1:'Indétectable.<br>Précis.<br>Premium.',
+    sub:'Un shop de cheats privé pour ceux qui savent faire la différence. Places limitées. Zéro compromis.',
+    btn_access:'Obtenir l\'Accès',btn_discord:'Rejoindre Discord',
+    note:'Max 50 utilisateurs par produit · Paiement crypto · Livraison instantanée',
+    s_feat_label:'Ce qu\'on propose',
+    s_feat_title:'Chaque feature.<br>Construit pour gagner.',
+    s_feat_sub:'Pas un copier-coller. Pas un reskin. Chaque ligne écrite from scratch pour la précision, la stabilité et la durabilité.',
+    s_game_label:'Choisissez votre jeu',s_game_title:'Un jeu.<br>L\'accès.',
+    s_price_label:'Tarifs',s_price_title:'Simple. Sans tricks.',
+    s_price_sub:'Paye en crypto. Accès immédiat. Max 50 slots par produit — quand c\'est plein, c\'est plein.',
+    price_crypto:'Paiements via XMR · BTC · USDT TRC20 · Pas de PayPal, pas de chargebacks',
+    s_faq_label:'FAQ',s_faq_title:'Questions fréquentes.',
+    closing_h2:'Allez.<br>Rentre.',
+    closing_p:'Places limitées. Quand elles sont prises, elles sont prises.',
+    closing_note:'XMR · BTC · USDT TRC20 · Livraison instantanée',
+    footer_tagline:'Un shop de cheats privé. Construit pour la précision. Limité par design.',
+    copyright:'© 2026 IMMUNE.GG — Tous droits réservés.',
+    disclaimer:'À des fins de test autorisé uniquement. Non affilié à aucun développeur ou éditeur de jeux.',
+    nav_features:'Features',nav_pricing:'Tarifs',nav_faq:'FAQ',nav_cta:'Obtenir l\'Accès',
+    stat_days:'Jours Indétecté',stat_users:'Utilisateurs Actifs',stat_update:'Délai Mise à Jour',stat_games:'Jeux Supportés',
+    s_how_label:'Comment ça marche',s_how_title:'Trois étapes.<br>C\'est tout.',s_how_sub:'Aucune connaissance technique requise. Le loader gère tout automatiquement.',
+    fc_product:'Produit',fc_community:'Communauté',fc_legal:'Légal',
+    fl_features:'Features',fl_pricing:'Tarifs',fl_faq:'FAQ',fl_discord:'Discord',fl_status:'Statut',fl_changelog:'Changelog',fl_terms:'CGU',fl_privacy:'Confidentialité',fl_refund:'Remboursement',
+    features:[
+      {icon:'◎',name:'ESP & Visuels',desc:'Box ESP, squelette, barres de vie, filtres de loot, liste spectateurs. Rendu via overlay DX11 — invisible aux captures d\'écran et enregistrements.',tags:['Bone ESP','Filtre Loot','Anti-Stream']},
+      {icon:'◉',name:'Aimbot',desc:'Modes légit et rage. Silent aim, FOV contrôlé, courbes smooth, backtrack, hitchance et filtre min-dégâts. Recoil Control System en roadmap. Human-like par défaut.',tags:['Silent Aim','Backtrack','RCS Bientôt']},
+      {icon:'⬡',name:'Architecture Externe',desc:'Tourne en processus totalement séparé. Appels NtReadVirtualMemory directs, pas d\'injection DLL, aucun hook en zone mémoire protégée. Transparent pour EAC.',tags:['Sans Injection','NtRVM Direct','EAC Safe']},
+      {icon:'◈',name:'Profils Comportementaux',desc:'Presets Casual, Ranked et Rage en un clic. Enregistre des profils nommés à volonté. Chaque profil remet son Risk Score à zéro — change de config, réinitialise ton empreinte comportementale.',tags:['Presets','Profils Nommés','Reset Risk']},
+      {icon:'⟳',name:'Config Git',desc:'Chaque changement de config est horodaté et snapshotté automatiquement. Reviens à n\'importe lequel des 50 derniers saves en un clic. Fini les settings foutus après une mauvaise session.',tags:['50 Snapshots','Rollback','Auto-Save']},
+      {icon:'⬧',name:'Lock HWID & Loader',desc:'Chaque licence est liée à ton hardware. Loader chiffré, rotation à chaque update. Ta clé fonctionne pour toi, et toi seul.',tags:['Lock HWID','Chiffré','Auto-Update']},
+    ],
+    how:[
+      {num:'01',icon:'⊛',name:'Achète une licence',desc:'Choisis ton plan. Paye par carte, Paysafecard, XMR, BTC ou USDT. Ta clé de licence est livrée automatiquement en quelques minutes.'},
+      {num:'02',icon:'⬇',name:'Télécharge le loader',desc:'Récupère le lien du loader chiffré dans tes DM Discord. Lock HWID au premier lancement. Pas d\'installation, pas de traces.'},
+      {num:'03',icon:'◉',name:'Choisis un profil et joue',desc:'Lance le loader, sélectionne ton Profil Comportemental — Casual en ranked, Rage quand c\'est l\'heure. Config Git snapshote tes settings automatiquement.'},
+    ],
+    pricing:[
+      {tier:'Mensuel',amount:'15',currency:'€',period:'par mois',badge:null,features:['Toutes les features','Accès immédiat','Toutes les mises à jour','Support Discord'],accent:false},
+      {tier:'Trimestriel',amount:'35',currency:'€',period:'par 3 mois — économise 10€',badge:'Populaire',features:['Toutes les features','Accès immédiat','Toutes les mises à jour','Support prioritaire'],accent:true},
+      {tier:'À Vie',amount:'89',currency:'€',period:'unique · slots limités',badge:null,features:['Toutes les features','Mises à jour à vie','Support prioritaire','Max 10 slots'],accent:false},
+    ],
+    faq:[
+      {q:'IMMUNE.GG est indétecté ?',a:'Oui. On est indétecté depuis 156 jours. On met à jour en moins de 24h à tout risque de détection et on notifie tous les users immédiatement via Discord.'},
+      {q:'Quels jeux sont supportés ?',a:'On supporte actuellement des titres sélectionnés — vérifie notre Discord pour la liste actuelle. On build les cheats un jeu à la fois et on ship seulement quand c\'est prêt.'},
+      {q:'Comment fonctionne le paiement ?',a:'Crypto uniquement — Monero (XMR), Bitcoin (BTC) ou USDT TRC20. Une fois le paiement confirmé on-chain, ta clé de licence est livrée automatiquement en quelques minutes.'},
+      {q:'Je peux transférer ma licence sur un autre PC ?',a:'Chaque licence est lock HWID sur une machine. Tu as un reset par mois. Contact le support sur Discord pour les changements de hardware.'},
+      {q:'Que se passe-t-il pendant une mise à jour du jeu ?',a:'On surveille les updates en temps réel. Si les offsets cassent, le loader désactive le cheat auto et on pousse un fix en général en quelques heures.'},
+      {q:'Pourquoi seulement 50 users par produit ?',a:'Garder le nombre d\'utilisateurs bas garde le risque de détection bas. Plus d\'users = plus de bruit. On préfère 50 clients contents que 500 bannis.'},
+    ],
+  },
+  es:{
+    badge:'Actualmente No Detectado',
+    h1:'No Detectado.<br>Preciso.<br>Premium.',
+    sub:'Una tienda privada de cheats para los que saben la diferencia. Plazas limitadas. Sin compromisos.',
+    btn_access:'Obtener Acceso',btn_discord:'Unirse a Discord',
+    note:'Máx 50 usuarios por producto · Pagos crypto · Entrega instantánea',
+    s_feat_label:'Lo que ofrecemos',
+    s_feat_title:'Cada función.<br>Construido para ganar.',
+    s_feat_sub:'No es un paste. No es un reskin. Cada línea escrita desde cero para precisión, estabilidad y longevidad.',
+    s_game_label:'Elige tu juego',s_game_title:'Un juego.<br>El acceso.',
+    s_price_label:'Precios',s_price_title:'Simple. Sin trucos.',
+    s_price_sub:'Paga en crypto. Acceso instantáneo. Máx 50 slots por producto — cuando está lleno, está lleno.',
+    price_crypto:'Pagos via XMR · BTC · USDT TRC20 · Sin PayPal, sin chargebacks',
+    s_faq_label:'FAQ',s_faq_title:'Preguntas frecuentes.',
+    closing_h2:'Venga.<br>Entra.',
+    closing_p:'Plazas limitadas. Cuando se vayan, se van.',
+    closing_note:'XMR · BTC · USDT TRC20 · Entrega instantánea',
+    footer_tagline:'Una tienda privada de cheats. Construida para la precisión. Limitada por diseño.',
+    copyright:'© 2026 IMMUNE.GG — Todos los derechos reservados.',
+    disclaimer:'Solo para pruebas autorizadas. No afiliado con ningún desarrollador o editor de juegos.',
+    nav_features:'Funciones',nav_pricing:'Precios',nav_faq:'FAQ',nav_cta:'Obtener Acceso',
+    stat_days:'Días No Detectado',stat_users:'Usuarios Activos',stat_update:'Tiempo de Update',stat_games:'Juegos Soportados',
+    s_how_label:'Cómo funciona',s_how_title:'Tres pasos.<br>Eso es todo.',s_how_sub:'Sin conocimientos técnicos. El loader lo gestiona todo automáticamente.',
+    fc_product:'Producto',fc_community:'Comunidad',fc_legal:'Legal',
+    fl_features:'Funciones',fl_pricing:'Precios',fl_faq:'FAQ',fl_discord:'Discord',fl_status:'Estado',fl_changelog:'Changelog',fl_terms:'Términos',fl_privacy:'Privacidad',fl_refund:'Reembolso',
+    features:[
+      {icon:'◎',name:'ESP y Visuales',desc:'Box ESP, esqueleto, barras de vida, filtros de loot, lista espectadores. Renderizado via overlay DX11 — invisible a capturas de pantalla y grabaciones.',tags:['Bone ESP','Filtro Loot','Anti-Stream']},
+      {icon:'◉',name:'Aimbot',desc:'Modos legit y rage. Silent aim, FOV controlado, curvas suaves, backtrack, hitchance y filtro daño mínimo. Sistema RCS en roadmap. Humano por defecto.',tags:['Silent Aim','Backtrack','RCS Próximo']},
+      {icon:'⬡',name:'Arquitectura Externa',desc:'Corre como proceso completamente separado. Llamadas NtReadVirtualMemory directas, sin inyección DLL, sin hooks en memoria protegida. Transparente para EAC.',tags:['Sin Inyección','NtRVM Directo','EAC Safe']},
+      {icon:'◈',name:'Perfiles de Comportamiento',desc:'Presets Casual, Ranked y Rage con un clic. Guarda perfiles con nombre ilimitados. Cada perfil resetea su Risk Score — cambia config, resetea tu huella comportamental.',tags:['Presets','Perfiles Nombrados','Reset Risk']},
+      {icon:'⟳',name:'Config Git',desc:'Cada cambio de config se guarda con timestamp automáticamente. Vuelve a cualquiera de los últimos 50 saves en un clic. No más configuraciones arruinadas tras una mala sesión.',tags:['50 Snapshots','Rollback','Auto-Guardado']},
+      {icon:'⬧',name:'Lock HWID & Loader',desc:'Cada licencia está vinculada a tu hardware. Loader cifrado, rotación en update. Tu clave funciona solo para ti.',tags:['Lock HWID','Cifrado','Auto-Update']},
+    ],
+    how:[
+      {num:'01',icon:'⊛',name:'Compra una licencia',desc:'Elige tu plan. Paga con tarjeta, Paysafecard, XMR, BTC o USDT. Tu clave de licencia se entrega automáticamente en minutos.'},
+      {num:'02',icon:'⬇',name:'Descarga el loader',desc:'Obtén el enlace del loader cifrado en tus DMs de Discord. Lock HWID en el primer inicio. Sin instalación, sin rastros.'},
+      {num:'03',icon:'◉',name:'Elige un perfil y juega',desc:'Lanza el loader, selecciona tu Perfil de Comportamiento — Casual en ranked, Rage cuando toca. Config Git guarda tu config automáticamente.'},
+    ],
+    pricing:[
+      {tier:'Mensual',amount:'15',currency:'€',period:'por mes',badge:null,features:['Todas las funciones','Acceso instantáneo','Todas las actualizaciones','Soporte Discord'],accent:false},
+      {tier:'Trimestral',amount:'35',currency:'€',period:'por 3 meses — ahorra €10',badge:'Popular',features:['Todas las funciones','Acceso instantáneo','Todas las actualizaciones','Soporte prioritario'],accent:true},
+      {tier:'De Por Vida',amount:'89',currency:'€',period:'único · slots limitados',badge:null,features:['Todas las funciones','Actualizaciones de por vida','Soporte prioritario','Máx 10 slots'],accent:false},
+    ],
+    faq:[
+      {q:'¿IMMUNE.GG no es detectado?',a:'Sí. Llevamos 156 días sin ser detectados. Actualizamos en 24h ante cualquier riesgo de detección y notificamos a todos los usuarios vía Discord.'},
+      {q:'¿Qué juegos están soportados?',a:'Actualmente soportamos títulos seleccionados — revisa nuestro Discord para la lista actual. Construimos cheats de un juego a la vez.'},
+      {q:'¿Cómo funciona el pago?',a:'Solo crypto — Monero (XMR), Bitcoin (BTC) o USDT TRC20. Una vez confirmado el pago on-chain, tu clave se entrega automáticamente en minutos.'},
+      {q:'¿Puedo transferir mi licencia a otro PC?',a:'Cada licencia está bloqueada por HWID a una máquina. Tienes un reset por mes. Contacta soporte en Discord para cambios de hardware.'},
+      {q:'¿Qué pasa durante un update del juego?',a:'Monitoreamos updates en tiempo real. Si los offsets se rompen, el loader desactiva el cheat automáticamente y publicamos un fix en pocas horas.'},
+      {q:'¿Por qué solo 50 usuarios por producto?',a:'Menos usuarios = menos riesgo de detección. Preferimos 50 clientes felices que 500 baneados.'},
+    ],
+  },
+  de:{
+    badge:'Aktuell Undetected',
+    h1:'Undetected.<br>Präzise.<br>Premium.',
+    sub:'Ein privater Cheat-Shop für die, die den Unterschied kennen. Limitierte Plätze. Keine Kompromisse.',
+    btn_access:'Zugang erhalten',btn_discord:'Discord beitreten',
+    note:'Max 50 Nutzer pro Produkt · Krypto-Zahlung · Sofortzugang',
+    s_feat_label:'Was wir bieten',
+    s_feat_title:'Jedes Feature.<br>Gebaut um zu gewinnen.',
+    s_feat_sub:'Kein Paste. Kein Reskin. Jede Zeile neu geschrieben für Präzision, Stabilität und Langlebigkeit.',
+    s_game_label:'Wähle dein Spiel',s_game_title:'Ein Spiel.<br>Zugang.',
+    s_price_label:'Preise',s_price_title:'Einfach. Keine Tricks.',
+    s_price_sub:'Bezahl mit Krypto. Sofortzugang. Max 50 Slots pro Produkt — wenn voll, ist voll.',
+    price_crypto:'Zahlungen via XMR · BTC · USDT TRC20 · Kein PayPal, keine Chargebacks',
+    s_faq_label:'FAQ',s_faq_title:'Häufige Fragen.',
+    closing_h2:'Los.<br>Rein.',
+    closing_p:'Limitierte Plätze. Wenn sie weg sind, sind sie weg.',
+    closing_note:'XMR · BTC · USDT TRC20 · Sofortzugang',
+    footer_tagline:'Ein privater Cheat-Shop. Für Präzision gebaut. Bewusst limitiert.',
+    copyright:'© 2026 IMMUNE.GG — Alle Rechte vorbehalten.',
+    disclaimer:'Nur für autorisierte Tests. Nicht verbunden mit Spielentwicklern oder Publishern.',
+    nav_features:'Features',nav_pricing:'Preise',nav_faq:'FAQ',nav_cta:'Zugang erhalten',
+    stat_days:'Tage Undetected',stat_users:'Aktive Nutzer',stat_update:'Update-Zeit',stat_games:'Unterstützte Spiele',
+    s_how_label:'So funktioniert es',s_how_title:'Drei Schritte.<br>Das war\'s.',s_how_sub:'Keine technischen Kenntnisse erforderlich. Der Loader erledigt alles automatisch.',
+    fc_product:'Produkt',fc_community:'Community',fc_legal:'Rechtliches',
+    fl_features:'Features',fl_pricing:'Preise',fl_faq:'FAQ',fl_discord:'Discord',fl_status:'Status',fl_changelog:'Changelog',fl_terms:'AGB',fl_privacy:'Datenschutz',fl_refund:'Rückerstattung',
+    features:[
+      {icon:'◎',name:'ESP & Visuals',desc:'Box ESP, Skelett, Lebensbalken, Loot-Filter, Zuschauerliste. Alles über DX11-Overlay gerendert — unsichtbar für Screenshots und Aufnahmen.',tags:['Bone ESP','Loot-Filter','Stream-Safe']},
+      {icon:'◉',name:'Aimbot',desc:'Legit- und Rage-Modi. Silent Aim, FOV-Kontrolle, Smooth-Kurven, Backtrack, Hitchance und Min-Schaden-Filter. Recoil Control System in Roadmap. Human-like standardmäßig.',tags:['Silent Aim','Backtrack','RCS Bald']},
+      {icon:'⬡',name:'Externe Architektur',desc:'Läuft als vollständig getrennter Prozess. Direkte NtReadVirtualMemory-Aufrufe, keine DLL-Injektion, keine Hooks in geschützten Speicherbereichen. Transparent für EAC.',tags:['Keine Injektion','NtRVM Direkt','EAC-Safe']},
+      {icon:'◈',name:'Verhaltensprofile',desc:'Casual-, Ranked- und Rage-Presets mit einem Klick. Unbegrenzte benannte Profile speichern. Jedes Profil setzt seinen Risk Score zurück — Config wechseln, Verhaltensprofil zurücksetzen.',tags:['Presets','Benannte Profile','Risk Reset']},
+      {icon:'⟳',name:'Config Git',desc:'Jede Konfigurationsänderung wird automatisch mit Zeitstempel gespeichert. Zu einem der letzten 50 Saves in einem Klick zurückkehren. Keine verlorenen Einstellungen nach einer schlechten Session.',tags:['50 Snapshots','Rollback','Auto-Speicher']},
+      {icon:'⬧',name:'HWID-Lock & Loader',desc:'Jede Lizenz ist an deine Hardware gebunden. Verschlüsselter Loader, Rotation bei Update. Dein Key funktioniert nur für dich.',tags:['HWID-Bound','Verschlüsselt','Auto-Update']},
+    ],
+    how:[
+      {num:'01',icon:'⊛',name:'Lizenz kaufen',desc:'Wähle deinen Plan. Bezahle mit Karte, Paysafecard, XMR, BTC oder USDT. Dein Lizenzschlüssel wird automatisch in Minuten geliefert.'},
+      {num:'02',icon:'⬇',name:'Loader herunterladen',desc:'Hol dir den verschlüsselten Loader-Link per Discord DM. HWID-Lock beim ersten Start. Keine Installation, keine Spuren.'},
+      {num:'03',icon:'◉',name:'Profil wählen und spielen',desc:'Starte den Loader, wähle dein Verhaltensprofil — Casual für Ranked, Rage wenn es Zeit ist. Config Git speichert alles automatisch.'},
+    ],
+    pricing:[
+      {tier:'Monatlich',amount:'15',currency:'€',period:'pro Monat',badge:null,features:['Alle Features','Sofortzugang','Alle Updates','Discord-Support'],accent:false},
+      {tier:'Quartalsweise',amount:'35',currency:'€',period:'pro 3 Monate — spare €10',badge:'Beliebt',features:['Alle Features','Sofortzugang','Alle Updates','Prioritäts-Support'],accent:true},
+      {tier:'Lifetime',amount:'89',currency:'€',period:'einmalig · limitierte Slots',badge:null,features:['Alle Features','Lifetime-Updates','Prioritäts-Support','Max 10 Slots'],accent:false},
+    ],
+    faq:[
+      {q:'Ist IMMUNE.GG undetected?',a:'Ja. Wir sind seit 156 Tagen undetected. Wir updaten innerhalb von 24 Stunden bei jedem Erkennungsrisiko und benachrichtigen alle User sofort via Discord.'},
+      {q:'Welche Spiele werden unterstützt?',a:'Wir unterstützen aktuell ausgewählte Titel — check unseren Discord für die aktuelle Liste. Wir bauen Cheats ein Spiel nach dem anderen.'},
+      {q:'Wie funktioniert die Zahlung?',a:'Nur Krypto — Monero (XMR), Bitcoin (BTC) oder USDT TRC20. Sobald die Zahlung on-chain bestätigt ist, wird dein Lizenzschlüssel automatisch geliefert.'},
+      {q:'Kann ich meine Lizenz auf einen anderen PC übertragen?',a:'Jede Lizenz ist HWID-locked an eine Maschine. Du bekommst einen Reset pro Monat. Kontaktiere den Support auf Discord für Hardware-Änderungen.'},
+      {q:'Was passiert bei einem Spiel-Update?',a:'Wir überwachen Spiel-Updates in Echtzeit. Wenn Offsets brechen, deaktiviert der Loader den Cheat automatisch und wir pushen einen Fix in wenigen Stunden.'},
+      {q:'Warum nur 50 User pro Produkt?',a:'Weniger User = weniger Erkennungsrisiko. Wir hätten lieber 50 zufriedene Kunden als 500 gebannte.'},
+    ],
+  },
+};
+
+/* ═══════════════════════════════════════════
+   I18N ENGINE
+═══════════════════════════════════════════ */
+const LANGS = ['en','fr','es','de'];
+let curLang = 'en';
+
+function detectLang(){
+  const nav = (navigator.language||navigator.userLanguage||'en').toLowerCase().slice(0,2);
+  return LANGS.includes(nav) ? nav : 'en';
+}
+
+function applyLang(lang){
+  curLang = lang;
+  const t = T[lang];
+  if(!t) return;
+
+  // text
+  document.querySelectorAll('[data-i18n]').forEach(el=>{
+    const k = el.dataset.i18n;
+    if(t[k]!==undefined) el.textContent = t[k];
+  });
+  // html (for <br> in headlines)
+  document.querySelectorAll('[data-i18n-html]').forEach(el=>{
+    const k = el.dataset.i18nHtml;
+    if(t[k]!==undefined) el.innerHTML = t[k];
+  });
+
+  // render dynamic sections
+  renderFeatures(t);
+  renderGameSelector();
+  renderPricing(t);
+  renderFAQ(t);
+  renderHow(t);
+
+  // lang switcher active state
+  document.querySelectorAll('.lang-btn').forEach(b=>{
+    b.classList.toggle('on', b.dataset.lang === lang);
+  });
+
+  // re-run reveal on new elements
+  setupReveal();
+}
+
+function renderFeatures(t){
+  const grid = document.getElementById('feat-grid');
+  grid.innerHTML = t.features.map(f=>`
+    <div class="feat-card reveal">
+      <div class="feat-icon">${f.icon}</div>
+      <div class="feat-name">${f.name}</div>
+      <div class="feat-desc">${f.desc}</div>
+      <div class="feat-tags">${f.tags.map(tag=>`<span class="tag">${tag}</span>`).join('')}</div>
+    </div>
+  `).join('');
+}
+
+function renderPricing(t){
+  const grid = document.getElementById('price-grid');
+  const urls = selectedGame.products || ['#','#','#'];
+  grid.innerHTML = t.pricing.map((p,i)=>`
+    <div class="price-card${p.accent?' featured':''} reveal">
+      ${p.badge?`<div class="price-badge">${p.badge}</div>`:''}
+      <div class="price-tier">${p.tier}</div>
+      <div class="price-amount"><span class="price-currency">${p.currency}</span>${p.amount}</div>
+      <div class="price-period">${p.period}</div>
+      <div class="price-divider"></div>
+      <div class="price-features">
+        ${p.features.map(f=>`<div class="pf"><div class="pf-check">✓</div>${f}</div>`).join('')}
+      </div>
+      <a href="${urls[i]||'#'}" target="_blank" rel="noopener" class="price-btn ${p.accent?'accent':'muted'}">${t.btn_access}</a>
+    </div>
+  `).join('');
+}
+
+function renderGameSelector(){
+  const grid = document.getElementById('game-grid');
+  if(!grid) return;
+  grid.innerHTML = GAMES.map(g=>`
+    <div class="game-card${g.id===selectedGame.id?' active':''}${g.live?'':' locked'}"
+         onclick="${g.live?`selectGame('${g.id}')`:''}" >
+      <div class="game-card-icon">${g.icon}</div>
+      <div class="game-card-name">${g.name}</div>
+      <div class="game-card-abbr">${g.abbr}</div>
+      <div class="game-card-badge ${g.live?'live':'soon'}">${g.live?'Available':'Coming Soon'}</div>
+    </div>
+  `).join('');
+}
+
+function selectGame(id){
+  const g = GAMES.find(x=>x.id===id);
+  if(!g||!g.live) return;
+  selectedGame = g;
+  renderGameSelector();
+  const lang = document.querySelector('.lang-btn.on')?.dataset.lang || detectLang();
+  renderPricing(T[lang]||T.en);
+  setupReveal();
+  document.getElementById('pricing')?.scrollIntoView({behavior:'smooth',block:'nearest'});
+}
+
+function renderFAQ(t){
+  const list = document.getElementById('faq-list');
+  list.innerHTML = t.faq.map(f=>`
+    <div class="faq-item reveal" onclick="this.classList.toggle('open')">
+      <div class="faq-q">${f.q}<span class="faq-arr">+</span></div>
+      <div class="faq-a">${f.a}</div>
+    </div>
+  `).join('');
+}
+
+function renderHow(t){
+  const grid = document.getElementById('how-grid');
+  if(!grid||!t.how) return;
+  grid.innerHTML = t.how.map(h=>`
+    <div class="how-step reveal">
+      <div class="how-num">${h.num}</div>
+      <div class="how-icon">${h.icon}</div>
+      <div class="how-name">${h.name}</div>
+      <div class="how-desc">${h.desc}</div>
+    </div>
+  `).join('');
+}
+
+/* ═══════════════════════════════════════════
+   LANG SWITCHER
+═══════════════════════════════════════════ */
+function buildLangSw(){
+  const sw = document.getElementById('langSw');
+  LANGS.forEach(l=>{
+    const btn = document.createElement('button');
+    btn.className = 'lang-btn';
+    btn.dataset.lang = l;
+    btn.textContent = l.toUpperCase();
+    btn.onclick = ()=>applyLang(l);
+    sw.appendChild(btn);
+  });
+}
+
+/* ═══════════════════════════════════════════
+   SCROLL REVEAL
+═══════════════════════════════════════════ */
+function setupReveal(){
+  const obs = new IntersectionObserver(entries=>{
+    entries.forEach(e=>{
+      if(e.isIntersecting){
+        const d = e.target.dataset.d||0;
+        setTimeout(()=>e.target.classList.add('in'), parseInt(d));
+        obs.unobserve(e.target);
+      }
+    });
+  },{threshold:.10});
+
+  // stagger grid children
+  document.querySelectorAll('.feat-grid,.price-grid,.stats-grid,.faq-list,.how-grid,.game-grid').forEach(parent=>{
+    Array.from(parent.children).forEach((child,i)=>{child.dataset.d=i*70;});
+  });
+
+  document.querySelectorAll('.reveal:not(.in)').forEach(el=>obs.observe(el));
+}
+
+/* ═══════════════════════════════════════════
+   INIT
+═══════════════════════════════════════════ */
+buildLangSw();
+applyLang(detectLang());
+</script>
+</body>
+</html>
