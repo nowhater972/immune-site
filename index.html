@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>IMMUNE.GG</title>
+<title>IMMUNE.GG — Landing Page</title>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
 *{margin:0;padding:0;box-sizing:border-box;}
@@ -178,35 +178,132 @@ footer{border-top:1px solid var(--b);background:rgba(4,4,4,.65);}
 .footer-bottom p{font-size:12px;color:var(--t3);}
 .footer-disclaimer{font-size:11px;color:rgba(255,255,255,.18);max-width:420px;text-align:right;line-height:1.5;}
 
-/* ═══ HOW IT WORKS ═══ */
-.how-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:50px;}
-.how-step{padding:28px 24px;border-radius:14px;background:var(--s);border:1px solid var(--b);position:relative;overflow:hidden;transition:background .18s,border-color .18s,transform .22s cubic-bezier(.34,1.56,.64,1);display:flex;flex-direction:column;}
-.how-step::before{content:'';position:absolute;top:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,rgba(255,255,255,.10) 50%,transparent);}
-.how-step:hover{background:var(--sh);border-color:var(--bh);transform:translateY(-3px);}
-.how-num{font-size:10px;font-weight:800;letter-spacing:.18em;color:rgba(255,255,255,.18);font-family:var(--mono);margin-bottom:20px;}
-.how-icon{font-size:20px;margin-bottom:14px;color:rgba(255,255,255,.65);}
-.how-name{font-size:15.5px;font-weight:700;color:#fff;margin-bottom:8px;}
-.how-desc{font-size:13px;color:var(--t2);line-height:1.65;flex:1;}
-@media(max-width:780px){.how-grid{grid-template-columns:1fr;}}
-
-/* ═══ GAME SELECTOR ═══ */
-.game-grid{display:flex;gap:12px;margin-top:44px;flex-wrap:wrap;}
-.game-card{flex:1;min-width:150px;max-width:200px;padding:20px 18px 16px;border-radius:14px;background:var(--s);border:1px solid var(--b);cursor:pointer;position:relative;transition:background .15s,border-color .18s,transform .22s cubic-bezier(.34,1.56,.64,1);display:flex;flex-direction:column;gap:9px;user-select:none;}
-.game-card:hover:not(.locked){background:var(--sh);border-color:var(--bh);transform:translateY(-3px);}
-.game-card.active{background:rgba(255,255,255,.055);border-color:rgba(255,255,255,.18);box-shadow:0 0 40px rgba(255,255,255,.04);}
-.game-card.active::before{content:'';position:absolute;top:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,rgba(255,255,255,.32) 50%,transparent);}
-.game-card.locked{cursor:not-allowed;opacity:.35;}
-.game-card-icon{font-size:20px;color:rgba(255,255,255,.60);}
-.game-card-name{font-size:14px;font-weight:700;color:#fff;line-height:1.2;}
-.game-card-abbr{font-size:9.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--t3);font-family:var(--mono);}
-.game-card-badge{font-size:9px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;padding:2px 7px;border-radius:4px;width:fit-content;margin-top:2px;}
-.game-card-badge.live{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);color:rgba(255,255,255,.55);}
-.game-card-badge.soon{background:rgba(255,255,255,.025);border:1px solid rgba(255,255,255,.06);color:rgba(255,255,255,.22);}
-@media(max-width:780px){.game-grid{gap:8px;}.game-card{min-width:120px;}}
-
 /* ═══ SCROLL REVEAL ═══ */
 .reveal{opacity:0;transform:translateY(26px);transition:opacity .62s cubic-bezier(.22,1,.36,1),transform .62s cubic-bezier(.22,1,.36,1);}
 .reveal.in{opacity:1;transform:translateY(0);}
+
+/* ═══ NAV DL ═══ */
+.nav-dl-btn{padding:7px 18px;border-radius:7px;font-size:13px;font-weight:700;letter-spacing:.04em;background:#fff;color:#000;text-decoration:none;transition:opacity .15s,transform .2s cubic-bezier(.34,1.56,.64,1);}
+.nav-dl-btn:hover{opacity:.85;transform:translateY(-1px);}
+
+/* ═══ SOLARA CARD ═══ */
+.sol-card-wrap{width:100%;max-width:560px;}
+.sol-card-info{margin-top:12px;padding:16px 20px;border-radius:12px;border:1px solid rgba(255,255,255,.07);background:rgba(255,255,255,.018);transition:background .15s,border-color .15s;cursor:pointer;}
+.sol-card-info:hover{background:rgba(255,255,255,.042);border-color:rgba(255,255,255,.13);}
+.sol-card-title{display:flex;align-items:center;gap:10px;margin-bottom:7px;}
+.sol-name{font-size:15px;font-weight:700;color:#fff;}
+.sol-badge{font-size:10px;font-weight:700;letter-spacing:.10em;padding:3px 9px;border-radius:4px;background:rgba(255,255,255,.10);color:rgba(255,255,255,.65);border:1px solid rgba(255,255,255,.12);}
+.sol-arrow{margin-left:auto;color:rgba(255,255,255,.32);font-size:14px;transition:transform .15s;}
+.sol-card-info:hover .sol-arrow{transform:translateX(3px);}
+.sol-card-desc{font-size:12px;color:var(--t3);line-height:1.7;}
+
+/* ═══ GAME SELECTOR ═══ */
+.game-sel-sec{max-width:1100px;margin:0 auto 100px;padding:0 24px;}
+.game-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:48px;}
+.game-card{padding:28px 24px 24px;border-radius:16px;border:1px solid rgba(255,255,255,.07);background:rgba(255,255,255,.018);transition:border-color .2s,background .2s;}
+.game-card.active{background:rgba(255,255,255,.042);border-color:rgba(255,255,255,.18);}
+.game-card:not(.active){opacity:.5;}
+.game-card:hover:not(.active){opacity:.7;border-color:rgba(255,255,255,.1);}
+.game-ic{margin-bottom:14px;color:rgba(255,255,255,.5);font-size:17px;line-height:1;}
+.game-name{font-size:15px;font-weight:700;color:rgba(255,255,255,.9);margin-bottom:3px;}
+.game-code{font-size:10px;font-family:var(--mono);color:rgba(255,255,255,.22);margin-bottom:14px;letter-spacing:.08em;}
+.game-badge{display:inline-block;font-size:9px;font-weight:700;letter-spacing:.1em;padding:3px 9px;border-radius:4px;}
+.game-badge.avail{background:rgba(255,255,255,.1);color:rgba(255,255,255,.85);}
+.game-badge.soon{background:transparent;color:rgba(255,255,255,.25);border:1px solid rgba(255,255,255,.08);}
+
+/* ═══ DOWNLOAD ═══ */
+.dl-sec{padding:100px 24px;}
+.dl-sec-header{text-align:center;margin-bottom:36px;}
+.dl-sec-title{font-size:clamp(32px,5vw,52px);font-weight:900;letter-spacing:-.03em;color:#fff;margin-bottom:8px;}
+.dl-sec-sub{font-size:13px;color:var(--t3);}
+.dl-view{display:none;}
+.dl-view.active{display:block;}
+.dl-ver-card{cursor:pointer;}
+.dl-versions-wrap{width:100%;max-width:560px;margin:0 auto;}
+.dl-bread{display:flex;align-items:center;gap:8px;max-width:560px;margin:0 auto 28px;}
+.dl-back-btn{background:none;border:none;cursor:pointer;font-size:14px;color:rgba(255,255,255,.55);padding:0;font-family:inherit;transition:color .15s;}
+.dl-back-btn:hover{color:#fff;}
+.dl-bread-sep{color:rgba(255,255,255,.2);font-size:14px;}
+.dl-bread-ver{font-size:14px;color:rgba(255,255,255,.85);}
+.dl-mirror-list{display:flex;flex-direction:column;gap:10px;max-width:560px;margin:0 auto;}
+.dl-mirror-row{display:flex;align-items:center;gap:14px;padding:16px 20px;border-radius:12px;border:1px solid rgba(255,255,255,.08);background:rgba(255,255,255,.022);text-decoration:none;transition:background .15s,border-color .15s;}
+.dl-mirror-row:hover{background:rgba(255,255,255,.054);border-color:rgba(255,255,255,.15);}
+.dl-mir-icon{width:36px;height:36px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:800;color:#fff;flex-shrink:0;}
+.dl-mir-icon.lv{background:#f07d2c;}
+.dl-mir-icon.ll{background:linear-gradient(135deg,#8b5cf6 0%,#ec4899 100%);}
+.dl-mir-name{flex:1;font-size:15px;font-weight:600;color:#fff;}
+.dl-mir-arr{color:rgba(255,255,255,.32);font-size:16px;transition:transform .15s;}
+.dl-mirror-row:hover .dl-mir-arr{transform:translateX(2px);}
+.dl-mirror-note{font-size:12px;color:var(--t3);margin:14px auto 0;text-align:center;line-height:1.6;max-width:560px;}
+.dl-preview{width:100%;max-width:520px;border-radius:12px;background:rgba(10,10,14,.95);border:1px solid rgba(255,255,255,.08);overflow:hidden;box-shadow:0 32px 80px rgba(0,0,0,.7);}
+.mock-bar{height:36px;display:flex;align-items:center;gap:6px;padding:0 14px;background:rgba(255,255,255,.025);border-bottom:1px solid rgba(255,255,255,.06);}
+.mock-dot{width:9px;height:9px;border-radius:50%;}
+.mock-dot.r{background:#ff5f57;}.mock-dot.y{background:#febc2e;}.mock-dot.g{background:#28c840;}
+.mock-name{font-size:11px;color:rgba(255,255,255,.25);margin-left:8px;font-weight:600;letter-spacing:.08em;}
+.mock-tabs{display:flex;padding:0 14px;border-bottom:1px solid rgba(255,255,255,.06);}
+.mock-tab{font-size:11px;color:rgba(255,255,255,.3);padding:8px 12px;border-bottom:1px solid transparent;margin-bottom:-1px;}
+.mock-act{color:rgba(255,255,255,.8);border-color:rgba(255,255,255,.4);}
+.mock-body{display:grid;grid-template-columns:1fr 1fr;padding:14px;}
+.mock-col{display:flex;flex-direction:column;gap:3px;}
+.mock-row{display:flex;align-items:center;justify-content:space-between;padding:6px 8px;border-radius:5px;font-size:11px;color:rgba(255,255,255,.45);}
+.mock-tog{width:28px;height:14px;border-radius:7px;background:rgba(255,255,255,.1);flex-shrink:0;}
+.mock-on{background:rgba(255,255,255,.75);}
+
+/* ═══ SCREENSHOT SHOWCASE ═══ */
+.ss-sec{margin:0 auto 100px;max-width:1100px;padding:0 24px;}
+.ss-grid{display:grid;grid-template-columns:1.6fr 1fr;gap:16px;align-items:start;margin-top:48px;}
+.ss-main-card{border-radius:16px;overflow:hidden;border:1px solid rgba(124,58,237,.35);box-shadow:0 0 70px rgba(124,58,237,.14),0 0 140px rgba(124,58,237,.06),0 32px 90px rgba(0,0,0,.72);}
+.ss-side{display:flex;flex-direction:column;gap:14px;}
+.ss-mini-card{border-radius:12px;overflow:hidden;border:1px solid rgba(124,58,237,.22);box-shadow:0 0 36px rgba(124,58,237,.07),0 18px 50px rgba(0,0,0,.55);}
+.lc-bar{height:34px;display:flex;align-items:center;padding:0 12px;gap:8px;background:#030308;border-bottom:1px solid rgba(124,58,237,.18);}
+.lc-dot{width:7px;height:7px;border-radius:50%;background:rgba(124,58,237,.85);box-shadow:0 0 8px rgba(124,58,237,.7);}
+.lc-name{font-size:10px;font-weight:800;letter-spacing:.17em;color:rgba(255,255,255,.8);}
+.lc-sp{flex:1;}
+.lc-ver{font-size:8.5px;font-family:'JetBrains Mono',monospace;color:rgba(124,58,237,.5);}
+.lc-ctrls{display:flex;gap:4px;}
+.lc-c{width:10px;height:10px;border-radius:50%;background:rgba(255,255,255,.10);}
+.lc-body{display:flex;height:360px;background:#060611;}
+.lc-side{width:112px;flex-shrink:0;background:#030308;border-right:1px solid rgba(124,58,237,.12);padding:10px 6px;display:flex;flex-direction:column;gap:1px;}
+.lc-sec{font-size:7px;font-weight:700;letter-spacing:.13em;text-transform:uppercase;color:rgba(124,58,237,.4);padding:4px 8px 2px;}
+.lc-nav{padding:6px 8px;border-radius:6px;font-size:9px;font-weight:500;color:rgba(255,255,255,.25);cursor:default;display:flex;align-items:center;gap:5px;}
+.lc-nav.on{color:rgba(255,255,255,.88);background:rgba(124,58,237,.18);border-left:2px solid rgba(124,58,237,.8);padding-left:6px;}
+.lc-mark{width:4px;height:4px;border-radius:50%;background:rgba(124,58,237,.8);flex-shrink:0;}
+.lc-main{flex:1;padding:12px 14px;overflow:hidden;display:flex;flex-direction:column;gap:8px;}
+.lc-tabs{display:flex;gap:2px;margin-bottom:2px;}
+.lc-tab{padding:3px 10px;border-radius:4px;font-size:8px;font-weight:600;color:rgba(255,255,255,.25);}
+.lc-tab.on{color:rgba(255,255,255,.88);background:rgba(124,58,237,.2);border:1px solid rgba(124,58,237,.35);}
+.lc-gh{font-size:7px;font-weight:700;letter-spacing:.13em;text-transform:uppercase;color:rgba(124,58,237,.5);margin:3px 0;}
+.lc-panel{background:rgba(124,58,237,.04);border:1px solid rgba(124,58,237,.12);border-radius:7px;overflow:hidden;}
+.lc-row{display:flex;align-items:center;padding:7px 10px;border-bottom:1px solid rgba(124,58,237,.07);font-size:9px;color:rgba(255,255,255,.55);}
+.lc-row:last-child{border-bottom:none;}
+.lc-rsp{flex:1;}
+.lc-tog{width:24px;height:13px;border-radius:7px;flex-shrink:0;}
+.lc-tog.on{background:linear-gradient(90deg,#7c3aed,#9333ea);box-shadow:0 0 8px rgba(124,58,237,.5);}
+.lc-tog.off{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.05);}
+.lc-sw{width:11px;height:11px;border-radius:3px;margin-right:5px;flex-shrink:0;}
+.lc-status{height:22px;display:flex;align-items:center;padding:0 12px;gap:8px;background:#030308;border-top:1px solid rgba(124,58,237,.12);font-size:7.5px;font-family:'JetBrains Mono',monospace;color:rgba(255,255,255,.25);}
+.lc-udot{width:5px;height:5px;border-radius:50%;background:rgba(34,197,94,.9);box-shadow:0 0 8px rgba(34,197,94,.6);flex-shrink:0;animation:blink 2.4s ease-in-out infinite;}
+.lc-ok{color:rgba(34,197,94,.85);font-weight:700;}
+.lc-sep2{width:1px;height:8px;background:rgba(124,58,237,.2);}
+.esp-view{background:#0a0a12;position:relative;height:155px;overflow:hidden;}
+.esp-box{position:absolute;border:1px solid;border-radius:2px;}
+.esp-nm{position:absolute;font-size:7px;font-family:'JetBrains Mono',monospace;font-weight:600;top:-11px;left:0;white-space:nowrap;}
+.esp-hpb{position:absolute;left:-5px;top:0;width:3px;border-radius:1px;}
+.cfg-view{background:#060611;display:flex;height:155px;overflow:hidden;}
+.cfg-side{width:70px;background:#030308;border-right:1px solid rgba(124,58,237,.1);padding:8px 5px;display:flex;flex-direction:column;gap:1px;}
+.cfg-item{padding:4px 6px;border-radius:4px;font-size:7.5px;color:rgba(255,255,255,.22);font-weight:500;}
+.cfg-item.on{color:rgba(255,255,255,.8);background:rgba(124,58,237,.18);}
+.cfg-main{flex:1;padding:8px 10px;display:flex;flex-direction:column;gap:4px;}
+.cfg-row{display:flex;align-items:center;gap:5px;padding:4px 8px;border-radius:4px;background:rgba(124,58,237,.04);border:1px solid rgba(124,58,237,.08);font-size:8px;color:rgba(255,255,255,.45);}
+.cfg-val{margin-left:auto;font-family:'JetBrains Mono',monospace;font-size:7.5px;color:rgba(124,58,237,.8);}
+.cfg-sld{flex:1;height:2px;border-radius:1px;background:rgba(124,58,237,.18);position:relative;margin:0 3px;}
+.cfg-thmb{position:absolute;width:7px;height:7px;border-radius:50%;background:#7c3aed;top:-2.5px;box-shadow:0 0 6px rgba(124,58,237,.8);}
+.ss-info{display:flex;align-items:center;gap:14px;margin-top:18px;padding:16px 20px;border-radius:12px;border:1px solid rgba(124,58,237,.18);background:rgba(124,58,237,.04);}
+.ss-vname{font-size:16px;font-weight:700;color:#fff;}
+.ss-badge{font-size:10px;font-weight:700;letter-spacing:.1em;padding:3px 10px;border-radius:4px;background:rgba(124,58,237,.2);border:1px solid rgba(124,58,237,.4);color:rgba(167,139,250,.9);flex-shrink:0;}
+.ss-desc{font-size:12px;color:rgba(255,255,255,.32);flex:1;}
+.ss-arr{width:38px;height:38px;border-radius:9px;background:rgba(124,58,237,.18);border:1px solid rgba(124,58,237,.35);display:flex;align-items:center;justify-content:center;font-size:17px;color:rgba(167,139,250,.9);text-decoration:none;flex-shrink:0;transition:background .15s,transform .2s cubic-bezier(.34,1.56,.64,1);}
+.ss-arr:hover{background:rgba(124,58,237,.35);transform:translateX(2px);}
 
 @media(max-width:780px){
   .feat-grid,.price-grid{grid-template-columns:1fr;}
@@ -214,53 +311,14 @@ footer{border-top:1px solid var(--b);background:rgba(4,4,4,.65);}
   .footer-inner{grid-template-columns:1fr 1fr;}
   .nav-links{display:none;}
   .footer-disclaimer{text-align:left;}
+  .dl-versions-wrap,.dl-bread,.dl-mirror-list,.dl-mirror-note{max-width:100%;}
+  .ss-grid{grid-template-columns:1fr;}
+  .ss-side{flex-direction:row;}
+  .ss-mini-card{flex:1;min-width:0;}
 }
-
-/* ═══ GOLD CARD ═══ */
-.price-card.gold{background:rgba(255,255,255,.034);border-color:rgba(255,255,255,.14);box-shadow:0 0 80px rgba(255,255,255,.05);}
-.price-card.gold::before{content:'';position:absolute;top:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,rgba(255,255,255,.45) 50%,transparent);}
-.price-badge.crown{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);color:rgba(255,255,255,.85);}
-.price-btn.gold-btn{background:#fff;color:#060606;border:none;font-weight:700;}
-.price-btn.gold-btn:hover{background:rgba(255,255,255,.88);}
-.pf-lock{color:rgba(255,255,255,.18)!important;font-size:10px;}
-.pf-locked{color:rgba(255,255,255,.22);text-decoration:line-through;text-decoration-color:rgba(255,255,255,.12);}
-
-/* ═══ LIFETIME MODAL ═══ */
-.lf-overlay{position:fixed;inset:0;background:rgba(0,0,0,.72);backdrop-filter:blur(6px);z-index:9000;display:none;align-items:center;justify-content:center;}
-.lf-overlay.open{display:flex;}
-.lf-modal{background:#0d0d0d;border:1px solid rgba(255,255,255,.12);border-radius:20px;padding:40px 36px 36px;max-width:400px;width:90%;position:relative;box-shadow:0 0 120px rgba(0,0,0,.8);}
-.lf-modal::before{content:'';position:absolute;top:0;left:0;right:0;height:1px;border-radius:20px 20px 0 0;background:linear-gradient(90deg,transparent,rgba(255,255,255,.35) 50%,transparent);}
-.lf-close{position:absolute;top:16px;right:18px;background:none;border:none;color:rgba(255,255,255,.35);font-size:20px;cursor:pointer;line-height:1;padding:4px;}
-.lf-close:hover{color:#fff;}
-.lf-title{font-size:18px;font-weight:800;color:#fff;margin-bottom:6px;letter-spacing:-.01em;}
-.lf-sub{font-size:13px;color:var(--t2);margin-bottom:28px;line-height:1.5;}
-.lf-opt{display:block;width:100%;padding:16px 20px;border-radius:12px;border:1px solid rgba(255,255,255,.10);background:var(--s);color:#fff;text-decoration:none;font-size:14px;font-weight:600;text-align:center;transition:background .15s,border-color .15s;margin-bottom:12px;cursor:pointer;}
-.lf-opt:hover{background:var(--sh);border-color:rgba(255,255,255,.22);}
-.lf-opt.primary{background:#fff;color:#060606;border-color:transparent;}
-.lf-opt.primary:hover{background:rgba(255,255,255,.88);}
-.lf-opt-label{font-size:11px;font-weight:500;color:var(--t3);display:block;margin-top:3px;}
-.lf-or{text-align:center;font-size:11px;color:var(--t3);margin-bottom:12px;letter-spacing:.06em;}
 </style>
 </head>
 <body>
-
-<!-- LIFETIME MODAL -->
-<div class="lf-overlay" id="lifetime-modal" onclick="if(event.target===this)this.classList.remove('open')">
-  <div class="lf-modal">
-    <button class="lf-close" onclick="document.getElementById('lifetime-modal').classList.remove('open')">✕</button>
-    <div class="lf-title">👑 Lifetime — 85€</div>
-    <div class="lf-sub">Choisissez votre méthode de paiement pour accéder au plan Gold.</div>
-    <a href="https://immune-backend.onrender.com/checkout/stripe/lifetime" class="lf-opt primary" target="_blank" rel="noopener">
-      💳 Carte bancaire
-      <span class="lf-opt-label">Visa · Mastercard · via Stripe</span>
-    </a>
-    <div class="lf-or">— ou —</div>
-    <a href="https://immune-gg.mysellauth.com/product/immunegg-lifetime-cs2" class="lf-opt" target="_blank" rel="noopener">
-      ₿ Bitcoin · PayPal Family
-      <span class="lf-opt-label">via SellAuth · livraison instantanée</span>
-    </a>
-  </div>
-</div>
 
 <div class="orbs"><div class="orb o1"></div><div class="orb o2"></div></div>
 
@@ -271,13 +329,13 @@ footer{border-top:1px solid var(--b);background:rgba(4,4,4,.65);}
   <a href="#" class="nav-logo"><div class="nav-logo-dot"></div>IMMUNE.GG</a>
   <div class="nav-links">
     <a href="#features" data-i18n="nav_features">Features</a>
-    <a href="#games" data-i18n="nav_pricing">Pricing</a>
+    <a href="#pricing" data-i18n="nav_pricing">Pricing</a>
     <a href="#faq" data-i18n="nav_faq">FAQ</a>
-    <a href="https://discord.gg/VHaPwRNcQf" target="_blank">Discord</a>
+    <a href="#">Discord</a>
   </div>
   <div class="nav-right">
     <div class="lang-sw" id="langSw"></div>
-    <a href="#games" class="nav-cta" data-i18n="nav_cta">Get Access</a>
+    <a href="#download" class="nav-dl-btn" data-i18n="nav_download">Download</a>
   </div>
 </nav>
 
@@ -285,12 +343,14 @@ footer{border-top:1px solid var(--b);background:rgba(4,4,4,.65);}
 <div class="hero">
   <div class="hero-badge reveal"><div class="badge-dot"></div><span data-i18n="badge">Currently Undetected</span></div>
   <h1 class="reveal" data-i18n-html="h1">Undetected.<br>Precise.<br>Premium.</h1>
-  <p class="hero-sub reveal" data-i18n="sub">A private cheat shop built for people who know the difference. Invite-only. No compromises.</p>
+  <p class="hero-sub reveal" data-i18n="sub">A private cheat shop built for people who know the difference. Limited slots. No compromises.</p>
   <div class="hero-btns reveal">
     <a href="#pricing" class="btn-primary" data-i18n="btn_access">Get Access</a>
-    <a href="https://discord.gg/VHaPwRNcQf" target="_blank" class="btn-secondary" data-i18n="btn_discord">Join Discord</a>
+    <a href="#download" class="btn-secondary" data-i18n="dl_btn">Download Loader</a>
+    <a href="#" class="btn-secondary" data-i18n="btn_discord">Join Discord</a>
   </div>
-  <p class="hero-note reveal" data-i18n="note">🔥 Use code LAUNCH — 1st month discount · Crypto · Instant delivery</p>
+  <p class="hero-note reveal" data-i18n="note">Max 50 users per product · Crypto payments · Instant delivery</p>
+  <p class="hero-note reveal" style="margin-top:6px;" data-i18n="dl_note">Disable antivirus before launch · Requires .NET 6.0 Runtime</p>
 
   <!-- PREVIEW -->
   <div class="preview-wrap reveal">
@@ -299,7 +359,7 @@ footer{border-top:1px solid var(--b);background:rgba(4,4,4,.65);}
       <div class="preview-win">
         <div class="pw-bar">
           <div class="pw-logo-dot"></div><span class="pw-logo">IMMUNE.GG</span>
-          <span class="pw-sp"></span><span class="pw-ver">v2.3.0-stable</span>
+          <span class="pw-sp"></span><span class="pw-ver">v2.1.4-stable</span>
           <div class="pw-ctrls">
             <div class="pw-ctrl" style="background:rgba(255,255,255,.18);"></div>
             <div class="pw-ctrl" style="background:rgba(255,255,255,.26);"></div>
@@ -309,52 +369,40 @@ footer{border-top:1px solid var(--b);background:rgba(4,4,4,.65);}
         <div class="pw-body">
           <div class="pw-side">
             <div class="pw-sec">Main</div>
-            <div class="pw-ni">Legit</div>
+            <div class="pw-ni on">Legit</div>
             <div class="pw-ni">Rage</div>
+            <div class="pw-ni">Anti-Aim</div>
             <div class="pw-sec" style="margin-top:5px;">Render</div>
             <div class="pw-ni">Visuals</div>
             <div class="pw-ni">Misc</div>
-            <div class="pw-sec" style="margin-top:5px;">Settings</div>
-            <div class="pw-ni on">Config</div>
+            <div class="pw-ni" style="margin-top:5px;">Config</div>
           </div>
           <div class="pw-main">
             <div class="pw-stab">
-              <div class="pw-st on">Profiles</div>
-              <div class="pw-st">Git History</div>
+              <div class="pw-st on">Aimbot</div>
+              <div class="pw-st">Anti-Recoil</div>
+              <div class="pw-st">Movement</div>
             </div>
-            <div class="pw-gh">Active Profile</div>
+            <div class="pw-gh">Aimbot</div>
             <div class="pw-panel">
-              <div class="pw-row" style="font-family:var(--mono);font-size:9px;">
-                <span class="pw-row-sp" style="color:rgba(255,255,255,.85);">ranked</span>
-                <span style="font-size:8px;color:rgba(255,255,255,.30);">clean</span>
-              </div>
-              <div style="display:flex;align-items:center;gap:6px;padding:5px 11px;">
-                <span style="font-size:7.5px;color:rgba(255,255,255,.30);flex-shrink:0;letter-spacing:.08em;">RISK</span>
-                <div style="flex:1;height:3px;border-radius:2px;background:rgba(255,255,255,.07);overflow:hidden;">
-                  <div style="width:12%;height:100%;background:rgba(255,255,255,.52);border-radius:2px;"></div>
-                </div>
-                <span style="font-size:7.5px;font-family:var(--mono);color:rgba(255,255,255,.45);">0.12</span>
-              </div>
+              <div class="pw-row"><span class="pw-row-sp">Enable</span><div class="pw-tog on"></div></div>
+              <div class="pw-row"><span class="pw-row-sp">Silent Aim</span><div class="pw-tog on"></div></div>
+              <div class="pw-row"><span class="pw-row-sp">Draw FOV Circle</span><div class="pw-tog off"></div></div>
+              <div class="pw-row"><span class="pw-row-sp">Backtrack</span><div class="pw-tog off"></div></div>
             </div>
-            <div class="pw-gh" style="margin-top:5px;">Presets</div>
-            <div style="display:flex;gap:4px;">
-              <div style="flex:1;text-align:center;padding:4px 0;border-radius:5px;font-size:8px;font-weight:600;background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.07);color:rgba(255,255,255,.40);">Casual</div>
-              <div style="flex:1;text-align:center;padding:4px 0;border-radius:5px;font-size:8px;font-weight:700;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);color:rgba(255,255,255,.88);">Ranked</div>
-              <div style="flex:1;text-align:center;padding:4px 0;border-radius:5px;font-size:8px;font-weight:600;background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.07);color:rgba(255,255,255,.40);">Rage</div>
-            </div>
-            <div class="pw-gh" style="margin-top:5px;">Saved Profiles</div>
+            <div class="pw-gh" style="margin-top:5px;">Players</div>
             <div class="pw-panel">
-              <div class="pw-row" style="font-size:8.5px;color:rgba(255,255,255,.32);">default</div>
-              <div class="pw-row" style="font-size:8.5px;color:rgba(255,255,255,.85);background:rgba(255,255,255,.04);">▶ ranked</div>
-              <div class="pw-row" style="font-size:8.5px;color:rgba(255,255,255,.32);border-bottom:none;">clutch_mode</div>
+              <div class="pw-row"><span class="pw-row-sp">Box ESP</span><div class="pw-swatch" style="background:#fff;opacity:.55;"></div><div class="pw-tog on"></div></div>
+              <div class="pw-row"><span class="pw-row-sp">Skeleton</span><div class="pw-swatch" style="background:#ccc;opacity:.45;"></div><div class="pw-tog on"></div></div>
+              <div class="pw-row"><span class="pw-row-sp">Health Bar</span><div class="pw-tog on"></div></div>
             </div>
           </div>
         </div>
         <div class="pw-status">
           <div class="pw-udot"></div><span class="pw-w">UNDETECTED</span>
-          <div class="pw-sep"></div><span>Profile: ranked</span>
-          <div class="pw-sep"></div><span>Risk 0.12</span>
-          <div class="pw-sep"></div><span>Snap #47</span>
+          <div class="pw-sep"></div><span>EAC Bypassed</span>
+          <div class="pw-sep"></div><span>120 FPS</span>
+          <div class="pw-sep"></div><span>2h 34m</span>
         </div>
       </div>
     </div>
@@ -364,10 +412,136 @@ footer{border-top:1px solid var(--b);background:rgba(4,4,4,.65);}
 <!-- STATS -->
 <div class="stats-wrap">
   <div class="stats-grid">
-    <div class="stat reveal"><span class="stat-val">156</span><span class="stat-lbl" data-i18n="stat_days">Days Undetected</span></div>
+    <div class="stat reveal"><span class="stat-val">142</span><span class="stat-lbl" data-i18n="stat_days">Days Undetected</span></div>
     <div class="stat reveal"><span class="stat-val">48</span><span class="stat-lbl" data-i18n="stat_users">Active Users</span></div>
     <div class="stat reveal"><span class="stat-val">&lt;24h</span><span class="stat-lbl" data-i18n="stat_update">Update Turnaround</span></div>
     <div class="stat reveal"><span class="stat-val">3</span><span class="stat-lbl" data-i18n="stat_games">Supported Games</span></div>
+  </div>
+</div>
+
+<!-- SCREENSHOT SHOWCASE -->
+<div class="sec ss-sec">
+  <div class="sec-label reveal">Aperçu du produit</div>
+  <div class="sec-title reveal">Ce que tu obtiens.<br>Exactement ça.</div>
+  <div class="sec-sub reveal">Chaque pixel du launcher que tu ouvres. Pas un rendu marketing.</div>
+  <div class="ss-grid reveal">
+    <div class="ss-main-card">
+      <div class="lc-bar">
+        <div class="lc-dot"></div>
+        <span class="lc-name">IMMUNE.GG</span>
+        <span class="lc-sp"></span>
+        <span class="lc-ver">v2.1.4-stable</span>
+        <div class="lc-ctrls"><div class="lc-c"></div><div class="lc-c"></div><div class="lc-c"></div></div>
+      </div>
+      <div class="lc-body">
+        <div class="lc-side">
+          <div class="lc-sec">Main</div>
+          <div class="lc-nav on"><div class="lc-mark"></div>Legit</div>
+          <div class="lc-nav">Rage</div>
+          <div class="lc-nav">Anti-Aim</div>
+          <div class="lc-sec" style="margin-top:5px;">Render</div>
+          <div class="lc-nav">Visuals</div>
+          <div class="lc-nav">Misc</div>
+          <div class="lc-sec" style="margin-top:5px;">Tools</div>
+          <div class="lc-nav">Config</div>
+          <div class="lc-nav">Stats</div>
+        </div>
+        <div class="lc-main">
+          <div class="lc-tabs">
+            <div class="lc-tab on">Aimbot</div>
+            <div class="lc-tab">Anti-Recoil</div>
+            <div class="lc-tab">Movement</div>
+          </div>
+          <div class="lc-gh">Aimbot</div>
+          <div class="lc-panel">
+            <div class="lc-row"><div class="lc-sw" style="background:rgba(124,58,237,.4);border:1px solid rgba(124,58,237,.5);"></div><span class="lc-rsp">Enable</span><div class="lc-tog on"></div></div>
+            <div class="lc-row"><div class="lc-sw" style="background:rgba(124,58,237,.2);border:1px solid rgba(124,58,237,.25);"></div><span class="lc-rsp">Silent Aim</span><div class="lc-tog on"></div></div>
+            <div class="lc-row"><div class="lc-sw" style="background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.08);"></div><span class="lc-rsp">Draw FOV Circle</span><div class="lc-tog off"></div></div>
+            <div class="lc-row"><div class="lc-sw" style="background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.08);"></div><span class="lc-rsp">Backtrack</span><div class="lc-tog off"></div></div>
+          </div>
+          <div class="lc-gh" style="margin-top:5px;">Players</div>
+          <div class="lc-panel">
+            <div class="lc-row"><span class="lc-rsp">Box ESP</span><div style="width:10px;height:10px;border-radius:2px;background:rgba(255,100,100,.7);margin-right:5px;"></div><div class="lc-tog on"></div></div>
+            <div class="lc-row"><span class="lc-rsp">Health Bar</span><div class="lc-tog on"></div></div>
+            <div class="lc-row"><span class="lc-rsp">Skeleton</span><div class="lc-tog on"></div></div>
+            <div class="lc-row"><span class="lc-rsp">Distance Label</span><div class="lc-tog off"></div></div>
+          </div>
+          <div class="lc-gh" style="margin-top:5px;">Advanced</div>
+          <div class="lc-panel">
+            <div class="lc-row" style="gap:6px;"><span class="lc-rsp">FOV</span><div style="flex:1;height:2px;border-radius:1px;background:rgba(124,58,237,.18);position:relative;"><div style="position:absolute;left:0;top:0;bottom:0;width:35%;background:linear-gradient(90deg,#7c3aed,#9333ea);border-radius:1px;"></div><div style="position:absolute;width:7px;height:7px;border-radius:50%;background:#7c3aed;top:-2.5px;left:calc(35% - 3.5px);box-shadow:0 0 6px rgba(124,58,237,.8);"></div></div><span style="font-size:8px;font-family:monospace;color:rgba(124,58,237,.8);">35°</span></div>
+            <div class="lc-row" style="gap:6px;"><span class="lc-rsp">Smooth</span><div style="flex:1;height:2px;border-radius:1px;background:rgba(124,58,237,.18);position:relative;"><div style="position:absolute;left:0;top:0;bottom:0;width:65%;background:linear-gradient(90deg,#7c3aed,#9333ea);border-radius:1px;"></div><div style="position:absolute;width:7px;height:7px;border-radius:50%;background:#7c3aed;top:-2.5px;left:calc(65% - 3.5px);box-shadow:0 0 6px rgba(124,58,237,.8);"></div></div><span style="font-size:8px;font-family:monospace;color:rgba(124,58,237,.8);">6.5</span></div>
+          </div>
+        </div>
+      </div>
+      <div class="lc-status">
+        <div class="lc-udot"></div>
+        <span class="lc-ok">UNDETECTED</span>
+        <div class="lc-sep2"></div><span>EAC Bypassed</span>
+        <div class="lc-sep2"></div><span>120 FPS</span>
+        <div class="lc-sep2"></div><span>2h 34m</span>
+        <div class="lc-sep2"></div><span>Lifetime</span>
+      </div>
+    </div>
+    <div class="ss-side">
+      <div class="ss-mini-card">
+        <div class="lc-bar" style="height:28px;">
+          <div class="lc-dot" style="width:5px;height:5px;"></div>
+          <span class="lc-name" style="font-size:8px;">IMMUNE.GG — ESP</span>
+          <span class="lc-sp"></span>
+          <span class="lc-ver">CS2</span>
+        </div>
+        <div class="esp-view">
+          <div class="esp-box" style="left:18%;top:20%;width:12%;height:38%;border-color:rgba(255,80,80,.8);">
+            <span class="esp-nm" style="color:rgba(255,80,80,.9);">CT-01 · 14m</span>
+            <div class="esp-hpb" style="height:80%;background:rgba(34,197,94,.8);box-shadow:0 0 4px rgba(34,197,94,.5);"></div>
+          </div>
+          <div class="esp-box" style="right:12%;top:30%;width:11%;height:30%;border-color:rgba(255,80,80,.65);">
+            <span class="esp-nm" style="color:rgba(255,80,80,.7);">CT-02 · 31m</span>
+            <div class="esp-hpb" style="height:40%;background:rgba(255,165,0,.8);box-shadow:0 0 4px rgba(255,165,0,.5);"></div>
+          </div>
+          <div class="esp-box" style="left:52%;top:52%;width:9%;height:26%;border-color:rgba(124,58,237,.6);">
+            <span class="esp-nm" style="color:rgba(167,139,250,.8);">T-01 · 8m</span>
+            <div class="esp-hpb" style="height:95%;background:rgba(124,58,237,.8);box-shadow:0 0 4px rgba(124,58,237,.5);"></div>
+          </div>
+          <div style="position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:12px;height:12px;">
+            <div style="position:absolute;left:5px;top:0;width:2px;height:5px;background:rgba(255,255,255,.75);"></div>
+            <div style="position:absolute;left:5px;bottom:0;width:2px;height:5px;background:rgba(255,255,255,.75);"></div>
+            <div style="position:absolute;top:5px;left:0;width:5px;height:2px;background:rgba(255,255,255,.75);"></div>
+            <div style="position:absolute;top:5px;right:0;width:5px;height:2px;background:rgba(255,255,255,.75);"></div>
+          </div>
+          <div style="position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:70px;height:70px;border-radius:50%;border:1px solid rgba(124,58,237,.3);pointer-events:none;"></div>
+        </div>
+      </div>
+      <div class="ss-mini-card">
+        <div class="lc-bar" style="height:28px;">
+          <div class="lc-dot" style="width:5px;height:5px;"></div>
+          <span class="lc-name" style="font-size:8px;">IMMUNE.GG — Config</span>
+          <span class="lc-sp"></span>
+          <span class="lc-ver">Cloud</span>
+        </div>
+        <div class="cfg-view">
+          <div class="cfg-side">
+            <div class="cfg-item on">Default</div>
+            <div class="cfg-item">Legit+</div>
+            <div class="cfg-item">Rage</div>
+            <div class="cfg-item">Heavy</div>
+          </div>
+          <div class="cfg-main">
+            <div class="lc-gh" style="margin:0 0 2px;">Settings</div>
+            <div class="cfg-row">FOV<span class="cfg-val">35°</span></div>
+            <div class="cfg-row">Smooth<div class="cfg-sld" style="margin-left:5px;"><div style="position:absolute;left:0;top:0;bottom:0;width:60%;background:linear-gradient(90deg,#7c3aed,#9333ea);border-radius:1px;"></div><div class="cfg-thmb" style="left:calc(60% - 3.5px);"></div></div><span class="cfg-val">6.5</span></div>
+            <div class="cfg-row">Backtrack<div class="lc-tog off" style="margin-left:auto;width:20px;height:11px;border-radius:5px;"></div></div>
+            <div class="cfg-row" style="color:rgba(34,197,94,.75);">Cloud Sync<span style="margin-left:auto;font-size:7px;font-weight:700;">Synced ✓</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="ss-info reveal">
+    <span class="ss-vname">IMMUNE.GG v2.1.4</span>
+    <span class="ss-badge">RECOMMANDÉ</span>
+    <span class="ss-desc">External · CS2 · EAC Bypassed · Windows 10/11</span>
+    <a href="#download" class="ss-arr">→</a>
   </div>
 </div>
 
@@ -379,26 +553,43 @@ footer{border-top:1px solid var(--b);background:rgba(4,4,4,.65);}
   <div class="feat-grid" id="feat-grid"></div>
 </div>
 
-<!-- HOW IT WORKS -->
-<div class="sec" id="how">
-  <div class="sec-label reveal" data-i18n="s_how_label">How it works</div>
-  <div class="sec-title reveal" data-i18n-html="s_how_title">Three steps.<br>That's it.</div>
-  <div class="sec-sub reveal" data-i18n="s_how_sub">No technical knowledge required. The loader handles everything automatically.</div>
-  <div class="how-grid" id="how-grid"></div>
-</div>
-
 <!-- GAME SELECTOR -->
-<div class="sec" id="games">
-  <div class="sec-label reveal" data-i18n="s_game_label">Choose your game</div>
-  <div class="sec-title reveal" data-i18n-html="s_game_title">Pick a game.<br>Get access.</div>
-  <div class="game-grid" id="game-grid"></div>
+<div class="sec game-sel-sec" id="games">
+  <div class="sec-label reveal">Choisissez votre jeu</div>
+  <div class="sec-title reveal">Un jeu.<br>L'accès.</div>
+  <div class="game-grid reveal">
+    <div class="game-card active">
+      <div class="game-ic">⬡</div>
+      <div class="game-name">Counter-Strike 2</div>
+      <div class="game-code">CS2</div>
+      <span class="game-badge avail">AVAILABLE</span>
+    </div>
+    <div class="game-card">
+      <div class="game-ic">◈</div>
+      <div class="game-name">Valorant</div>
+      <div class="game-code">VAL</div>
+      <span class="game-badge soon">COMING SOON</span>
+    </div>
+    <div class="game-card">
+      <div class="game-ic">⊙</div>
+      <div class="game-name">Apex Legends</div>
+      <div class="game-code">APX</div>
+      <span class="game-badge soon">COMING SOON</span>
+    </div>
+    <div class="game-card">
+      <div class="game-ic">⬡</div>
+      <div class="game-name">Rust</div>
+      <div class="game-code">RUST</div>
+      <span class="game-badge soon">COMING SOON</span>
+    </div>
+  </div>
 </div>
 
 <!-- PRICING -->
 <div class="sec" id="pricing">
   <div class="sec-label reveal" data-i18n="s_price_label">Pricing</div>
   <div class="sec-title reveal" data-i18n="s_price_title">Simple. No tricks.</div>
-  <div class="sec-sub reveal" data-i18n="s_price_sub">Pay crypto. Get instant access. Use code LAUNCH for your first month discount.</div>
+  <div class="sec-sub reveal" data-i18n="s_price_sub">Pay crypto. Get instant access. Max 50 slots per product.</div>
   <div class="price-grid" id="price-grid"></div>
   <p class="price-note reveal" data-i18n="price_crypto">Payments via XMR · BTC · USDT TRC20 · No PayPal, no chargebacks</p>
 </div>
@@ -408,6 +599,44 @@ footer{border-top:1px solid var(--b);background:rgba(4,4,4,.65);}
   <div class="sec-label reveal" data-i18n="s_faq_label">FAQ</div>
   <div class="sec-title reveal" data-i18n="s_faq_title">Common questions.</div>
   <div class="faq-list" id="faq-list"></div>
+</div>
+
+<!-- DOWNLOAD -->
+<div class="sec dl-sec" id="download">
+  <div id="dlView1" class="dl-view active">
+    <div class="dl-sec-header">
+      <h2 class="dl-sec-title reveal">Download</h2>
+      <p class="dl-sec-sub reveal">External · CS2 · Windows 10/11 · v2.1.4</p>
+    </div>
+    <div class="dl-versions-wrap">
+      <div class="dl-ver-card" id="dlVerCard">
+        <div class="sol-card-info">
+          <div class="sol-card-title"><span class="sol-name">IMMUNE.GG v2.1.4</span><span class="sol-badge">RECOMMENDED</span><span class="sol-arrow">→</span></div>
+          <p class="sol-card-desc">External architecture · No DLL injection · RPM only · EAC bypassed.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div id="dlView2" class="dl-view">
+    <div class="dl-bread">
+      <button class="dl-back-btn" id="dlBack">← Download</button>
+      <span class="dl-bread-sep">/</span>
+      <span class="dl-bread-ver">IMMUNE.GG v2.1.4</span>
+    </div>
+    <div class="dl-mirror-list">
+      <a href="#" class="dl-mirror-row" id="mirrorLV" target="_blank" rel="noopener">
+        <div class="dl-mir-icon lv">L</div>
+        <span class="dl-mir-name">Linkvertise</span>
+        <span class="dl-mir-arr">↗</span>
+      </a>
+      <a href="#" class="dl-mirror-row" id="mirrorLL" target="_blank" rel="noopener">
+        <div class="dl-mir-icon ll">🎁</div>
+        <span class="dl-mir-name">Loot Labs</span>
+        <span class="dl-mir-arr">↗</span>
+      </a>
+    </div>
+    <p class="dl-mirror-note">Downloads are served through our link partners and open in a new tab.</p>
+  </div>
 </div>
 
 <!-- CLOSING -->
@@ -430,10 +659,11 @@ footer{border-top:1px solid var(--b);background:rgba(4,4,4,.65);}
       <a href="#features" data-i18n="fl_features">Features</a>
       <a href="#pricing" data-i18n="fl_pricing">Pricing</a>
       <a href="#faq" data-i18n="fl_faq">FAQ</a>
+      <a href="#download" data-i18n="nav_download">Download</a>
     </div>
     <div class="footer-col">
       <h4 data-i18n="fc_community">Community</h4>
-      <a href="https://discord.gg/VHaPwRNcQf" target="_blank" data-i18n="fl_discord">Discord</a>
+      <a href="#" data-i18n="fl_discord">Discord</a>
       <a href="#" data-i18n="fl_status">Status</a>
       <a href="#" data-i18n="fl_changelog">Changelog</a>
     </div>
@@ -454,42 +684,18 @@ footer{border-top:1px solid var(--b);background:rgba(4,4,4,.65);}
 
 <script>
 /* ═══════════════════════════════════════════
-   GAMES DATA
-═══════════════════════════════════════════ */
-const GAMES = [
-  {
-    id:'cs2',
-    name:'Counter-Strike 2',
-    abbr:'CS2',
-    icon:'⬢',
-    live:true,
-    // SellAuth product URLs — index matches pricing tier order: [Monthly, Quarterly, Lifetime]
-    products:[
-      'https://immune-backend.onrender.com/checkout/stripe/monthly',
-      'https://immune-backend.onrender.com/checkout/stripe/quarterly',
-      'https://immune-gg.mysellauth.com/product/immunegg-lifetime-cs2',
-    ]
-  },
-  {id:'valorant',name:'Valorant',abbr:'VAL',icon:'◈',live:false,products:null},
-  {id:'apex',name:'Apex Legends',abbr:'APX',icon:'◉',live:false,products:null},
-  {id:'rust',name:'Rust',abbr:'RUST',icon:'⬡',live:false,products:null},
-];
-let selectedGame = GAMES[0];
-
-/* ═══════════════════════════════════════════
    TRANSLATIONS
 ═══════════════════════════════════════════ */
 const T = {
   en:{
     badge:'Currently Undetected',
     h1:'Undetected.<br>Precise.<br>Premium.',
-    sub:'A private cheat shop built for people who know the difference. Invite-only. No compromises.',
-    btn_access:'Get Access',btn_discord:'Join Discord',btn_lifetime:'👑 Get Gold',
-    note:'🔥 Use code LAUNCH — 1st month discount · Crypto · Instant delivery',
+    sub:'A private cheat shop built for people who know the difference. Limited slots. No compromises.',
+    btn_access:'Get Access',btn_discord:'Join Discord',
+    note:'Max 50 users per product · Crypto payments · Instant delivery',
     s_feat_label:'What we offer',
     s_feat_title:'Every feature.<br>Built to win.',
     s_feat_sub:'Not a paste. Not a reskin. Every line is written from the ground up for precision, stability and longevity.',
-    s_game_label:'Choose your game',s_game_title:'Pick a game.<br>Get access.',
     s_price_label:'Pricing',s_price_title:'Simple. No tricks.',
     s_price_sub:'Pay crypto. Get instant access. Max 50 slots per product — when it\'s full, it\'s full.',
     price_crypto:'Payments via XMR · BTC · USDT TRC20 · No PayPal, no chargebacks',
@@ -500,43 +706,25 @@ const T = {
     footer_tagline:'A private game cheat shop. Built for precision. Limited by design.',
     copyright:'© 2026 IMMUNE.GG — All rights reserved.',
     disclaimer:'For authorized testing purposes only. Not affiliated with any game developer or publisher.',
-    nav_features:'Features',nav_pricing:'Pricing',nav_faq:'FAQ',nav_cta:'Get Access',
+    nav_features:'Features',nav_pricing:'Pricing',nav_faq:'FAQ',nav_download:'Download',nav_cta:'Get Access',dl_btn:'Download Loader',dl_note:'Disable antivirus before launch · Requires .NET 6.0 Runtime',
     stat_days:'Days Undetected',stat_users:'Active Users',stat_update:'Update Turnaround',stat_games:'Supported Games',
-    s_how_label:'How it works',s_how_title:'Three steps.<br>That\'s it.',s_how_sub:'No technical knowledge required. The loader handles everything automatically.',
     fc_product:'Product',fc_community:'Community',fc_legal:'Legal',
     fl_features:'Features',fl_pricing:'Pricing',fl_faq:'FAQ',fl_discord:'Discord',fl_status:'Status',fl_changelog:'Changelog',fl_terms:'Terms',fl_privacy:'Privacy',fl_refund:'Refund Policy',
     features:[
-      {icon:'◎',name:'ESP & Visuals',desc:'Box ESP, skeleton, health bars, loot filters, spectator list. Everything rendered through a DX11 overlay — invisible to screen captures and recordings.',tags:['Bone ESP','Loot Filter','Stream Proof']},
-      {icon:'◉',name:'Aimbot',desc:'Legit and rage modes. Silent aim, FOV control, smooth curves, backtrack, hitchance and min-damage filtering. Recoil Control System on roadmap. Human-like by default.',tags:['Silent Aim','Backtrack','RCS Soon']},
-      {icon:'⬡',name:'External Architecture',desc:'Runs as a fully separate process. Direct NtReadVirtualMemory calls, no DLL injection, no hooks in protected memory regions. Transparent to EAC scanners.',tags:['No DLL Inject','NtRVM Direct','EAC Safe']},
-      {icon:'◈',name:'Behavioral Profiles',desc:'Casual, Ranked and Rage presets with one click. Save unlimited named profiles. Each profile runs its own Risk Score slate — switch configs, reset your behavioral fingerprint.',tags:['Presets','Named Profiles','Risk Reset']},
-      {icon:'⟳',name:'Config Git',desc:'Every config change is timestamped and snapshotted automatically. Roll back to any of the last 50 saves in one click. No more ruined settings after a bad session.',tags:['50 Snapshots','Rollback','Auto-Save']},
+      {icon:'◎',name:'ESP & Visuals',desc:'Box ESP, skeleton, health bars, loot filters, minimap, spectator list. Everything rendered through a DX11 overlay — invisible to screen captures.',tags:['Bone ESP','Loot Filter','Stream Proof']},
+      {icon:'◉',name:'Aimbot',desc:'Legit and rage modes. Silent aim, FOV control, smooth curves, backtrack, hitchance and min-damage filtering. Human-like by default.',tags:['Silent Aim','Backtrack','Rage Mode']},
+      {icon:'⌬',name:'Anti-Aim',desc:'Desync, jitter, fake lag, edge AA and moving stand. Full-stack anti-aim on games that support it, tuned per patch.',tags:['Desync','Fake Lag','Edge AA']},
+      {icon:'⬡',name:'External Architecture',desc:'Runs as a fully separate process. No DLL injection. RPM only. No hooks in-game, nothing touching protected memory regions.',tags:['No DLL Inject','RPM Only','EAC Safe']},
+      {icon:'◈',name:'Config System',desc:'Named profiles, cloud sync, encrypted saves, import and export. Your settings survive reinstalls and version updates.',tags:['Cloud Sync','Encrypted','Multi-Profile']},
       {icon:'⬧',name:'HWID Lock & Loader',desc:'Every license is bound to your hardware. Encrypted loader, rotation on update. Your key works for you, and only you.',tags:['HWID Bound','Encrypted','Auto-Update']},
     ],
-    how:[
-      {num:'01',icon:'⊛',name:'Buy a license',desc:'Choose your plan. Pay with card, Paysafecard, XMR, BTC or USDT. Your license key is delivered automatically within minutes.'},
-      {num:'02',icon:'⬇',name:'Download the loader',desc:'Grab the encrypted loader link from your Discord DM. HWID-locked on first launch. No installation, no leftover files.'},
-      {num:'03',icon:'◉',name:'Pick a profile and play',desc:'Launch the loader, select your Behavioral Profile — Casual for ranked, Rage when it\'s time. Config Git snapshots your settings automatically.'},
-    ],
     pricing:[
-      {tier:'Monthly',amount:'15',currency:'€',period:'per month',badge:null,accent:false,
-       features:[
-         {text:'Core features included'},{text:'Instant access'},{text:'All updates'},
-         {text:'Priority support',locked:true},{text:'Behavioral Profiles',locked:true},{text:'Beta access',locked:true},
-       ]},
-      {tier:'Quarterly',amount:'35',currency:'€',period:'per 3 months — save €10',badge:'Popular',accent:true,
-       features:[
-         {text:'All features included'},{text:'Instant access'},{text:'All updates'},
-         {text:'Priority support'},{text:'Behavioral Profiles'},
-       ]},
-      {tier:'Lifetime',amount:'85',currency:'€',period:'one-time · 10 slots max',badge:'👑 GOLD',accent:false,gold:true,
-       features:[
-         {text:'All features included'},{text:'Lifetime updates'},{text:'VIP support — private channel'},
-         {text:'Beta early access'},{text:'Gold Discord role'},{text:'Priority HWID reset'},
-       ]},
+      {tier:'Monthly',amount:'15',currency:'€',period:'per month',badge:null,features:['All features included','Instant access','All updates','Discord support'],accent:false},
+      {tier:'Quarterly',amount:'35',currency:'€',period:'per 3 months — save €10',badge:'Popular',features:['All features included','Instant access','All updates','Priority support'],accent:true},
+      {tier:'Lifetime',amount:'89',currency:'€',period:'one-time · limited slots',badge:null,features:['All features included','Lifetime updates','Priority support','10 slots max'],accent:false},
     ],
     faq:[
-      {q:'Is IMMUNE.GG undetected?',a:'Yes. We\'ve been undetected for 156 days. We update within 24 hours of any detection risk and notify all users immediately via Discord.'},
+      {q:'Is IMMUNE.GG undetected?',a:'Yes. We\'ve been undetected for 142 days. We update within 24 hours of any detection risk and notify all users immediately via Discord.'},
       {q:'What games are supported?',a:'We currently support selected titles — check our Discord for the current list. We build cheats one game at a time and only ship when they\'re production-ready.'},
       {q:'How does payment work?',a:'Crypto only — Monero (XMR), Bitcoin (BTC) or USDT TRC20. After payment is confirmed on-chain, your license key is delivered automatically within minutes.'},
       {q:'Can I transfer my license to another PC?',a:'Each license is HWID-locked to one machine. You get one reset per month. Contact support on Discord for hardware changes.'},
@@ -548,12 +736,11 @@ const T = {
     badge:'Actuellement Indétecté',
     h1:'Indétectable.<br>Précis.<br>Premium.',
     sub:'Un shop de cheats privé pour ceux qui savent faire la différence. Places limitées. Zéro compromis.',
-    btn_access:'Obtenir l\'Accès',btn_discord:'Rejoindre Discord',btn_lifetime:'👑 Obtenir Gold',
+    btn_access:'Obtenir l\'Accès',btn_discord:'Rejoindre Discord',
     note:'Max 50 utilisateurs par produit · Paiement crypto · Livraison instantanée',
     s_feat_label:'Ce qu\'on propose',
     s_feat_title:'Chaque feature.<br>Construit pour gagner.',
     s_feat_sub:'Pas un copier-coller. Pas un reskin. Chaque ligne écrite from scratch pour la précision, la stabilité et la durabilité.',
-    s_game_label:'Choisissez votre jeu',s_game_title:'Un jeu.<br>L\'accès.',
     s_price_label:'Tarifs',s_price_title:'Simple. Sans tricks.',
     s_price_sub:'Paye en crypto. Accès immédiat. Max 50 slots par produit — quand c\'est plein, c\'est plein.',
     price_crypto:'Paiements via XMR · BTC · USDT TRC20 · Pas de PayPal, pas de chargebacks',
@@ -564,43 +751,25 @@ const T = {
     footer_tagline:'Un shop de cheats privé. Construit pour la précision. Limité par design.',
     copyright:'© 2026 IMMUNE.GG — Tous droits réservés.',
     disclaimer:'À des fins de test autorisé uniquement. Non affilié à aucun développeur ou éditeur de jeux.',
-    nav_features:'Features',nav_pricing:'Tarifs',nav_faq:'FAQ',nav_cta:'Obtenir l\'Accès',
+    nav_features:'Features',nav_pricing:'Tarifs',nav_faq:'FAQ',nav_download:'Télécharger',nav_cta:'Obtenir l\'Accès',dl_btn:'Télécharger le Loader',dl_note:'Désactive l\'antivirus avant le lancement · Requiert .NET 6.0',
     stat_days:'Jours Indétecté',stat_users:'Utilisateurs Actifs',stat_update:'Délai Mise à Jour',stat_games:'Jeux Supportés',
-    s_how_label:'Comment ça marche',s_how_title:'Trois étapes.<br>C\'est tout.',s_how_sub:'Aucune connaissance technique requise. Le loader gère tout automatiquement.',
     fc_product:'Produit',fc_community:'Communauté',fc_legal:'Légal',
     fl_features:'Features',fl_pricing:'Tarifs',fl_faq:'FAQ',fl_discord:'Discord',fl_status:'Statut',fl_changelog:'Changelog',fl_terms:'CGU',fl_privacy:'Confidentialité',fl_refund:'Remboursement',
     features:[
-      {icon:'◎',name:'ESP & Visuels',desc:'Box ESP, squelette, barres de vie, filtres de loot, liste spectateurs. Rendu via overlay DX11 — invisible aux captures d\'écran et enregistrements.',tags:['Bone ESP','Filtre Loot','Anti-Stream']},
-      {icon:'◉',name:'Aimbot',desc:'Modes légit et rage. Silent aim, FOV contrôlé, courbes smooth, backtrack, hitchance et filtre min-dégâts. Recoil Control System en roadmap. Human-like par défaut.',tags:['Silent Aim','Backtrack','RCS Bientôt']},
-      {icon:'⬡',name:'Architecture Externe',desc:'Tourne en processus totalement séparé. Appels NtReadVirtualMemory directs, pas d\'injection DLL, aucun hook en zone mémoire protégée. Transparent pour EAC.',tags:['Sans Injection','NtRVM Direct','EAC Safe']},
-      {icon:'◈',name:'Profils Comportementaux',desc:'Presets Casual, Ranked et Rage en un clic. Enregistre des profils nommés à volonté. Chaque profil remet son Risk Score à zéro — change de config, réinitialise ton empreinte comportementale.',tags:['Presets','Profils Nommés','Reset Risk']},
-      {icon:'⟳',name:'Config Git',desc:'Chaque changement de config est horodaté et snapshotté automatiquement. Reviens à n\'importe lequel des 50 derniers saves en un clic. Fini les settings foutus après une mauvaise session.',tags:['50 Snapshots','Rollback','Auto-Save']},
+      {icon:'◎',name:'ESP & Visuels',desc:'Box ESP, squelette, barres de vie, filtres de loot, minimap, liste spectateurs. Tout rendu via un overlay DX11 — invisible aux captures d\'écran.',tags:['Bone ESP','Filtre Loot','Anti-Stream']},
+      {icon:'◉',name:'Aimbot',desc:'Modes légit et rage. Silent aim, FOV contrôlé, courbes smooth, backtrack, hitchance et filtre min-dégâts. Human-like par défaut.',tags:['Silent Aim','Backtrack','Mode Rage']},
+      {icon:'⌬',name:'Anti-Aim',desc:'Desync, jitter, fake lag, edge AA et moving stand. Anti-aim complet sur les jeux qui le supportent, réglé par patch.',tags:['Desync','Fake Lag','Edge AA']},
+      {icon:'⬡',name:'Architecture Externe',desc:'Tourne en processus totalement séparé. Pas d\'injection DLL. RPM seulement. Aucun hook in-game, rien ne touche les zones mémoire protégées.',tags:['Sans Injection','RPM Only','EAC Safe']},
+      {icon:'◈',name:'Système de Config',desc:'Profils nommés, sync cloud, sauvegardes chiffrées, import et export. Tes settings survivent aux réinstalls et aux mises à jour.',tags:['Sync Cloud','Chiffré','Multi-Profil']},
       {icon:'⬧',name:'Lock HWID & Loader',desc:'Chaque licence est liée à ton hardware. Loader chiffré, rotation à chaque update. Ta clé fonctionne pour toi, et toi seul.',tags:['Lock HWID','Chiffré','Auto-Update']},
     ],
-    how:[
-      {num:'01',icon:'⊛',name:'Achète une licence',desc:'Choisis ton plan. Paye par carte, Paysafecard, XMR, BTC ou USDT. Ta clé de licence est livrée automatiquement en quelques minutes.'},
-      {num:'02',icon:'⬇',name:'Télécharge le loader',desc:'Récupère le lien du loader chiffré dans tes DM Discord. Lock HWID au premier lancement. Pas d\'installation, pas de traces.'},
-      {num:'03',icon:'◉',name:'Choisis un profil et joue',desc:'Lance le loader, sélectionne ton Profil Comportemental — Casual en ranked, Rage quand c\'est l\'heure. Config Git snapshote tes settings automatiquement.'},
-    ],
     pricing:[
-      {tier:'Mensuel',amount:'15',currency:'€',period:'par mois',badge:null,accent:false,
-       features:[
-         {text:'Features de base incluses'},{text:'Accès immédiat'},{text:'Mises à jour incluses'},
-         {text:'Support prioritaire',locked:true},{text:'Profils comportementaux',locked:true},{text:'Accès bêta',locked:true},
-       ]},
-      {tier:'Trimestriel',amount:'35',currency:'€',period:'par 3 mois — économise 10€',badge:'Populaire',accent:true,
-       features:[
-         {text:'Toutes les features'},{text:'Accès immédiat'},{text:'Toutes les mises à jour'},
-         {text:'Support prioritaire'},{text:'Profils comportementaux'},
-       ]},
-      {tier:'À Vie',amount:'85',currency:'€',period:'unique · 10 slots max',badge:'👑 GOLD',accent:false,gold:true,
-       features:[
-         {text:'Toutes les features'},{text:'Mises à jour à vie'},{text:'Support VIP — canal privé'},
-         {text:'Accès bêta en avant-première'},{text:'Rôle Gold Discord'},{text:'Reset HWID prioritaire'},
-       ]},
+      {tier:'Mensuel',amount:'15',currency:'€',period:'par mois',badge:null,features:['Toutes les features','Accès immédiat','Toutes les mises à jour','Support Discord'],accent:false},
+      {tier:'Trimestriel',amount:'35',currency:'€',period:'par 3 mois — économise 10€',badge:'Populaire',features:['Toutes les features','Accès immédiat','Toutes les mises à jour','Support prioritaire'],accent:true},
+      {tier:'À Vie',amount:'89',currency:'€',period:'unique · slots limités',badge:null,features:['Toutes les features','Mises à jour à vie','Support prioritaire','Max 10 slots'],accent:false},
     ],
     faq:[
-      {q:'IMMUNE.GG est indétecté ?',a:'Oui. On est indétecté depuis 156 jours. On met à jour en moins de 24h à tout risque de détection et on notifie tous les users immédiatement via Discord.'},
+      {q:'IMMUNE.GG est indétecté ?',a:'Oui. On est indétecté depuis 142 jours. On met à jour en moins de 24h à tout risque de détection et on notifie tous les users immédiatement via Discord.'},
       {q:'Quels jeux sont supportés ?',a:'On supporte actuellement des titres sélectionnés — vérifie notre Discord pour la liste actuelle. On build les cheats un jeu à la fois et on ship seulement quand c\'est prêt.'},
       {q:'Comment fonctionne le paiement ?',a:'Crypto uniquement — Monero (XMR), Bitcoin (BTC) ou USDT TRC20. Une fois le paiement confirmé on-chain, ta clé de licence est livrée automatiquement en quelques minutes.'},
       {q:'Je peux transférer ma licence sur un autre PC ?',a:'Chaque licence est lock HWID sur une machine. Tu as un reset par mois. Contact le support sur Discord pour les changements de hardware.'},
@@ -612,12 +781,11 @@ const T = {
     badge:'Actualmente No Detectado',
     h1:'No Detectado.<br>Preciso.<br>Premium.',
     sub:'Una tienda privada de cheats para los que saben la diferencia. Plazas limitadas. Sin compromisos.',
-    btn_access:'Obtener Acceso',btn_discord:'Unirse a Discord',btn_lifetime:'👑 Obtener Gold',
+    btn_access:'Obtener Acceso',btn_discord:'Unirse a Discord',
     note:'Máx 50 usuarios por producto · Pagos crypto · Entrega instantánea',
     s_feat_label:'Lo que ofrecemos',
     s_feat_title:'Cada función.<br>Construido para ganar.',
     s_feat_sub:'No es un paste. No es un reskin. Cada línea escrita desde cero para precisión, estabilidad y longevidad.',
-    s_game_label:'Elige tu juego',s_game_title:'Un juego.<br>El acceso.',
     s_price_label:'Precios',s_price_title:'Simple. Sin trucos.',
     s_price_sub:'Paga en crypto. Acceso instantáneo. Máx 50 slots por producto — cuando está lleno, está lleno.',
     price_crypto:'Pagos via XMR · BTC · USDT TRC20 · Sin PayPal, sin chargebacks',
@@ -628,43 +796,25 @@ const T = {
     footer_tagline:'Una tienda privada de cheats. Construida para la precisión. Limitada por diseño.',
     copyright:'© 2026 IMMUNE.GG — Todos los derechos reservados.',
     disclaimer:'Solo para pruebas autorizadas. No afiliado con ningún desarrollador o editor de juegos.',
-    nav_features:'Funciones',nav_pricing:'Precios',nav_faq:'FAQ',nav_cta:'Obtener Acceso',
+    nav_features:'Funciones',nav_pricing:'Precios',nav_faq:'FAQ',nav_download:'Descargar',nav_cta:'Obtener Acceso',dl_btn:'Descargar Loader',dl_note:'Desactiva el antivirus · Requiere .NET 6.0',
     stat_days:'Días No Detectado',stat_users:'Usuarios Activos',stat_update:'Tiempo de Update',stat_games:'Juegos Soportados',
-    s_how_label:'Cómo funciona',s_how_title:'Tres pasos.<br>Eso es todo.',s_how_sub:'Sin conocimientos técnicos. El loader lo gestiona todo automáticamente.',
     fc_product:'Producto',fc_community:'Comunidad',fc_legal:'Legal',
     fl_features:'Funciones',fl_pricing:'Precios',fl_faq:'FAQ',fl_discord:'Discord',fl_status:'Estado',fl_changelog:'Changelog',fl_terms:'Términos',fl_privacy:'Privacidad',fl_refund:'Reembolso',
     features:[
-      {icon:'◎',name:'ESP y Visuales',desc:'Box ESP, esqueleto, barras de vida, filtros de loot, lista espectadores. Renderizado via overlay DX11 — invisible a capturas de pantalla y grabaciones.',tags:['Bone ESP','Filtro Loot','Anti-Stream']},
-      {icon:'◉',name:'Aimbot',desc:'Modos legit y rage. Silent aim, FOV controlado, curvas suaves, backtrack, hitchance y filtro daño mínimo. Sistema RCS en roadmap. Humano por defecto.',tags:['Silent Aim','Backtrack','RCS Próximo']},
-      {icon:'⬡',name:'Arquitectura Externa',desc:'Corre como proceso completamente separado. Llamadas NtReadVirtualMemory directas, sin inyección DLL, sin hooks en memoria protegida. Transparente para EAC.',tags:['Sin Inyección','NtRVM Directo','EAC Safe']},
-      {icon:'◈',name:'Perfiles de Comportamiento',desc:'Presets Casual, Ranked y Rage con un clic. Guarda perfiles con nombre ilimitados. Cada perfil resetea su Risk Score — cambia config, resetea tu huella comportamental.',tags:['Presets','Perfiles Nombrados','Reset Risk']},
-      {icon:'⟳',name:'Config Git',desc:'Cada cambio de config se guarda con timestamp automáticamente. Vuelve a cualquiera de los últimos 50 saves en un clic. No más configuraciones arruinadas tras una mala sesión.',tags:['50 Snapshots','Rollback','Auto-Guardado']},
+      {icon:'◎',name:'ESP y Visuales',desc:'Box ESP, esqueleto, barras de vida, filtros de loot, minimapa, lista espectadores. Todo renderizado via overlay DX11 — invisible a capturas.',tags:['Bone ESP','Filtro Loot','Anti-Stream']},
+      {icon:'◉',name:'Aimbot',desc:'Modos legit y rage. Silent aim, FOV controlado, curvas suaves, backtrack, hitchance y filtro daño mínimo. Humano por defecto.',tags:['Silent Aim','Backtrack','Modo Rage']},
+      {icon:'⌬',name:'Anti-Aim',desc:'Desync, jitter, fake lag, edge AA y moving stand. Anti-aim completo en juegos que lo soportan, ajustado por parche.',tags:['Desync','Fake Lag','Edge AA']},
+      {icon:'⬡',name:'Arquitectura Externa',desc:'Corre como proceso completamente separado. Sin inyección DLL. Solo RPM. Sin hooks en el juego.',tags:['Sin Inyección','Solo RPM','EAC Safe']},
+      {icon:'◈',name:'Sistema de Config',desc:'Perfiles nombrados, sync en la nube, guardados cifrados, import y export. Tu configuración sobrevive reinstalaciones.',tags:['Sync Nube','Cifrado','Multi-Perfil']},
       {icon:'⬧',name:'Lock HWID & Loader',desc:'Cada licencia está vinculada a tu hardware. Loader cifrado, rotación en update. Tu clave funciona solo para ti.',tags:['Lock HWID','Cifrado','Auto-Update']},
     ],
-    how:[
-      {num:'01',icon:'⊛',name:'Compra una licencia',desc:'Elige tu plan. Paga con tarjeta, Paysafecard, XMR, BTC o USDT. Tu clave de licencia se entrega automáticamente en minutos.'},
-      {num:'02',icon:'⬇',name:'Descarga el loader',desc:'Obtén el enlace del loader cifrado en tus DMs de Discord. Lock HWID en el primer inicio. Sin instalación, sin rastros.'},
-      {num:'03',icon:'◉',name:'Elige un perfil y juega',desc:'Lanza el loader, selecciona tu Perfil de Comportamiento — Casual en ranked, Rage cuando toca. Config Git guarda tu config automáticamente.'},
-    ],
     pricing:[
-      {tier:'Mensual',amount:'15',currency:'€',period:'por mes',badge:null,accent:false,
-       features:[
-         {text:'Funciones básicas incluidas'},{text:'Acceso instantáneo'},{text:'Todas las actualizaciones'},
-         {text:'Soporte prioritario',locked:true},{text:'Perfiles de Comportamiento',locked:true},{text:'Acceso beta',locked:true},
-       ]},
-      {tier:'Trimestral',amount:'35',currency:'€',period:'por 3 meses — ahorra €10',badge:'Popular',accent:true,
-       features:[
-         {text:'Todas las funciones'},{text:'Acceso instantáneo'},{text:'Todas las actualizaciones'},
-         {text:'Soporte prioritario'},{text:'Perfiles de Comportamiento'},
-       ]},
-      {tier:'De Por Vida',amount:'85',currency:'€',period:'único · 10 slots máx',badge:'👑 GOLD',accent:false,gold:true,
-       features:[
-         {text:'Todas las funciones'},{text:'Actualizaciones de por vida'},{text:'Soporte VIP — canal privado'},
-         {text:'Acceso beta anticipado'},{text:'Rol Gold Discord'},{text:'Reset HWID prioritario'},
-       ]},
+      {tier:'Mensual',amount:'15',currency:'€',period:'por mes',badge:null,features:['Todas las funciones','Acceso instantáneo','Todas las actualizaciones','Soporte Discord'],accent:false},
+      {tier:'Trimestral',amount:'35',currency:'€',period:'por 3 meses — ahorra €10',badge:'Popular',features:['Todas las funciones','Acceso instantáneo','Todas las actualizaciones','Soporte prioritario'],accent:true},
+      {tier:'De Por Vida',amount:'89',currency:'€',period:'único · slots limitados',badge:null,features:['Todas las funciones','Actualizaciones de por vida','Soporte prioritario','Máx 10 slots'],accent:false},
     ],
     faq:[
-      {q:'¿IMMUNE.GG no es detectado?',a:'Sí. Llevamos 156 días sin ser detectados. Actualizamos en 24h ante cualquier riesgo de detección y notificamos a todos los usuarios vía Discord.'},
+      {q:'¿IMMUNE.GG no es detectado?',a:'Sí. Llevamos 142 días sin ser detectados. Actualizamos en 24h ante cualquier riesgo de detección y notificamos a todos los usuarios vía Discord.'},
       {q:'¿Qué juegos están soportados?',a:'Actualmente soportamos títulos seleccionados — revisa nuestro Discord para la lista actual. Construimos cheats de un juego a la vez.'},
       {q:'¿Cómo funciona el pago?',a:'Solo crypto — Monero (XMR), Bitcoin (BTC) o USDT TRC20. Una vez confirmado el pago on-chain, tu clave se entrega automáticamente en minutos.'},
       {q:'¿Puedo transferir mi licencia a otro PC?',a:'Cada licencia está bloqueada por HWID a una máquina. Tienes un reset por mes. Contacta soporte en Discord para cambios de hardware.'},
@@ -676,12 +826,11 @@ const T = {
     badge:'Aktuell Undetected',
     h1:'Undetected.<br>Präzise.<br>Premium.',
     sub:'Ein privater Cheat-Shop für die, die den Unterschied kennen. Limitierte Plätze. Keine Kompromisse.',
-    btn_access:'Zugang erhalten',btn_discord:'Discord beitreten',btn_lifetime:'👑 Gold holen',
+    btn_access:'Zugang erhalten',btn_discord:'Discord beitreten',
     note:'Max 50 Nutzer pro Produkt · Krypto-Zahlung · Sofortzugang',
     s_feat_label:'Was wir bieten',
     s_feat_title:'Jedes Feature.<br>Gebaut um zu gewinnen.',
     s_feat_sub:'Kein Paste. Kein Reskin. Jede Zeile neu geschrieben für Präzision, Stabilität und Langlebigkeit.',
-    s_game_label:'Wähle dein Spiel',s_game_title:'Ein Spiel.<br>Zugang.',
     s_price_label:'Preise',s_price_title:'Einfach. Keine Tricks.',
     s_price_sub:'Bezahl mit Krypto. Sofortzugang. Max 50 Slots pro Produkt — wenn voll, ist voll.',
     price_crypto:'Zahlungen via XMR · BTC · USDT TRC20 · Kein PayPal, keine Chargebacks',
@@ -692,43 +841,25 @@ const T = {
     footer_tagline:'Ein privater Cheat-Shop. Für Präzision gebaut. Bewusst limitiert.',
     copyright:'© 2026 IMMUNE.GG — Alle Rechte vorbehalten.',
     disclaimer:'Nur für autorisierte Tests. Nicht verbunden mit Spielentwicklern oder Publishern.',
-    nav_features:'Features',nav_pricing:'Preise',nav_faq:'FAQ',nav_cta:'Zugang erhalten',
+    nav_features:'Features',nav_pricing:'Preise',nav_faq:'FAQ',nav_download:'Herunterladen',nav_cta:'Zugang erhalten',dl_btn:'Loader herunterladen',dl_note:'Antivirus deaktivieren · .NET 6.0 erforderlich',
     stat_days:'Tage Undetected',stat_users:'Aktive Nutzer',stat_update:'Update-Zeit',stat_games:'Unterstützte Spiele',
-    s_how_label:'So funktioniert es',s_how_title:'Drei Schritte.<br>Das war\'s.',s_how_sub:'Keine technischen Kenntnisse erforderlich. Der Loader erledigt alles automatisch.',
     fc_product:'Produkt',fc_community:'Community',fc_legal:'Rechtliches',
     fl_features:'Features',fl_pricing:'Preise',fl_faq:'FAQ',fl_discord:'Discord',fl_status:'Status',fl_changelog:'Changelog',fl_terms:'AGB',fl_privacy:'Datenschutz',fl_refund:'Rückerstattung',
     features:[
-      {icon:'◎',name:'ESP & Visuals',desc:'Box ESP, Skelett, Lebensbalken, Loot-Filter, Zuschauerliste. Alles über DX11-Overlay gerendert — unsichtbar für Screenshots und Aufnahmen.',tags:['Bone ESP','Loot-Filter','Stream-Safe']},
-      {icon:'◉',name:'Aimbot',desc:'Legit- und Rage-Modi. Silent Aim, FOV-Kontrolle, Smooth-Kurven, Backtrack, Hitchance und Min-Schaden-Filter. Recoil Control System in Roadmap. Human-like standardmäßig.',tags:['Silent Aim','Backtrack','RCS Bald']},
-      {icon:'⬡',name:'Externe Architektur',desc:'Läuft als vollständig getrennter Prozess. Direkte NtReadVirtualMemory-Aufrufe, keine DLL-Injektion, keine Hooks in geschützten Speicherbereichen. Transparent für EAC.',tags:['Keine Injektion','NtRVM Direkt','EAC-Safe']},
-      {icon:'◈',name:'Verhaltensprofile',desc:'Casual-, Ranked- und Rage-Presets mit einem Klick. Unbegrenzte benannte Profile speichern. Jedes Profil setzt seinen Risk Score zurück — Config wechseln, Verhaltensprofil zurücksetzen.',tags:['Presets','Benannte Profile','Risk Reset']},
-      {icon:'⟳',name:'Config Git',desc:'Jede Konfigurationsänderung wird automatisch mit Zeitstempel gespeichert. Zu einem der letzten 50 Saves in einem Klick zurückkehren. Keine verlorenen Einstellungen nach einer schlechten Session.',tags:['50 Snapshots','Rollback','Auto-Speicher']},
+      {icon:'◎',name:'ESP & Visuals',desc:'Box ESP, Skelett, Lebensbalken, Loot-Filter, Minimap, Zuschauerliste. Alles über ein DX11-Overlay gerendert — unsichtbar für Screenshots.',tags:['Bone ESP','Loot-Filter','Stream-Safe']},
+      {icon:'◉',name:'Aimbot',desc:'Legit- und Rage-Modi. Silent Aim, FOV-Kontrolle, Smooth-Kurven, Backtrack, Hitchance und Min-Schaden-Filter. Human-like standardmäßig.',tags:['Silent Aim','Backtrack','Rage-Modus']},
+      {icon:'⌬',name:'Anti-Aim',desc:'Desync, Jitter, Fake-Lag, Edge-AA und Moving Stand. Vollständiger Anti-Aim für unterstützte Spiele, patch-genau abgestimmt.',tags:['Desync','Fake Lag','Edge AA']},
+      {icon:'⬡',name:'Externe Architektur',desc:'Läuft als vollständig getrennter Prozess. Keine DLL-Injektion. Nur RPM. Keine Hooks im Spiel, nichts berührt geschützte Speicherbereiche.',tags:['Keine Injektion','Nur RPM','EAC-Safe']},
+      {icon:'◈',name:'Config-System',desc:'Benannte Profile, Cloud-Sync, verschlüsselte Saves, Import und Export. Deine Settings überleben Neuinstallationen und Updates.',tags:['Cloud-Sync','Verschlüsselt','Multi-Profil']},
       {icon:'⬧',name:'HWID-Lock & Loader',desc:'Jede Lizenz ist an deine Hardware gebunden. Verschlüsselter Loader, Rotation bei Update. Dein Key funktioniert nur für dich.',tags:['HWID-Bound','Verschlüsselt','Auto-Update']},
     ],
-    how:[
-      {num:'01',icon:'⊛',name:'Lizenz kaufen',desc:'Wähle deinen Plan. Bezahle mit Karte, Paysafecard, XMR, BTC oder USDT. Dein Lizenzschlüssel wird automatisch in Minuten geliefert.'},
-      {num:'02',icon:'⬇',name:'Loader herunterladen',desc:'Hol dir den verschlüsselten Loader-Link per Discord DM. HWID-Lock beim ersten Start. Keine Installation, keine Spuren.'},
-      {num:'03',icon:'◉',name:'Profil wählen und spielen',desc:'Starte den Loader, wähle dein Verhaltensprofil — Casual für Ranked, Rage wenn es Zeit ist. Config Git speichert alles automatisch.'},
-    ],
     pricing:[
-      {tier:'Monatlich',amount:'15',currency:'€',period:'pro Monat',badge:null,accent:false,
-       features:[
-         {text:'Basis-Features inklusive'},{text:'Sofortzugang'},{text:'Alle Updates'},
-         {text:'Prioritäts-Support',locked:true},{text:'Verhaltensprofile',locked:true},{text:'Beta-Zugang',locked:true},
-       ]},
-      {tier:'Quartalsweise',amount:'35',currency:'€',period:'pro 3 Monate — spare €10',badge:'Beliebt',accent:true,
-       features:[
-         {text:'Alle Features'},{text:'Sofortzugang'},{text:'Alle Updates'},
-         {text:'Prioritäts-Support'},{text:'Verhaltensprofile'},
-       ]},
-      {tier:'Lifetime',amount:'85',currency:'€',period:'einmalig · 10 Slots max',badge:'👑 GOLD',accent:false,gold:true,
-       features:[
-         {text:'Alle Features'},{text:'Lifetime-Updates'},{text:'VIP-Support — privater Kanal'},
-         {text:'Frühzeitiger Beta-Zugang'},{text:'Gold-Discord-Rolle'},{text:'Prioritäts-HWID-Reset'},
-       ]},
+      {tier:'Monatlich',amount:'15',currency:'€',period:'pro Monat',badge:null,features:['Alle Features','Sofortzugang','Alle Updates','Discord-Support'],accent:false},
+      {tier:'Quartalsweise',amount:'35',currency:'€',period:'pro 3 Monate — spare €10',badge:'Beliebt',features:['Alle Features','Sofortzugang','Alle Updates','Prioritäts-Support'],accent:true},
+      {tier:'Lifetime',amount:'89',currency:'€',period:'einmalig · limitierte Slots',badge:null,features:['Alle Features','Lifetime-Updates','Prioritäts-Support','Max 10 Slots'],accent:false},
     ],
     faq:[
-      {q:'Ist IMMUNE.GG undetected?',a:'Ja. Wir sind seit 156 Tagen undetected. Wir updaten innerhalb von 24 Stunden bei jedem Erkennungsrisiko und benachrichtigen alle User sofort via Discord.'},
+      {q:'Ist IMMUNE.GG undetected?',a:'Ja. Wir sind seit 142 Tagen undetected. Wir updaten innerhalb von 24 Stunden bei jedem Erkennungsrisiko und benachrichtigen alle User sofort via Discord.'},
       {q:'Welche Spiele werden unterstützt?',a:'Wir unterstützen aktuell ausgewählte Titel — check unseren Discord für die aktuelle Liste. Wir bauen Cheats ein Spiel nach dem anderen.'},
       {q:'Wie funktioniert die Zahlung?',a:'Nur Krypto — Monero (XMR), Bitcoin (BTC) oder USDT TRC20. Sobald die Zahlung on-chain bestätigt ist, wird dein Lizenzschlüssel automatisch geliefert.'},
       {q:'Kann ich meine Lizenz auf einen anderen PC übertragen?',a:'Jede Lizenz ist HWID-locked an eine Maschine. Du bekommst einen Reset pro Monat. Kontaktiere den Support auf Discord für Hardware-Änderungen.'},
@@ -754,30 +885,23 @@ function applyLang(lang){
   const t = T[lang];
   if(!t) return;
 
-  // text
   document.querySelectorAll('[data-i18n]').forEach(el=>{
     const k = el.dataset.i18n;
     if(t[k]!==undefined) el.textContent = t[k];
   });
-  // html (for <br> in headlines)
   document.querySelectorAll('[data-i18n-html]').forEach(el=>{
     const k = el.dataset.i18nHtml;
     if(t[k]!==undefined) el.innerHTML = t[k];
   });
 
-  // render dynamic sections
   renderFeatures(t);
-  renderGameSelector();
   renderPricing(t);
   renderFAQ(t);
-  renderHow(t);
 
-  // lang switcher active state
   document.querySelectorAll('.lang-btn').forEach(b=>{
     b.classList.toggle('on', b.dataset.lang === lang);
   });
 
-  // re-run reveal on new elements
   setupReveal();
 }
 
@@ -795,54 +919,19 @@ function renderFeatures(t){
 
 function renderPricing(t){
   const grid = document.getElementById('price-grid');
-  const urls = selectedGame.products || ['#','#','#'];
-  grid.innerHTML = t.pricing.map((p,i)=>`
-    <div class="price-card${p.accent?' featured':''}${p.gold?' gold':''} reveal">
-      ${p.badge?`<div class="price-badge${p.gold?' crown':''}">${p.badge}</div>`:''}
+  grid.innerHTML = t.pricing.map(p=>`
+    <div class="price-card${p.accent?' featured':''} reveal">
+      ${p.badge?`<div class="price-badge">${p.badge}</div>`:''}
       <div class="price-tier">${p.tier}</div>
       <div class="price-amount"><span class="price-currency">${p.currency}</span>${p.amount}</div>
       <div class="price-period">${p.period}</div>
       <div class="price-divider"></div>
       <div class="price-features">
-        ${p.features.map(f=>{
-          const isLocked = typeof f==='object'&&f.locked;
-          const text = typeof f==='object'?f.text:f;
-          return isLocked
-            ? `<div class="pf"><div class="pf-check pf-lock">🔒</div><span class="pf-locked">${text}</span></div>`
-            : `<div class="pf"><div class="pf-check">✓</div>${text}</div>`;
-        }).join('')}
+        ${p.features.map(f=>`<div class="pf"><div class="pf-check">✓</div>${f}</div>`).join('')}
       </div>
-      ${p.gold
-        ? `<button class="price-btn gold-btn" onclick="document.getElementById('lifetime-modal').classList.add('open')">${t.btn_lifetime||'👑 Get Gold'}</button>`
-        : `<a href="${urls[i]||'#'}" target="_blank" rel="noopener" class="price-btn ${p.accent?'accent':'muted'}">${t.btn_access}</a>`
-      }
+      <button class="price-btn ${p.accent?'accent':'muted'}" data-i18n="btn_access">${t.btn_access}</button>
     </div>
   `).join('');
-}
-
-function renderGameSelector(){
-  const grid = document.getElementById('game-grid');
-  if(!grid) return;
-  grid.innerHTML = GAMES.map(g=>`
-    <div class="game-card${g.id===selectedGame.id?' active':''}${g.live?'':' locked'}"
-         onclick="${g.live?`selectGame('${g.id}')`:''}" >
-      <div class="game-card-icon">${g.icon}</div>
-      <div class="game-card-name">${g.name}</div>
-      <div class="game-card-abbr">${g.abbr}</div>
-      <div class="game-card-badge ${g.live?'live':'soon'}">${g.live?'Available':'Coming Soon'}</div>
-    </div>
-  `).join('');
-}
-
-function selectGame(id){
-  const g = GAMES.find(x=>x.id===id);
-  if(!g||!g.live) return;
-  selectedGame = g;
-  renderGameSelector();
-  const lang = document.querySelector('.lang-btn.on')?.dataset.lang || detectLang();
-  renderPricing(T[lang]||T.en);
-  setupReveal();
-  document.getElementById('pricing')?.scrollIntoView({behavior:'smooth',block:'nearest'});
 }
 
 function renderFAQ(t){
@@ -851,19 +940,6 @@ function renderFAQ(t){
     <div class="faq-item reveal" onclick="this.classList.toggle('open')">
       <div class="faq-q">${f.q}<span class="faq-arr">+</span></div>
       <div class="faq-a">${f.a}</div>
-    </div>
-  `).join('');
-}
-
-function renderHow(t){
-  const grid = document.getElementById('how-grid');
-  if(!grid||!t.how) return;
-  grid.innerHTML = t.how.map(h=>`
-    <div class="how-step reveal">
-      <div class="how-num">${h.num}</div>
-      <div class="how-icon">${h.icon}</div>
-      <div class="how-name">${h.name}</div>
-      <div class="how-desc">${h.desc}</div>
     </div>
   `).join('');
 }
@@ -897,8 +973,7 @@ function setupReveal(){
     });
   },{threshold:.10});
 
-  // stagger grid children
-  document.querySelectorAll('.feat-grid,.price-grid,.stats-grid,.faq-list,.how-grid,.game-grid').forEach(parent=>{
+  document.querySelectorAll('.feat-grid,.price-grid,.stats-grid,.faq-list').forEach(parent=>{
     Array.from(parent.children).forEach((child,i)=>{child.dataset.d=i*70;});
   });
 
@@ -910,6 +985,17 @@ function setupReveal(){
 ═══════════════════════════════════════════ */
 buildLangSw();
 applyLang(detectLang());
+</script>
+<script>
+(function(){
+  var v1=document.getElementById('dlView1');
+  var v2=document.getElementById('dlView2');
+  var card=document.getElementById('dlVerCard');
+  var back=document.getElementById('dlBack');
+  if(!v1||!v2||!card||!back) return;
+  card.addEventListener('click',function(){v1.classList.remove('active');v2.classList.add('active');});
+  back.addEventListener('click',function(){v2.classList.remove('active');v1.classList.add('active');});
+})();
 </script>
 </body>
 </html>
