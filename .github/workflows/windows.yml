@@ -1,0 +1,25 @@
+name: Build Rewind Windows
+on:
+  push:
+    branches: [rewind-windows-build]
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Compile and test the desktop scanner
+        shell: pwsh
+        run: |
+          $compiler = "$env:WINDIR\Microsoft.NET\Framework64\v4.0.30319\csc.exe"
+          & $compiler /nologo /codepage:65001 /target:winexe /platform:anycpu /optimize+ /out:Rewind-Setup.exe app/Rewind.cs
+          if ($LASTEXITCODE) { exit 1 }
+          & $compiler /nologo /codepage:65001 /main:ScanTest /out:ScanTest.exe app/Rewind.cs app/Test.cs
+          if ($LASTEXITCODE) { exit 1 }
+          .\ScanTest.exe
+          if ($LASTEXITCODE) { exit 1 }
+      - uses: actions/upload-artifact@v4
+        with:
+          name: rewind-windows
+          path: Rewind-Setup.exe
