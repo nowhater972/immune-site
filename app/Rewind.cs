@@ -110,7 +110,7 @@ class Rewind : Form {
     }
     [STAThread] static void Main() {
         Application.EnableVisualStyles();Application.SetCompatibleTextRenderingDefault(false);
-        try {if(Path.GetFileNameWithoutExtension(Application.ExecutablePath).StartsWith("Rewind-Setup",StringComparison.OrdinalIgnoreCase))Install();else Application.Run(new Rewind());}
+        try {if(String.Equals(Application.ExecutablePath,Installed,StringComparison.OrdinalIgnoreCase))Application.Run(new Rewind());else Install();}
         catch(Exception e){MessageBox.Show(e.Message,"Rewind PC",MessageBoxButtons.OK,MessageBoxIcon.Error);}
     }
 }
