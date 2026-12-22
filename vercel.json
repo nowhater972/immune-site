@@ -1,14 +1,73 @@
 {
-  "outputDirectory": "dist",
+  "outputDirectory": "web",
   "cleanUrls": false,
   "headers": [
     {
       "source": "/(.*)",
       "headers": [
-        {"key": "X-Content-Type-Options", "value": "nosniff"},
-        {"key": "Referrer-Policy", "value": "no-referrer"},
-        {"key": "X-Frame-Options", "value": "DENY"}
+        {
+          "key": "X-Content-Type-Options",
+          "value": "nosniff"
+        },
+        {
+          "key": "Referrer-Policy",
+          "value": "no-referrer"
+        },
+        {
+          "key": "X-Frame-Options",
+          "value": "DENY"
+        }
       ]
+    },
+    {
+      "source": "/Rewind-Setup.exe",
+      "headers": [
+        {
+          "key": "Content-Disposition",
+          "value": "attachment; filename=\"Rewind-Setup.exe\""
+        },
+        {
+          "key": "Content-Type",
+          "value": "application/octet-stream"
+        }
+      ]
+    }
+  ],
+  "redirects": [
+    {
+      "source": "/espace.html",
+      "destination": "/",
+      "permanent": false
+    },
+    {
+      "source": "/diagnostic.html",
+      "destination": "/",
+      "permanent": false
+    },
+    {
+      "source": "/rapport.html",
+      "destination": "/",
+      "permanent": false
+    },
+    {
+      "source": "/jeux.html",
+      "destination": "/",
+      "permanent": false
+    },
+    {
+      "source": "/historique.html",
+      "destination": "/",
+      "permanent": false
+    },
+    {
+      "source": "/reglages.html",
+      "destination": "/",
+      "permanent": false
+    },
+    {
+      "source": "/aide.html",
+      "destination": "/",
+      "permanent": false
     }
   ]
 }
