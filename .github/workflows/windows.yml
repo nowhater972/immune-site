@@ -12,14 +12,15 @@ jobs:
       - name: Compile and test the desktop scanner
         shell: pwsh
         run: |
+          Set-Location app
           $compiler = "$env:WINDIR\Microsoft.NET\Framework64\v4.0.30319\csc.exe"
-          & $compiler /nologo /codepage:65001 /target:winexe /platform:anycpu /optimize+ /out:Rewind-Setup.exe app/Rewind.cs
+          & $compiler /nologo /codepage:65001 /target:winexe /platform:anycpu /optimize+ /out:Rewind-Setup.exe Rewind.cs
           if ($LASTEXITCODE) { exit 1 }
-          & $compiler /nologo /codepage:65001 /main:ScanTest /out:ScanTest.exe app/Rewind.cs app/Test.cs
+          & $compiler /nologo /codepage:65001 /main:ScanTest /out:ScanTest.exe Rewind.cs Test.cs
           if ($LASTEXITCODE) { exit 1 }
           .\ScanTest.exe
           if ($LASTEXITCODE) { exit 1 }
       - uses: actions/upload-artifact@v4
         with:
           name: rewind-windows
-          path: Rewind-Setup.exe
+          path: app/Rewind-Setup.exe
