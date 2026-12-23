@@ -17,12 +17,14 @@ async function review() {
     await page.waitForTimeout(1000);
     assert(await page.locator('.cassette').evaluate(i=>i.naturalWidth===1250));
     assert(await page.evaluate(()=>document.fonts.check('700 50px "Barlow Condensed"')));
-    assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth),false,'home overflow '+name);
+    const out=await page.evaluate(()=>Array.from(document.querySelectorAll('body *')).filter(e=>e.getBoundingClientRect().right>innerWidth+1&&getComputedStyle(e).position!=='absolute').map(e=>[e.tagName,e.className,Math.round(e.getBoundingClientRect().right)]).slice(0,12));
+    assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth),false,'home overflow '+name+' '+JSON.stringify(out));
     await page.screenshot({path:'review/'+name+'.jpg',quality:81});
     if (name==='desktop'||name==='phone') {
       const fileReady=page.waitForEvent('download');
       await page.locator('.hero .button-main').click();
       const f=await fileReady;
+      assert(await page.locator('.hero .download-receipt a').isVisible());
       assert.equal(f.suggestedFilename(),'Rewind-Setup.exe');
       assert.equal(createHash('sha256').update(fs.readFileSync(await f.path())).digest('hex'),'880855ce7b48b5b3468b60068bd59cfcc01f79c1fbae90ec0df8ebfa3dc93449');
     }

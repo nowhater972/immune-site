@@ -179,6 +179,26 @@ function initHelp() {
   openTarget();
 }
 
+function initDownloads() {
+  document.querySelectorAll('a[download]').forEach(link => {
+    link.addEventListener('click', event => {
+      if (event.defaultPrevented || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      const area = link.closest('.hero-copy, .download-copy, .install-actions');
+      if (!area || area.querySelector('.download-receipt')) return;
+      const receipt = document.createElement('div');
+      receipt.className = 'download-receipt';
+      const message = document.createElement('p');
+      message.setAttribute('role', 'status');
+      const guide = document.createElement('a');
+      guide.href = '/guide.html#installation';
+      guide.textContent = 'Ouvrir le guide d’installation ↗';
+      receipt.append(message, guide);
+      area.append(receipt);
+      message.textContent = 'Téléchargement demandé. Sur ton PC, ouvre Rewind-Setup.exe.';
+    });
+  });
+}
+
 function initCopy() {
   const share = document.querySelector('.share-link');
   if (!share) return;
@@ -203,4 +223,5 @@ initMotion();
 initReport();
 initGuide();
 initHelp();
+initDownloads();
 initCopy();
