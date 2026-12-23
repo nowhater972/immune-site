@@ -1,0 +1,24 @@
+name: Review Rewind website
+on:
+  push:
+    branches: [rewind-portal-orange]
+permissions:
+  contents: read
+jobs:
+  browser:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - name: Test the site in Chrome
+        run: |
+          npm install --prefix "$RUNNER_TEMP/rewind-tools" playwright-core@1.56.1 --no-audit --fund=false
+          python3 -m http.server 4181 --bind 127.0.0.1 --directory web > "$RUNNER_TEMP/rewind-http.log" 2>&1 &
+          NODE_PATH="$RUNNER_TEMP/rewind-tools/node_modules" node .github/review.cjs
+      - name: Capture layouts
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: rewind-layouts
+          path: review/*.jpg
+          retention-days: 1
