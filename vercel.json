@@ -63,11 +63,6 @@
       "source": "/reglages.html",
       "destination": "/",
       "permanent": false
-    },
-    {
-      "source": "/aide.html",
-      "destination": "/",
-      "permanent": false
     }
   ]
 }

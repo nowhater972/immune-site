@@ -1,0 +1,206 @@
+'use strict';
+
+function initNavigation() {
+  const menu = document.querySelector('.mobile-menu');
+  if (!menu) return;
+  document.addEventListener('click', event => {
+    if (!menu.contains(event.target) || event.target.closest('a')) menu.open = false;
+  });
+  document.addEventListener('keydown', event => {
+    if (event.key === 'Escape' && menu.open) {
+      menu.open = false;
+      menu.querySelector('summary').focus();
+    }
+  });
+  window.addEventListener('pageshow', () => { menu.open = false; });
+}
+
+function initMotion() {
+  const motion = matchMedia('(prefers-reduced-motion: reduce)');
+  const cards = document.querySelectorAll('.arrive');
+  if ('IntersectionObserver' in window) {
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(({target, isIntersecting}) => {
+        if (!isIntersecting) return;
+        target.classList.remove('pending');
+        target.classList.add('shown');
+        observer.unobserve(target);
+      });
+    }, {threshold: 0.08});
+    cards.forEach(card => {
+      if (card.getBoundingClientRect().top >= innerHeight && !motion.matches) card.classList.add('pending');
+      observer.observe(card);
+    });
+  }
+
+  const stage = document.querySelector('.cassette-stage');
+  if (!stage) return;
+  const tilt = stage.querySelector('.cassette-tilt');
+  const fine = matchMedia('(hover: hover) and (pointer: fine)');
+  let frame = 0;
+  function paint() {
+    frame = 0;
+    if (motion.matches) return;
+    const rect = stage.getBoundingClientRect();
+    if (rect.bottom < 0 || rect.top > innerHeight) return;
+    const offset = Math.min(1, Math.max(0, window.scrollY / (stage.offsetHeight || 1)));
+    tilt.style.setProperty('--shift', (offset * 20).toFixed(1) + 'px');
+    tilt.style.setProperty('--scroll-turn', (-offset * 4).toFixed(1) + 'deg');
+  }
+  window.addEventListener('scroll', () => {
+    if (!frame && !motion.matches) frame = requestAnimationFrame(paint);
+  }, {passive: true});
+  stage.addEventListener('pointermove', event => {
+    if (motion.matches || !fine.matches) return;
+    const rect = stage.getBoundingClientRect();
+    const x = (event.clientX - rect.left) / rect.width - 0.5;
+    const y = (event.clientY - rect.top) / rect.height - 0.5;
+    tilt.style.setProperty('--tilt-x', (x * 9).toFixed(2) + 'deg');
+    tilt.style.setProperty('--tilt-y', (-y * 7).toFixed(2) + 'deg');
+  });
+  stage.addEventListener('pointerleave', () => {
+    tilt.style.removeProperty('--tilt-x');
+    tilt.style.removeProperty('--tilt-y');
+  });
+  paint();
+}
+
+function initReport() {
+  const list = document.querySelector('.report-tabs');
+  if (!list) return;
+  const tabs = Array.from(list.querySelectorAll('[role="tab"]'));
+  const panels = tabs.map(tab => document.getElementById(tab.getAttribute('aria-controls')));
+  panels.forEach((panel, i) => {
+    panel.setAttribute('role', 'tabpanel');
+    panel.setAttribute('aria-labelledby', tabs[i].id);
+  });
+  function select(index, focus) {
+    tabs.forEach((tab, i) => {
+      const active = i === index;
+      tab.tabIndex = active ? 0 : -1;
+      tab.setAttribute('aria-selected', String(active));
+      panels[i].hidden = !active;
+      panels[i].classList.toggle('activated', active);
+    });
+    if (focus) tabs[index].focus();
+  }
+  tabs.forEach((tab, i) => {
+    tab.addEventListener('click', () => select(i, false));
+    tab.addEventListener('keydown', event => {
+      const positions = {ArrowRight: (i + 1) % tabs.length, ArrowLeft: (i + tabs.length - 1) % tabs.length, Home: 0, End: tabs.length - 1};
+      if (!(event.key in positions)) return;
+      event.preventDefault();
+      select(positions[event.key], true);
+    });
+  });
+  list.hidden = false;
+}
+
+function initGuide() {
+  const widget = document.querySelector('.guide-progress');
+  if (!widget) return;
+  const checks = Array.from(document.querySelectorAll('[data-guide]'));
+  const meter = document.getElementById('progress');
+  const label = document.getElementById('progress-text');
+  const reset = document.getElementById('reset-guide');
+  const key = 'rewind.guide.v1';
+  let saved = [];
+  try {
+    const parsed = JSON.parse(localStorage.getItem(key) || '[]');
+    if (Array.isArray(parsed)) saved = parsed;
+  } catch { /* The checklist also works with browser storage disabled. */ }
+  function update(persist) {
+    const done = checks.filter(c => c.checked).map(c => c.dataset.guide);
+    meter.value = done.length;
+    label.textContent = done.length === checks.length ? 'Guide terminé.' : done.length + ' / ' + checks.length + ' étapes terminées';
+    reset.hidden = !done.length;
+    if (persist) {
+      try { localStorage.setItem(key, JSON.stringify(done)); } catch { /* Session-only progress. */ }
+    }
+  }
+  checks.forEach(c => {
+    c.checked = saved.includes(c.dataset.guide);
+    c.addEventListener('change', () => update(true));
+  });
+  reset.addEventListener('click', () => {
+    checks.forEach(c => { c.checked = false; });
+    update(true);
+    checks[0].focus();
+  });
+  widget.hidden = false;
+  update(false);
+}
+
+function initHelp() {
+  const field = document.getElementById('search-help');
+  if (!field) return;
+  const groups = Array.from(document.querySelectorAll('.faq-group'));
+  const empty = document.getElementById('no-results');
+  const count = document.getElementById('search-count');
+  const normalize = text => text.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+  function filter() {
+    const terms = normalize(field.value.trim()).split(/\s+/).filter(Boolean);
+    let matches = 0;
+    for (const group of groups) {
+      let visible = 0;
+      const topic = group.querySelector('h2').textContent;
+      for (const item of group.querySelectorAll('details')) {
+        const content = normalize(topic + ' ' + item.textContent);
+        item.hidden = !terms.every(term => content.includes(term));
+        if (!item.hidden) visible++;
+      }
+      group.hidden = visible === 0;
+      matches += visible;
+    }
+    empty.hidden = matches !== 0;
+    count.textContent = terms.length ? (matches + (matches > 1 ? ' réponses' : ' réponse')) : '';
+  }
+  function openTarget() {
+    const target = document.getElementById(location.hash.slice(1));
+    if (!target || (!target.matches('.faq-group, .faq-group details'))) return;
+    field.value = '';
+    filter();
+    if (target.matches('details')) target.open = true;
+    if (location.hash) target.scrollIntoView({block: 'start', behavior: 'instant'});
+  }
+  document.getElementById('clear-search').addEventListener('click', () => {
+    field.value = '';
+    filter();
+    field.focus();
+  });
+  document.querySelectorAll('.help-layout aside a').forEach(link => link.addEventListener('click', () => {
+    field.value = '';
+    filter();
+  }));
+  field.addEventListener('input', filter);
+  field.closest('.help-search').hidden = false;
+  window.addEventListener('hashchange', openTarget);
+  filter();
+  openTarget();
+}
+
+function initCopy() {
+  const share = document.querySelector('.share-link');
+  if (!share) return;
+  const output = document.getElementById('copy-status');
+  share.hidden = false;
+  document.getElementById('copy-link').addEventListener('click', async () => {
+    const url = new URL('/telecharger.html', location.href).href;
+    try {
+      await navigator.clipboard.writeText(url);
+      output.textContent = 'Lien du téléchargement copié.';
+    } catch {
+      const link = document.createElement('a');
+      link.href = url;
+      link.textContent = url;
+      output.replaceChildren('Lien à copier : ', link);
+    }
+  });
+}
+
+initNavigation();
+initMotion();
+initReport();
+initGuide();
+initHelp();
+initCopy();

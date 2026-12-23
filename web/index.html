@@ -1,8 +1,136 @@
 <!doctype html>
-<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#111213"><meta name="description" content="Télécharge Rewind pour Windows. Reconnais ton jeu et retrouve les fichiers ajoutés, modifiés ou manquants après un mod ou une mise à jour."><title>Rewind PC — Télécharger pour Windows</title><link rel="stylesheet" href="/portal.css"></head>
-<body><header><nav aria-label="Navigation principale"><a class="brand" href="/" aria-label="Rewind, accueil"><i aria-hidden="true">◀◀</i> rewind<span>.</span></a><a href="#installation">Installation</a><a class="navget" href="/Rewind-Setup.exe" download>Télécharger ↓</a></nav></header>
-<main><section class="hero"><div class="copy"><p class="eyebrow"><b></b> REWIND POUR WINDOWS</p><h1>Ton jeu plante.<br><em>Qu’est-ce qui a changé&nbsp;?</em></h1><p class="intro">Un mod installé, une mise à jour, et le jeu ne démarre plus. Rewind compare ton dossier à une version qui fonctionnait et te montre où chercher.</p><a class="primary" href="/Rewind-Setup.exe" download><span aria-hidden="true">↓</span> Télécharger pour Windows</a><p class="meta">Windows 10 et 11 · Gratuit · Sans compte</p></div>
-<figure><div class="window"><div class="bar"><strong>◀◀ &nbsp; rewind.</strong><span>— &nbsp; □ &nbsp; ×</span></div><div class="inside"><p class="kicker">DIAGNOSTIC LOCAL</p><h2>Rapport du dossier</h2><p class="location">Jeux / Mon jeu /</p><div class="row"><i>−</i><div><strong>menu.bank</strong><small>audio/</small></div><span>Manquant</span></div><div class="row"><i>~</i><div><strong>graphics.ini</strong><small>config/</small></div><span>Modifié</span></div><div class="row"><i>+</i><div><strong>weather.pak</strong><small>mods/</small></div><span>Ajouté</span></div></div></div><figcaption>Exemple de comparaison dans Rewind</figcaption></figure></section>
-<section class="how" id="installation"><p class="eyebrow"><b></b> PRISE EN MAIN</p><h2>Du téléchargement au diagnostic.</h2><div class="steps"><article><small>01 / INSTALLATION</small><h3>Installe Rewind.</h3><p>Ouvre Rewind-Setup.exe sur ton PC et confirme l’installation. Cette première version est distribuée sans signature numérique. Tu retrouveras Rewind PC dans le menu Démarrer.</p></article><article><small>02 / RÉFÉRENCE</small><h3>Choisis ton dossier.</h3><p>Quand ton jeu fonctionne, sélectionne son dossier dans l’application et clique sur « Créer une référence ».</p></article><article><small>03 / COMPARAISON</small><h3>Vois ce qui a changé.</h3><p>Après un souci, choisis le même dossier et clique sur « Analyser ». Rewind indique les écarts et leur emplacement.</p></article></div></section>
-<section class="faq"><h2>Avant de télécharger</h2><details><summary>Et si Rewind ne reconnaît pas mon jeu ?</summary><p>La comparaison avec ta propre référence fonctionne aussi pour les jeux inconnus. Cette première version reconnaît automatiquement quatre éditions de Skyrim et GTA V grâce à leurs fichiers de lancement.</p></details><details><summary>Qu’est-ce qui reste sur mon PC ?</summary><p>Le jeu, les rapports de scan et les empreintes des fichiers restent sur ton ordinateur. Rewind lit les fichiers du jeu sans les modifier.</p></details><details><summary>Je suis sur téléphone. Comment essayer ?</summary><p>Ouvre rewind-pc.vercel.app sur ton PC Windows pour installer l’application et accéder aux dossiers de tes jeux.</p></details></section></main>
-<footer><span class="brand">rewind<span>.</span></span><a href="#installation">Guide d’installation ↑</a></footer></body></html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#131313">
+  <title>Rewind PC — Diagnostic de jeux pour Windows</title>
+  <meta name="description" content="Télécharge Rewind et repère les fichiers ajoutés, modifiés ou manquants dans tes jeux PC. Les scans restent sur ton ordinateur.">
+  <link rel="icon" type="image/png" href="/assets/rewind-icon.png">
+  <link rel="preload" href="/assets/barlow-condensed.woff" as="font" type="font/woff" crossorigin>
+  <link rel="stylesheet" href="/portal.css">
+  <script defer src="/portal.js"></script>
+</head>
+<body class="page-index">
+<a class="skip" href="#contenu">Aller au contenu</a>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="wordmark" href="/" aria-label="Rewind, accueil"><span class="rewind-mark" aria-hidden="true"></span>Rewind</a>
+    <nav class="primary-nav" aria-label="Navigation principale"><a href="/" aria-current="page">L’application</a>
+<a href="/guide.html">Guide</a>
+<a href="/aide.html">Aide</a></nav>
+    <a class="nav-download" href="/telecharger.html">Télécharger <span aria-hidden="true">↗</span></a>
+    <details class="mobile-menu">
+      <summary aria-label="Menu de navigation"><span class="hamburger" aria-hidden="true"></span></summary>
+      <nav aria-label="Navigation mobile"><a href="/" aria-current="page">L’application</a>
+<a href="/guide.html">Guide</a>
+<a href="/aide.html">Aide</a><a href="/telecharger.html">Téléchargement</a></nav>
+    </details>
+  </div>
+</header>
+<main id="contenu">
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div class="hero-copy">
+      <p class="eyebrow"><span class="track-icon" aria-hidden="true"></span> Diagnostic de jeux PC</p>
+      <h1>Quel fichier<br>a <span class="ink-orange">changé&nbsp;?</span></h1>
+      <p class="lead">Ton jeu plante après un mod ou une mise à jour&nbsp;? Rewind compare son dossier à un état qui fonctionnait et te montre où chercher.</p>
+      <div class="hero-actions"><a class="button button-main" href="/Rewind-Setup.exe" download><span class="download-icon" aria-hidden="true"></span>Télécharger pour Windows</a> <a class="quiet-link" href="#fonctionnement">Découvrir <span aria-hidden="true">↓</span></a></div>
+      <p class="file-note">Windows 10 et 11 <b aria-hidden="true">/</b> Gratuit</p>
+    </div>
+    <figure class="cassette-stage">
+      <div class="paper-grid" aria-hidden="true"></div>
+      <div class="registration" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+      <div class="cassette-tilt"><img class="cassette" src="/assets/cassette.webp" width="1250" height="1110" fetchpriority="high" alt="Cassette orange de Rewind avec le double triangle de retour arrière"></div>
+      <figcaption><span class="mini-mark" aria-hidden="true"></span> Rewind PC <span class="ruler" aria-hidden="true"></span></figcaption>
+    </figure>
+  </div>
+</section>
+<nav class="chapter-rail" aria-label="Sommaire de l’accueil">
+  <div class="wrap"><a href="#fonctionnement"><span>01</span> Fonctionnement</a><a href="#rapport"><span>02</span> Exemple de rapport</a><a href="#installer"><span>03</span> Installation</a></div>
+</nav>
+<section id="fonctionnement" class="story-section">
+  <div class="wrap story-layout">
+    <div class="story-heading">
+      <p class="eyebrow eyebrow-on-light"><span class="track-icon" aria-hidden="true"></span> Fonctionnement</p>
+      <h2>Du dossier<br> au diagnostic<span class="ink-copper">.</span></h2>
+      <p class="section-intro">Garde une trace de ton installation avant d’ajouter un mod. Tu pourras la comparer à son nouvel état quand tu veux.</p>
+      <a class="text-action" href="/guide.html">Consulter le guide <span aria-hidden="true">↗</span></a>
+    </div>
+    <ol class="story-cards">
+      <li class="story-card arrive" id="choisir">
+        <div class="step-top"><span>Étape 01 / 03</span><span class="transport bars-one" aria-hidden="true"></span></div>
+        <h3>Choisis ton dossier.</h3>
+        <p>Dans l’application Windows, sélectionne le dossier d’installation de ton jeu. Rewind y cherche les fichiers qui permettent de l’identifier.</p>
+        <div class="sample-line"><span class="folder-icon" aria-hidden="true"></span><span>Jeux <b>/</b> Mon jeu <b>/</b></span></div>
+      </li>
+      <li class="story-card arrive" id="reference">
+        <div class="step-top"><span>Étape 02 / 03</span><span class="transport bars-two" aria-hidden="true"></span></div>
+        <h3>Enregistre une référence.</h3>
+        <p>Quand le jeu fonctionne, clique sur «&nbsp;Créer une référence&nbsp;». Rewind garde les chemins et les empreintes des fichiers sur ton PC.</p>
+        <div class="sample-line"><span class="ref-icon" aria-hidden="true"></span><span>État de référence enregistré</span></div>
+      </li>
+      <li class="story-card arrive" id="comparer">
+        <div class="step-top"><span>Étape 03 / 03</span><span class="transport bars-three" aria-hidden="true"></span></div>
+        <h3>Compare après un changement.</h3>
+        <p>Rouvre le même dossier et clique sur «&nbsp;Analyser&nbsp;». Le rapport indique les fichiers ajoutés, modifiés ou manquants depuis ta référence.</p>
+        <a class="sample-line sample-action" href="#rapport">Explorer un exemple <span aria-hidden="true">↓</span></a>
+      </li>
+    </ol>
+  </div>
+</section>
+<section class="report-section" id="rapport">
+  <div class="wrap report-layout">
+    <div class="report-copy arrive">
+      <p class="eyebrow"><span class="track-icon" aria-hidden="true"></span> Exemple de rapport</p>
+      <h2>Lis la piste,<br> <span class="ink-orange">fichier par fichier.</span></h2>
+      <p class="section-intro">Passe de la référence à l’état après le mod. Dans les écarts, ouvre un fichier pour découvrir son chemin et une piste à vérifier.</p>
+    </div>
+    <div class="report arrive">
+      <div class="report-head"><span class="mini-mark" aria-hidden="true"></span><h3>Comparaison du dossier</h3></div>
+      <div class="report-tabs" role="tablist" aria-label="État du dossier d’exemple" hidden>
+        <button id="tab-before" role="tab" aria-selected="false" tabindex="-1" aria-controls="sample-before">Référence</button>
+        <button id="tab-after" role="tab" aria-selected="false" tabindex="-1" aria-controls="sample-after">Après le mod</button>
+        <button id="tab-diff" role="tab" aria-selected="true" aria-controls="sample-diff">Écarts</button>
+      </div>
+      <div id="sample-before" role="tabpanel" aria-labelledby="tab-before" tabindex="0" hidden>
+        <div class="report-sub"><span>État de référence</span><span>3 fichiers</span></div>
+        <dl class="sample-list"><div><dt>jeu.exe</dt><dd>Lanceur du jeu</dd></div><div><dt>config/graphics.ini</dt><dd>Ombres hautes</dd></div><div><dt>audio/menu.bank</dt><dd>Audio du menu</dd></div></dl>
+      </div>
+      <div id="sample-after" role="tabpanel" aria-labelledby="tab-after" tabindex="0" hidden>
+        <div class="report-sub"><span>Après le mod</span><span>3 fichiers</span></div>
+        <dl class="sample-list"><div><dt>jeu.exe</dt><dd>Lanceur du jeu</dd></div><div><dt>config/graphics.ini</dt><dd>Ombres basses</dd></div><div><dt>mods/weather.pak</dt><dd>Mod météo</dd></div></dl>
+      </div>
+      <div id="sample-diff" tabindex="0">
+      <div class="report-sub"><span>Mon jeu /</span><span>3 écarts</span></div>
+      <details class="report-row" name="report-files" open>
+        <summary><span class="file-symbol changed" aria-hidden="true">~</span><strong>graphics.ini</strong><span class="state changed">Modifié</span><span class="chev" aria-hidden="true"></span></summary>
+        <div class="report-detail"><code>config/graphics.ini</code><p>Le fichier existe dans les deux états, mais son contenu a changé. Regarde si le jeu ou un mod a réécrit les réglages graphiques.</p></div>
+      </details>
+      <details class="report-row" name="report-files">
+        <summary><span class="file-symbol missing" aria-hidden="true">−</span><strong>menu.bank</strong><span class="state missing">Manquant</span><span class="chev" aria-hidden="true"></span></summary>
+        <div class="report-detail"><code>audio/menu.bank</code><p>Ce fichier audio était présent dans la référence. Vérifie s’il a été déplacé ou retiré avec un mod.</p></div>
+      </details>
+      <details class="report-row" name="report-files">
+        <summary><span class="file-symbol added" aria-hidden="true">+</span><strong>weather.pak</strong><span class="state added">Ajouté</span><span class="chev" aria-hidden="true"></span></summary>
+        <div class="report-detail"><code>mods/weather.pak</code><p>Ce fichier est apparu depuis la référence. Si les soucis ont commencé avec un mod météo, vérifie sa version et ses dépendances.</p></div>
+      </details>
+      </div>
+    </div>
+  </div>
+</section>
+<section id="installer" class="install-band">
+  <div class="wrap install-inner"><div><p class="eyebrow">Rewind pour Windows</p><h2>Prêt pour ton premier scan&nbsp;?</h2></div>
+    <div class="install-actions"><a class="button button-main" href="/Rewind-Setup.exe" download><span class="download-icon" aria-hidden="true"></span>Télécharger pour Windows</a><a class="quiet-link" href="/telecharger.html">Détails du téléchargement <span aria-hidden="true">↗</span></a></div>
+  </div>
+</section>
+</main>
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <a class="wordmark" href="/" aria-label="Rewind, accueil"><span class="rewind-mark" aria-hidden="true"></span>Rewind</a>
+    <nav aria-label="Pied de page"><a href="/telecharger.html">Téléchargement</a><a href="/guide.html">Guide</a><a href="/aide.html">Aide</a><a href="/aide.html#confidentialite">Confidentialité</a></nav>
+    <a class="back-top" href="#contenu" aria-label="Retour en haut">↑</a>
+  </div>
+</footer>
+</body>
+</html>

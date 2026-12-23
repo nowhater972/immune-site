@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#131313">
+  <title>Centre d’aide · Rewind PC</title>
+  <meta name="description" content="Trouve une réponse sur la détection, les références, les résultats du scan et l’installation de Rewind sur ton PC.">
+  <link rel="icon" type="image/png" href="/assets/rewind-icon.png">
+  <link rel="preload" href="/assets/barlow-condensed.woff" as="font" type="font/woff" crossorigin>
+  <link rel="stylesheet" href="/portal.css">
+  <script defer src="/portal.js"></script>
+</head>
+<body class="page-aide">
+<a class="skip" href="#contenu">Aller au contenu</a>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="wordmark" href="/" aria-label="Rewind, accueil"><span class="rewind-mark" aria-hidden="true"></span>Rewind</a>
+    <nav class="primary-nav" aria-label="Navigation principale"><a href="/">L’application</a>
+<a href="/guide.html">Guide</a>
+<a href="/aide.html" aria-current="page">Aide</a></nav>
+    <a class="nav-download" href="/telecharger.html">Télécharger <span aria-hidden="true">↗</span></a>
+    <details class="mobile-menu">
+      <summary aria-label="Menu de navigation"><span class="hamburger" aria-hidden="true"></span></summary>
+      <nav aria-label="Navigation mobile"><a href="/">L’application</a>
+<a href="/guide.html">Guide</a>
+<a href="/aide.html" aria-current="page">Aide</a><a href="/telecharger.html">Téléchargement</a></nav>
+    </details>
+  </div>
+</header>
+<main id="contenu">
+<section class="inner-hero"><div class="wrap">
+  <p class="eyebrow"><span class="track-icon" aria-hidden="true"></span> Centre d’aide</p>
+  <h1>Une <span class="ink-orange">question&nbsp;?</span></h1>
+  <p class="lead">Retrouve les réponses sur l’installation, les références et les résultats de Rewind.</p>
+  <div class="help-search" hidden><label for="search-help">Rechercher dans l’aide</label><input id="search-help" type="search" placeholder="Ex. dossier, référence, Windows…" autocomplete="off"></div>
+</div></section>
+<section class="light-section"><div class="wrap help-layout">
+  <aside><h2>Rubriques</h2><nav aria-label="Rubriques de l’aide"><a href="#demarrage">Installation</a><a href="#detection">Dossiers et jeux</a><a href="#resultats">Résultats et données</a></nav></aside>
+  <div id="help-results"><p id="search-count" class="search-count" aria-live="polite"></p>
+    <section class="faq-group" id="demarrage"><h2>Installation</h2>
+      <details><summary>Sur quels appareils fonctionne Rewind&nbsp;?</summary><p>Tu peux consulter ce site sur téléphone ou sur ordinateur. Pour analyser un jeu, installe Rewind sur le PC Windows 10 ou 11 qui contient ses fichiers.</p></details>
+      <details><summary>Où retrouver l’application après l’installation&nbsp;?</summary><p>Ouvre le menu Démarrer et cherche «&nbsp;Rewind PC&nbsp;». Le programme est installé pour ton compte Windows.</p><a href="/guide.html#installation">Voir le guide d’installation ↗</a></details>
+      <details><summary>Pourquoi Windows indique-t-il «&nbsp;éditeur inconnu&nbsp;»&nbsp;?</summary><p>Cette première version de l’installateur n’a pas de signature numérique. La page de téléchargement indique le nom du fichier et son empreinte SHA-256.</p><a href="/telecharger.html">Informations sur le téléchargement ↗</a></details>
+    </section>
+    <section class="faq-group" id="detection"><h2>Dossiers et jeux</h2>
+      <details><summary>Quel répertoire dois-je choisir&nbsp;?</summary><p>Choisis le dossier d’installation d’un seul jeu, celui qui contient son exécutable. Pour comparer avec une référence enregistrée, reprends exactement le même chemin.</p></details>
+      <details id="jeux-reconnus"><summary>Mon jeu est inconnu. Puis-je le comparer&nbsp;?</summary><p>Oui. L’application reconnaît automatiquement Skyrim (2011 et Special Edition) et GTA V (Legacy et Enhanced) à partir de leurs exécutables. Pour un autre jeu, tu peux enregistrer une référence et comparer les fichiers de son dossier, même si son nom reste «&nbsp;Jeu non identifié&nbsp;».</p></details>
+      <details><summary>Je viens de déplacer mon jeu. Où est ma référence&nbsp;?</summary><p>Rewind associe une référence au chemin du dossier. Si tu déplaces ou renommes le dossier, crée une référence à ce nouvel emplacement une fois que tu as vérifié que le jeu fonctionne.</p></details>
+    </section>
+    <section class="faq-group" id="resultats"><h2>Résultats et données</h2>
+      <details><summary>Puis-je analyser un jeu sans référence&nbsp;?</summary><p>Oui. Rewind compte les fichiers et cherche les repères des éditions connues. Pour détecter précisément ce qui a été ajouté, modifié ou retiré, enregistre d’abord une référence quand ton installation fonctionne.</p></details>
+      <details><summary>Un fichier modifié explique-t-il le crash&nbsp;?</summary><p>Un écart indique une différence avec ton relevé. Un mod, une mise à jour ou un simple réglage peut en être la cause. Utilise le chemin du fichier et la date de tes changements pour orienter tes vérifications.</p><a href="/#rapport">Explorer l’exemple de rapport ↗</a></details>
+      <details id="confidentialite"><summary>Où sont conservés mes fichiers et mes références&nbsp;?</summary><p>Les scans se déroulent sur ton PC. Rewind lit les fichiers du jeu et conserve les chemins et leurs empreintes dans <code>%LOCALAPPDATA%&#92;RewindPC&#92;References</code>. Une référence te permet de comparer deux états. Pour restaurer un fichier, il te faut une copie ou une réparation depuis ton lanceur.</p></details>
+    </section>
+    <div id="no-results" hidden><h3>Aucune réponse trouvée.</h3><p>Essaie «&nbsp;dossier&nbsp;», «&nbsp;référence&nbsp;» ou «&nbsp;installation&nbsp;».</p><button type="button" class="text-action" id="clear-search">Effacer la recherche</button></div>
+  </div>
+</div></section>
+</main>
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <a class="wordmark" href="/" aria-label="Rewind, accueil"><span class="rewind-mark" aria-hidden="true"></span>Rewind</a>
+    <nav aria-label="Pied de page"><a href="/telecharger.html">Téléchargement</a><a href="/guide.html">Guide</a><a href="/aide.html">Aide</a><a href="/aide.html#confidentialite">Confidentialité</a></nav>
+    <a class="back-top" href="#contenu" aria-label="Retour en haut">↑</a>
+  </div>
+</footer>
+</body>
+</html>
