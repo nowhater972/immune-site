@@ -5,5 +5,5 @@
 // Destination à indiquer chez LootLabs / Linkvertise : https://rewind-pc.vercel.app/pret.html
 window.REWIND_LIENS = {
   lootlabs: '', // en attente, page blanche : https://lootdest.org/s?uzAJmFec
-  linkvertise: ''
+  linkvertise: 'https://link-target.net/10656166/9EXNQmcvsp0B'
 };
