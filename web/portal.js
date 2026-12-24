@@ -195,7 +195,8 @@ function initGate() {
     '<h2 id="gate-title">Choisis ton lien.</h2>' +
     '<p>Rewind Standard est gratuit. Une publicité sur le service de ton choix aide à financer le projet, puis tu arrives à l’installateur.</p>' +
     '<div class="gate-choices"></div>' +
-    '<p class="gate-note">L’installateur s’appelle Rewind-Setup.exe. N’installe aucun autre programme proposé par une publicité.</p>';
+    '<p class="gate-note">L’installateur s’appelle Rewind-Setup.exe. N’installe aucun autre programme proposé par une publicité.</p>' +
+    '<p class="gate-note">Page blanche&nbsp;? Ton bloqueur de publicités en est peut-être la cause (sur Brave, les Shields). Désactive-le sur la page ouverte, puis recharge.</p>';
   const choices = dialog.querySelector('.gate-choices');
   if (!preview && services.filter(service => service.url).length === 1) {
     dialog.querySelector('h2').textContent = 'Avant de télécharger.';

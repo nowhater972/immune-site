@@ -351,3 +351,4 @@ details[open] > summary .chev, .faq-group details[open] summary::after { transfo
 .gate-choices [aria-disabled] { opacity: .55; }
 .gate .gate-note { font-size: .8rem; }
 .gate-close { position: absolute; top: 10px; right: 12px; width: 40px; height: 40px; background: transparent; font-size: 1.7rem; line-height: 1; }
+.page-pret .mobile-menu { margin-left: auto; }
