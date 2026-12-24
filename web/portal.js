@@ -179,6 +179,48 @@ function initHelp() {
   openTarget();
 }
 
+function initGate() {
+  const links = window.REWIND_LIENS || {};
+  const services = [['lootlabs', 'LootLabs'], ['linkvertise', 'Linkvertise']]
+    .map(([id, name]) => ({name, url: /^https:\/\//.test(links[id] || '') ? links[id] : ''}));
+  const preview = new URLSearchParams(location.search).get('apercu') === '1';
+  if (!preview && !services.some(service => service.url)) return;
+  const triggers = document.querySelectorAll('a[href="/Rewind-Setup.exe"]:not([data-direct]), a.nav-download');
+  if (!triggers.length || !('HTMLDialogElement' in window)) return;
+
+  const dialog = document.createElement('dialog');
+  dialog.className = 'gate';
+  dialog.setAttribute('aria-labelledby', 'gate-title');
+  dialog.innerHTML = '<button type="button" class="gate-close" aria-label="Fermer">×</button>' +
+    '<h2 id="gate-title">Choisis ton lien.</h2>' +
+    '<p>Rewind Standard est gratuit. Une publicité sur le service de ton choix aide à financer le projet, puis tu arrives à l’installateur.</p>' +
+    '<div class="gate-choices"></div>' +
+    '<p class="gate-note">L’installateur s’appelle Rewind-Setup.exe. N’installe aucun autre programme proposé par une publicité.</p>';
+  const choices = dialog.querySelector('.gate-choices');
+  services.forEach(service => {
+    if (!service.url && !preview) return;
+    const item = document.createElement(service.url ? 'a' : 'span');
+    item.className = 'button button-main';
+    if (service.url) {
+      item.href = service.url;
+      item.rel = 'noopener';
+      item.textContent = 'Continuer avec ' + service.name;
+    } else {
+      item.textContent = service.name + ' : lien à ajouter';
+      item.setAttribute('aria-disabled', 'true');
+    }
+    choices.append(item);
+  });
+  document.body.append(dialog);
+  dialog.querySelector('.gate-close').addEventListener('click', () => dialog.close());
+  dialog.addEventListener('click', event => { if (event.target === dialog) dialog.close(); });
+  triggers.forEach(link => link.addEventListener('click', event => {
+    if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    event.preventDefault();
+    dialog.showModal();
+  }));
+}
+
 function initDownloads() {
   document.querySelectorAll('a[download]').forEach(link => {
     link.addEventListener('click', event => {
@@ -223,5 +265,6 @@ initMotion();
 initReport();
 initGuide();
 initHelp();
+initGate();
 initDownloads();
 initCopy();

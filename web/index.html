@@ -9,6 +9,8 @@
   <link rel="icon" type="image/png" href="/assets/rewind-icon.png">
   <link rel="preload" href="/assets/barlow-condensed.woff" as="font" type="font/woff" crossorigin>
   <link rel="stylesheet" href="/portal.css">
+  <link rel="stylesheet" href="/offres.css">
+  <script defer src="/liens.js"></script>
   <script defer src="/portal.js"></script>
 </head>
 <body class="page-index">
@@ -17,13 +19,13 @@
   <div class="wrap header-inner">
     <a class="wordmark" href="/" aria-label="Rewind, accueil"><span class="rewind-mark" aria-hidden="true"></span>Rewind</a>
     <nav class="primary-nav" aria-label="Navigation principale"><a href="/" aria-current="page">L’application</a>
-<a href="/offres.html">Offres</a><a href="/guide.html">Guide</a>
+<a href="/#offres">Offres</a><a href="/guide.html">Guide</a>
 <a href="/aide.html">Aide</a></nav>
     <a class="nav-download" href="/telecharger.html">Télécharger <span aria-hidden="true">↗</span></a>
     <details class="mobile-menu">
       <summary aria-label="Menu de navigation"><span class="hamburger" aria-hidden="true"></span></summary>
       <nav aria-label="Navigation mobile"><a href="/" aria-current="page">L’application</a>
-<a href="/offres.html">Offres</a><a href="/guide.html">Guide</a>
+<a href="/#offres">Offres</a><a href="/guide.html">Guide</a>
 <a href="/aide.html">Aide</a><a href="/telecharger.html">Téléchargement</a></nav>
     </details>
   </div>
@@ -47,7 +49,7 @@
   </div>
 </section>
 <nav class="chapter-rail" aria-label="Sommaire de l’accueil">
-  <div class="wrap"><a href="#fonctionnement"><span>01</span> Fonctionnement</a><a href="#rapport"><span>02</span> Exemple de rapport</a><a href="#installer"><span>03</span> Installation</a></div>
+  <div class="wrap"><a href="#fonctionnement"><span>01</span> Fonctionnement</a><a href="#rapport"><span>02</span> Exemple de rapport</a><a href="#offres"><span>03</span> Standard et Premium</a></div>
 </nav>
 <section id="fonctionnement" class="story-section">
   <div class="wrap story-layout">
@@ -119,16 +121,39 @@
     </div>
   </div>
 </section>
+<section id="offres" class="offers-section" aria-labelledby="offres-titre">
+  <div class="wrap offers-layout">
+    <div class="offers-title arrive"><p class="eyebrow"><span class="track-icon" aria-hidden="true"></span> Offres</p><h2 id="offres-titre">Standard <span class="ink-orange">&amp; Premium.</span></h2></div>
+    <div class="offer-grid">
+      <article class="offer-card arrive" aria-labelledby="standard">
+        <p class="offer-state">Disponible sur Windows</p>
+        <h3 id="standard">Standard</h3>
+        <p class="offer-price">Gratuit</p>
+        <p>Ton jeu plante après un mod&nbsp;? Compare son dossier avec la dernière version qui marchait chez toi.</p>
+        <ul><li>Une référence locale par dossier de jeu</li><li>Scan à lancer après tes changements</li><li>Liste des fichiers ajoutés, modifiés ou manquants, avec leur chemin</li></ul>
+        <a class="button button-main" href="/Rewind-Setup.exe" download>Télécharger Standard <span aria-hidden="true">↗</span></a>
+      </article>
+      <article class="offer-card offer-premium arrive" aria-labelledby="premium">
+        <p class="offer-state">En préparation</p>
+        <h3 id="premium">Premium</h3>
+        <p class="offer-intro">Retrouver la version qui marchait.</p>
+        <p>Les fonctions prévues pour ceux qui installent et testent souvent des mods.</p>
+        <ul><li>Nommer plusieurs points de sauvegarde et retrouver celui d’avant une mise à jour</li><li>Repérer quand deux mods veulent remplacer le même fichier</li><li>Voir les lignes modifiées dans un fichier de configuration</li><li>Restaurer les fichiers choisis depuis une sauvegarde</li></ul>
+        <p class="offer-foot">Les ventes ouvriront quand ces fonctions seront disponibles.</p>
+      </article>
+    </div>
+  </div>
+</section>
 <section id="installer" class="install-band">
   <div class="wrap install-inner" id="installation"><div><p class="eyebrow">Rewind pour Windows</p><h2>Prêt pour ton premier scan&nbsp;?</h2></div>
-    <div class="install-actions"><a class="button button-main" href="/Rewind-Setup.exe" download><span class="download-icon" aria-hidden="true"></span>Télécharger pour Windows</a><a class="quiet-link" href="/telecharger.html">Détails du téléchargement <span aria-hidden="true">↗</span></a><a class="quiet-link" href="/offres.html">Comparer Standard et Premium <span aria-hidden="true">↗</span></a></div>
+    <div class="install-actions"><a class="button button-main" href="/Rewind-Setup.exe" download><span class="download-icon" aria-hidden="true"></span>Télécharger pour Windows</a><a class="quiet-link" href="/telecharger.html">Détails du téléchargement <span aria-hidden="true">↗</span></a></div>
   </div>
 </section>
 </main>
 <footer class="site-footer">
   <div class="wrap footer-inner">
     <a class="wordmark" href="/" aria-label="Rewind, accueil"><span class="rewind-mark" aria-hidden="true"></span>Rewind</a>
-    <nav aria-label="Pied de page"><a href="/offres.html">Offres</a><a href="/telecharger.html">Téléchargement</a><a href="/guide.html">Guide</a><a href="/aide.html">Aide</a><a href="/aide.html#confidentialite">Confidentialité</a></nav>
+    <nav aria-label="Pied de page"><a href="/#offres">Offres</a><a href="/telecharger.html">Téléchargement</a><a href="/guide.html">Guide</a><a href="/aide.html">Aide</a><a href="/aide.html#confidentialite">Confidentialité</a></nav>
     <a class="back-top" href="#contenu" aria-label="Retour en haut">↑</a>
   </div>
 </footer>
