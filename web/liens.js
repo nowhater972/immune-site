@@ -4,6 +4,6 @@
 // Si les deux sont vides, les boutons téléchargent directement l’installateur.
 // Destination à indiquer chez LootLabs / Linkvertise : https://rewind-pc.vercel.app/pret.html
 window.REWIND_LIENS = {
-  lootlabs: '',
+  lootlabs: 'https://lootdest.org/s?uzAJmFec',
   linkvertise: ''
 };

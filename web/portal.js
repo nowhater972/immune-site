@@ -197,6 +197,10 @@ function initGate() {
     '<div class="gate-choices"></div>' +
     '<p class="gate-note">L’installateur s’appelle Rewind-Setup.exe. N’installe aucun autre programme proposé par une publicité.</p>';
   const choices = dialog.querySelector('.gate-choices');
+  if (!preview && services.filter(service => service.url).length === 1) {
+    dialog.querySelector('h2').textContent = 'Avant de télécharger.';
+    dialog.querySelector('p').textContent = 'Rewind Standard est gratuit. Une publicité aide à financer le projet, puis tu arrives à l’installateur.';
+  }
   services.forEach(service => {
     if (!service.url && !preview) return;
     const item = document.createElement(service.url ? 'a' : 'span');
