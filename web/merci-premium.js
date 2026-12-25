@@ -35,7 +35,7 @@
       if (order.claimed) {
         state.textContent = 'Ta clé a déjà été remise sur Discord. Tape /premium pour la revoir.';
       } else if (order.paid) {
-        state.textContent = 'Paiement de test confirmé. Suis les étapes pour recevoir ta clé.';
+        state.textContent = 'Ton paiement a bien été reçu (mode test).';
       } else {
         state.textContent = 'Paiement pas encore confirmé.';
         if (tries < 10) setTimeout(check, 6000);

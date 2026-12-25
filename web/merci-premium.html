@@ -4,56 +4,61 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#131313">
-  <title>Ta commande Premium · Rewind PC</title>
   <meta name="robots" content="noindex">
-  <meta name="description" content="Récupère ta clé Rewind Premium sur Discord.">
+  <title>Merci pour ton achat · Rewind PC</title>
   <link rel="icon" type="image/png" href="/assets/rewind-icon.png">
-  <link rel="preload" href="/assets/barlow-condensed.woff" as="font" type="font/woff" crossorigin>
-  <link rel="stylesheet" href="/portal.css">
-  <script defer src="/liens.js"></script>
-  <script defer src="/portal.js"></script>
+  <style>
+    @font-face {
+  font-family: "Barlow Condensed";
+  src: url("/assets/barlow-condensed.woff") format("woff");
+  font-weight: 700;
+  font-display: swap;
+}
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 24px 16px;
+      background: #131313 radial-gradient(circle at 50% 45%, rgba(255, 106, 46, .16), transparent 62%);
+      color: #f3efe8; font-family: 'Segoe UI', system-ui, sans-serif; }
+    .card { width: 100%; max-width: 520px; padding: 46px 28px; text-align: center; background: rgba(255, 255, 255, .035);
+      border: 1px solid rgba(255, 255, 255, .09); border-top: 5px solid #ff6a2e; border-radius: 14px; }
+    .logo { margin-bottom: 30px; font-size: 13px; font-weight: 700; letter-spacing: 3px; color: #a8a29a; }
+    .checkmark { width: 72px; height: 72px; margin: 0 auto 24px; display: flex; align-items: center; justify-content: center;
+      border-radius: 50%; background: #ff6a2e; color: #19130f; font-size: 34px; font-weight: 700; box-shadow: 0 0 40px rgba(255, 106, 46, .4); }
+    h1 { margin-bottom: 14px; font: 700 2.7rem/1 'Barlow Condensed', 'Arial Narrow', sans-serif; text-transform: uppercase; }
+    .sub { margin-bottom: 26px; color: #b9b3aa; font-size: 15px; line-height: 1.6; }
+    .sub strong { display: block; margin-top: 4px; color: #f3efe8; font-weight: 600; }
+    .discord-btn { display: inline-flex; align-items: center; gap: 10px; padding: 14px 28px; border-radius: 8px;
+      background: #5865f2; color: #fff; font-size: 15px; font-weight: 600; text-decoration: none; }
+    .discord-btn svg { width: 20px; height: 20px; flex-shrink: 0; }
+    #order-steps { margin-top: 30px; padding-top: 24px; border-top: 1px solid rgba(255, 255, 255, .1); font-size: 14px; line-height: 1.7; color: #b9b3aa; }
+    #order-steps[hidden] { display: none; }
+    code { font-family: ui-monospace, Consolas, monospace; overflow-wrap: anywhere; }
+    #order-command { display: block; margin: 12px 0; padding: 12px; border: 1px dashed #ff6a2e; border-radius: 6px; color: #ff9a6f; font-size: 15px; user-select: all; }
+    #copy-code { padding: 9px 18px; border: 1px solid #77736b; border-radius: 6px; background: transparent; color: #f3efe8; font: 600 14px 'Segoe UI', system-ui, sans-serif; cursor: pointer; }
+    .footer { margin-top: 28px; color: #77736b; font-size: 12px; }
+    .footer a { color: inherit; }
+  </style>
   <script defer src="/merci-premium.js"></script>
 </head>
-<body class="page-pret">
-<a class="skip" href="#contenu">Aller au contenu</a>
-<header class="site-header">
-  <div class="wrap header-inner">
-    <a class="wordmark" href="/" aria-label="Rewind, accueil"><span class="rewind-mark" aria-hidden="true"></span>Rewind</a>
-    <nav class="primary-nav" aria-label="Navigation principale"><a href="/">L’application</a>
-<a href="/#offres">Offres</a><a href="/guide.html">Guide</a>
-<a href="/aide.html">Aide</a></nav>
-        <details class="mobile-menu">
-      <summary aria-label="Menu de navigation"><span class="hamburger" aria-hidden="true"></span></summary>
-      <nav aria-label="Navigation mobile"><a href="/">L’application</a>
-<a href="/#offres">Offres</a><a href="/guide.html">Guide</a>
-<a href="/aide.html">Aide</a><a href="/telecharger.html">Téléchargement</a></nav>
-    </details>
-  </div>
-</header>
-<main id="contenu">
-<section class="download-page"><div class="wrap download-layout">
-  <div class="download-copy"><p class="eyebrow"><span class="track-icon" aria-hidden="true"></span> Essai en mode test</p>
-    <h1>Ta clé<br><span class="ink-orange">t’attend.</span></h1>
-    <p class="lead" id="order-state" role="status" aria-live="polite">Vérification de ta commande… Le serveur peut mettre une minute à se réveiller.</p>
+<body>
+  <main class="card">
+    <div class="logo">REWIND</div>
+    <div class="checkmark" aria-hidden="true">✓</div>
+    <h1>Merci pour ton achat&nbsp;!</h1>
+    <p class="sub"><span id="order-state" role="status" aria-live="polite">Vérification de ton paiement… Cela peut prendre une minute.</span>
+      <strong>Va sur notre Discord pour recevoir ta clé d’activation.</strong></p>
+    <a class="discord-btn" href="https://discord.gg/BEH6RVbSdB" target="_blank" rel="noopener">
+      <svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+        <path d="M20.317 4.37a19.791 19.791 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057c.002.022.015.043.03.052a19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028 14.09 14.09 0 0 0 1.226-1.994.076.076 0 0 0-.041-.106 13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.03zM8.02 15.33c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.956-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.956 2.418-2.157 2.418zm7.975 0c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.946 2.418-2.157 2.418z"/>
+      </svg>
+      Rejoindre le Discord
+    </a>
     <div id="order-steps" hidden>
-      <p><strong>1.</strong> Copie ton code de commande&nbsp;:</p>
-      <p><code id="order-code"></code> <button type="button" class="quiet-link" id="copy-code">Copier la commande</button></p>
-      <p><strong>2.</strong> Rejoins le serveur Discord.</p>
-      <a class="button button-main" href="https://discord.gg/BEH6RVbSdB" target="_blank" rel="noopener">Rejoindre le Discord <span aria-hidden="true">↗</span></a>
-      <p><strong>3.</strong> Envoie <code id="order-command"></code> dans un salon. Toi seul verras la clé. Si Discord dit que l’application ne répond pas, attends une minute et recommence.</p>
-      <p><strong>4.</strong> Dans Rewind, clique sur «&nbsp;Activer Premium&nbsp;» et colle la clé.</p>
-      <p class="file-note">Garde ce code tant que tu n’as pas reçu ta clé.</p>
+      <p>Sur le Discord, envoie cette commande. Toi seul verras la clé.</p>
+      <code id="order-command"></code>
+      <button type="button" id="copy-code">Copier la commande</button>
+      <p>Ton code de commande : <code id="order-code"></code></p>
     </div>
-    <p><a class="quiet-link" href="/aide.html#premium">Aide Premium <span aria-hidden="true">↗</span></a></p>
-  </div>
-</div></section>
-</main>
-<footer class="site-footer">
-  <div class="wrap footer-inner">
-    <a class="wordmark" href="/" aria-label="Rewind, accueil"><span class="rewind-mark" aria-hidden="true"></span>Rewind</a>
-    <nav aria-label="Pied de page"><a href="/#offres">Offres</a><a href="/telecharger.html">Téléchargement</a><a href="/guide.html">Guide</a><a href="/aide.html">Aide</a><a href="/aide.html#confidentialite">Confidentialité</a></nav>
-    <a class="back-top" href="#contenu" aria-label="Retour en haut">↑</a>
-  </div>
-</footer>
+    <p class="footer">Un problème ? Ouvre un ticket sur le Discord · <a href="/aide.html#premium">Aide</a></p>
+  </main>
 </body>
 </html>
