@@ -5,16 +5,14 @@
   const state = document.getElementById('order-state');
   const code = (new URLSearchParams(location.search).get('code') || '').toUpperCase();
   if (!/^RW-[A-HJ-NP-Z2-9]{5}-[A-HJ-NP-Z2-9]{5}$/.test(code)) {
-    state.textContent = 'Aucun code de commande dans cette adresse. Si tu as déjà payé, tape /premium sur Discord.';
+    state.textContent = 'Aucun code de commande dans cette adresse. Si tu as déjà payé, clique sur « Recevoir ma clé » sur Discord et laisse la case vide.';
     return;
   }
-  const command = `/premium code:${code}`;
   document.getElementById('order-code').textContent = code;
-  document.getElementById('order-command').textContent = command;
   document.getElementById('order-steps').hidden = false;
   document.getElementById('copy-code').addEventListener('click', async (event) => {
     try {
-      await navigator.clipboard.writeText(command);
+      await navigator.clipboard.writeText(code);
       event.target.textContent = 'Copié';
     } catch {
       event.target.textContent = 'Copie impossible : sélectionne le code à la main';
@@ -33,7 +31,7 @@
       if (!response.ok) throw new Error();
       const order = await response.json();
       if (order.claimed) {
-        state.textContent = 'Ta clé a déjà été remise sur Discord. Tape /premium pour la revoir.';
+        state.textContent = 'Ta clé a déjà été remise. Sur Discord, clique sur « Recevoir ma clé » et laisse la case vide pour la revoir.';
       } else if (order.paid) {
         state.textContent = 'Ton paiement a bien été reçu (mode test).';
       } else {

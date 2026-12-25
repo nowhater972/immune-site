@@ -32,7 +32,7 @@
     #order-steps { margin-top: 30px; padding-top: 24px; border-top: 1px solid rgba(255, 255, 255, .1); font-size: 14px; line-height: 1.7; color: #b9b3aa; }
     #order-steps[hidden] { display: none; }
     code { font-family: ui-monospace, Consolas, monospace; overflow-wrap: anywhere; }
-    #order-command { display: block; margin: 12px 0; padding: 12px; border: 1px dashed #ff6a2e; border-radius: 6px; color: #ff9a6f; font-size: 15px; user-select: all; }
+    #order-code { display: block; margin: 12px 0; padding: 12px; border: 1px dashed #ff6a2e; border-radius: 6px; color: #ff9a6f; font-size: 15px; user-select: all; }
     #copy-code { padding: 9px 18px; border: 1px solid #77736b; border-radius: 6px; background: transparent; color: #f3efe8; font: 600 14px 'Segoe UI', system-ui, sans-serif; cursor: pointer; }
     .footer { margin-top: 28px; color: #77736b; font-size: 12px; }
     .footer a { color: inherit; }
@@ -53,10 +53,9 @@
       Rejoindre le Discord
     </a>
     <div id="order-steps" hidden>
-      <p>Sur le Discord, envoie cette commande. Toi seul verras la clé.</p>
-      <code id="order-command"></code>
-      <button type="button" id="copy-code">Copier la commande</button>
-      <p>Ton code de commande : <code id="order-code"></code></p>
+      <p>Copie ton code. Sur le Discord, ouvre <strong>#activer-premium</strong>, clique sur « Recevoir ma clé » et colle-le. Toi seul verras la clé.</p>
+      <code id="order-code"></code>
+      <button type="button" id="copy-code">Copier le code</button>
     </div>
     <p class="footer">Un problème ? Ouvre un ticket sur le Discord · <a href="/aide.html#premium">Aide</a></p>
   </main>
