@@ -528,7 +528,13 @@ sealed class Hunt {
 
 static class Licensing {
     public const string Api = "https://immune-backend.onrender.com";
-    static readonly Regex Format = new Regex("^REWIND(-[A-HJ-NP-Z2-9]{4}){4}$");
+    static readonly Regex Format = new Regex("REWIND(-[A-HJ-NP-Z2-9]{4}){4}(?![A-Z0-9-])");
+
+    // Retrouve la clé dans n'importe quel texte collé : message Discord entier, guillemets, espaces.
+    public static string FindKey(string text) {
+        var match = Format.Match((text ?? "").ToUpperInvariant());
+        return match.Success ? match.Value : null;
+    }
     static string KeyFile { get { return Path.Combine(Data.Home, "license.txt"); } }
 
     public static bool Active { get { return File.Exists(KeyFile); } }
@@ -548,8 +554,11 @@ static class Licensing {
     public sealed class Reply { public bool Ok, Refused; public string Message; }
 
     public static Reply Activate(string api, string key) {
-        key = (key ?? "").Trim().ToUpperInvariant();
-        if (!Format.IsMatch(key)) return new Reply { Refused = true, Message = "La clé ressemble à REWIND-XXXX-XXXX-XXXX-XXXX." };
+        string pasted = (key ?? "").ToUpperInvariant();
+        key = FindKey(pasted);
+        if (key == null) return new Reply { Refused = true, Message = Regex.IsMatch(pasted, "\\bRW(-[A-Z0-9]{5}){2}\\b")
+            ? "Ça, c’est le code de commande. Colle-le sur Discord pour recevoir ta clé, puis colle ici la clé qui commence par REWIND-."
+            : "La clé ressemble à REWIND-XXXX-XXXX-XXXX-XXXX." };
         try {
             ServicePointManager.SecurityProtocol = (SecurityProtocolType)3072; // TLS 1.2
             var request = (HttpWebRequest)WebRequest.Create(api + "/rewind/activate");

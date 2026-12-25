@@ -124,6 +124,16 @@ static class PremiumTest {
         bool unsupported = false; try { Conflicts.Files(Path.Combine(tmp, "x.7z")); } catch (IOException) { unsupported = true; }
         Check(unsupported, ".7z signalé non pris en charge");
 
+        // Clé collée avec du texte autour
+        const string key = "REWIND-ABCD-EFGH-JKLM-NPQR";
+        Check(Licensing.FindKey(key) == key, "clé seule");
+        Check(Licensing.FindKey("Ta clé Rewind Premium (mode test) :\n`" + key + "`\n\nDans l’application : **Activer Premium**") == key, "message Discord entier");
+        Check(Licensing.FindKey("  " + key.ToLowerInvariant() + " ") == key, "minuscules et espaces");
+        Check(Licensing.FindKey("RW-ABCDE-FGHJK") == null, "code de commande refusé");
+        Check(Licensing.FindKey(key + "-ABCD") == null && Licensing.FindKey(key + "X") == null, "clé trop longue refusée");
+        var wrong = Licensing.Activate("http://127.0.0.1:1", "rw-abcde-fghjk");
+        Check(wrong.Refused && wrong.Message.Contains("code de commande"), "message pour le code de commande");
+
         Directory.Delete(tmp, true);
         Console.WriteLine((checks - failed) + "/" + checks + " vérifications OK");
         return failed == 0 ? 0 : 1;

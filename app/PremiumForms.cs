@@ -56,7 +56,12 @@ sealed class ActivationForm : Form {
         Ui.Setup(this, "Activer Premium", 560, 300);
         var p = Ui.Panel(this, 0, 0, 0, 100);
         p.Controls.Add(new Label { AutoSize = true, MaximumSize = new Size(500, 0), Text = "Premium : sauvegardes nommées, restauration, lignes modifiées, conflits de mods et recherche du fichier coupable.\n\nColle la clé reçue sur Discord." });
-        var box = new TextBox { Dock = DockStyle.Fill, MaxLength = 64, CharacterCasing = CharacterCasing.Upper }; p.Controls.Add(box);
+        // Plusieurs lignes acceptées : une case simple ne garderait que la première ligne du message collé.
+        var box = new TextBox { Dock = DockStyle.Fill, Multiline = true, Height = 27, MaxLength = 4000, CharacterCasing = CharacterCasing.Upper }; p.Controls.Add(box);
+        box.TextChanged += delegate {
+            string found = Licensing.FindKey(box.Text);
+            if (found != null && box.Text != found) { box.Text = found; box.SelectionStart = found.Length; }
+        };
         var row = Ui.Row(p);
         var status = new Label { AutoSize = true, MaximumSize = new Size(500, 0) };
         var worker = new BackgroundWorker();
