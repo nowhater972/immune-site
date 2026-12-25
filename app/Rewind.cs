@@ -8,11 +8,18 @@ using System.Diagnostics;
 using System.Security.Cryptography;
 using System.Windows.Forms;
 using System.Reflection;
+using System.Threading;
+using System.Runtime.Versioning;
+
+[assembly: TargetFramework(".NETFramework,Version=v4.5")]
+[assembly: AssemblyTitle("Rewind PC")]
+[assembly: AssemblyProduct("Rewind PC")]
+[assembly: AssemblyVersion("2.0.0.0")]
 
 // Rewind scans only the selected directory. Snapshots contain hashes, never file contents.
 class Rewind : Form {
-    static readonly string Home = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "RewindPC");
-    static readonly string Installed = Path.Combine(Home, "Rewind.exe");
+    static string Home { get { return Data.Home; } }
+    static string Installed { get { return Path.Combine(Home, "Rewind.exe"); } }
     static readonly string Programs = Environment.GetFolderPath(Environment.SpecialFolder.Programs);
     readonly Label folder = new Label(), status = new Label();
     readonly Button choose = new Button(), scan = new Button(), save = new Button();
@@ -27,9 +34,9 @@ class Rewind : Form {
     };
     public Rewind() {
         Text="Rewind PC"; Font=new Font("Segoe UI",10); Size=new Size(880,620); MinimumSize=new Size(690,460); StartPosition=FormStartPosition.CenterScreen;
-        var panel=new TableLayoutPanel {Dock=DockStyle.Fill, Padding=new Padding(20),ColumnCount=1,RowCount=6};
+        var panel=new TableLayoutPanel {Dock=DockStyle.Fill, Padding=new Padding(20),ColumnCount=1,RowCount=7};
         Controls.Add(panel);
-        for(int i=0;i<5;i++) panel.RowStyles.Add(new RowStyle(SizeType.AutoSize));
+        for(int i=0;i<6;i++) panel.RowStyles.Add(new RowStyle(SizeType.AutoSize));
         panel.RowStyles.Add(new RowStyle(SizeType.Percent,100));
         panel.Controls.Add(new Label {Text="Rewind  /  Diagnostic", AutoSize=true,Font=new Font("Segoe UI",21,FontStyle.Bold)});
         panel.Controls.Add(new Label {Text="Sélectionne le dossier du jeu. Rewind lit les fichiers sur ce PC.",AutoSize=true});
@@ -37,7 +44,16 @@ class Rewind : Form {
         var buttons=new FlowLayoutPanel {AutoSize=true,Dock=DockStyle.Top}; panel.Controls.Add(buttons);
         choose.Text="Choisir le dossier"; scan.Text="Analyser"; save.Text="Créer une référence";
         foreach(var b in new[]{choose,scan,save}) {b.AutoSize=true;b.Padding=new Padding(6);buttons.Controls.Add(b);}
-        scan.Enabled=save.Enabled=false; status.AutoSize=true;panel.Controls.Add(status);
+        scan.Enabled=save.Enabled=false;
+        var premium=Ui.Row(panel);
+        Ui.Button(premium,"Sauvegardes et coupable",delegate {
+            if(!Unlocked())return;
+            if(root==null){status.Text="Choisis d’abord le dossier du jeu.";return;}
+            using(var f=new SavesForm(root))f.ShowDialog(this);});
+        Ui.Button(premium,"Conflits de mods",delegate {if(Unlocked()) using(var f=new ConflictsForm())f.ShowDialog(this);});
+        activate=Ui.Button(premium,"Activer Premium",delegate {using(var f=new ActivationForm())f.ShowDialog(this);RefreshPremium();});
+        RefreshPremium();
+        status.AutoSize=true;panel.Controls.Add(status);
         report.Dock=DockStyle.Fill;report.View=View.Details;report.FullRowSelect=true;report.GridLines=true;
         report.Columns.Add("État",110);report.Columns.Add("Fichier",240);report.Columns.Add("Explication",430); panel.Controls.Add(report);
         choose.Click+=delegate {using(var d=new FolderBrowserDialog {Description="Dossier d’installation du jeu",ShowNewFolderButton=false}) if(d.ShowDialog()==DialogResult.OK) {
@@ -51,6 +67,12 @@ class Rewind : Form {
             if(e.Error!=null) {status.Text="Scan interrompu : "+e.Error.Message;return;}
             var r=(Result)e.Result; report.BeginUpdate();try {foreach(var row in r.Rows)report.Items.Add(new ListViewItem(row));}finally{report.EndUpdate();} status.Text=r.Summary;
         };
+    }
+    Button activate;
+    void RefreshPremium() {activate.Text=Licensing.Active?"Premium activé ✓":"Activer Premium";activate.Enabled=!Licensing.Active;}
+    bool Unlocked() {
+        if(!Licensing.Active) using(var f=new ActivationForm())f.ShowDialog(this);
+        RefreshPremium();return Licensing.Active;
     }
     void Start(bool snapshot) {report.Items.Clear();choose.Enabled=save.Enabled=scan.Enabled=false; status.Text="Lecture en cours…"; worker.RunWorkerAsync(snapshot);}
     internal sealed class Result {public List<string[]> Rows=new List<string[]>(); public string Summary;public int Total;public void Add(string kind,string file,string why){Total++;if(Rows.Count<2500) Rows.Add(new[]{kind,file,why});}}
@@ -67,7 +89,7 @@ class Rewind : Form {
         bool compare=!snapshot&&File.Exists(file);
         var old=compare?ReadReference(file):new Dictionary<string,string>(StringComparer.OrdinalIgnoreCase);
         var seen=new Dictionary<string,string>(StringComparer.OrdinalIgnoreCase); var stack=new Stack<string>();stack.Push(dir);
-        string title="Jeu non identifié";int identified=0;
+        string title="Dossier « "+Path.GetFileName(prefix.TrimEnd(Path.DirectorySeparatorChar))+" »";int identified=0;
         foreach(var p in Profiles) if(File.Exists(Path.Combine(dir,p[1]))) {title=p[0];identified++;
             for(int i=2;i<p.Length;i++) if(!File.Exists(Path.Combine(dir,p[i]))) r.Add("À vérifier",p[i],"Ce fichier repère est habituel pour cette édition. Vérifie la version dans le lanceur.");}
         if(identified>1)throw new IOException("Plusieurs éditions détectées. Sélectionne une seule installation.");
@@ -101,16 +123,33 @@ class Rewind : Form {
     }
     static void Install() {
         if(MessageBox.Show("Installer Rewind pour ton compte Windows et créer un raccourci dans Démarrer ?","Installer Rewind PC",MessageBoxButtons.YesNo,MessageBoxIcon.Question)!=DialogResult.Yes)return;
-        Directory.CreateDirectory(Home);File.Copy(Application.ExecutablePath,Installed,true);
+        Directory.CreateDirectory(Home);
+        try {File.Copy(Application.ExecutablePath,Installed,true);}
+        catch(IOException){throw new IOException("Ferme Rewind PC, puis relance cet installateur.");}
         Type type=Type.GetTypeFromProgID("WScript.Shell");object shell=Activator.CreateInstance(type);
         object shortcut=type.InvokeMember("CreateShortcut",BindingFlags.InvokeMethod,null,shell,new object[]{Path.Combine(Programs,"Rewind PC.lnk")});
         Type link=shortcut.GetType();link.InvokeMember("TargetPath",BindingFlags.SetProperty,null,shortcut,new object[]{Installed});
         link.InvokeMember("Save",BindingFlags.InvokeMethod,null,shortcut,null);
         Process.Start(Installed);
     }
+    // Si une recherche du coupable a été coupée, les fichiers sont remis avant tout le reste.
+    static void Recover() {
+        if(!Hunt.Pending)return;
+        var failures=new List<string>();
+        if(MessageBox.Show("Une recherche du coupable a été interrompue. Remettre tes fichiers maintenant ? Ferme d’abord le jeu.","Rewind PC",MessageBoxButtons.YesNo,MessageBoxIcon.Warning)!=DialogResult.Yes)return;
+        if(!Hunt.RestoreAll(failures))MessageBox.Show("Certains fichiers n’ont pas pu être remis :\n"+String.Join("\n",failures.ToArray()),"Rewind PC");
+    }
     [STAThread] static void Main() {
         Application.EnableVisualStyles();Application.SetCompatibleTextRenderingDefault(false);
-        try {if(String.Equals(Application.ExecutablePath,Installed,StringComparison.OrdinalIgnoreCase))Application.Run(new Rewind());else Install();}
+        try {
+            if(!String.Equals(Application.ExecutablePath,Installed,StringComparison.OrdinalIgnoreCase)){Install();return;}
+            bool first;using(var mutex=new Mutex(true,"RewindPC",out first)) {
+                if(!first){MessageBox.Show("Rewind est déjà ouvert.","Rewind PC");return;}
+                Recover();
+                ThreadPool.QueueUserWorkItem(delegate {try {Licensing.Recheck();}catch(Exception){}});
+                Application.Run(new Rewind());
+            }
+        }
         catch(Exception e){MessageBox.Show(e.Message,"Rewind PC",MessageBoxButtons.OK,MessageBoxIcon.Error);}
     }
 }

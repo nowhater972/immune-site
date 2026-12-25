@@ -2,17 +2,13 @@
 
 async function showCheckoutTest() {
   const state = new URLSearchParams(location.search).get('essai');
-  if (!['1', 'retour', 'annule'].includes(state)) return;
+  if (state !== '1') return;
   const section = document.getElementById('essai');
   const message = document.getElementById('test-message');
   const button = document.getElementById('open-test');
   const endpoint = 'https://immune-backend.onrender.com/rewind/checkout/test';
   section.hidden = false;
-  if (state === 'retour' || state === 'annule') {
-    message.textContent = state === 'annule' ? 'Essai annulé.' : 'Tu es de retour de Stripe. Cet essai ne débloque aucune fonction.';
-    return;
-  }
-  message.textContent = 'Vérification du mode test…';
+  message.textContent = 'Vérification du mode test… Le serveur peut mettre une minute à se réveiller.';
   try {
     const status = await fetch(endpoint, {cache: 'no-store', credentials: 'omit'});
     if (!status.ok) throw new Error();

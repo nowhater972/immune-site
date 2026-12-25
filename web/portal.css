@@ -352,3 +352,7 @@ details[open] > summary .chev, .faq-group details[open] summary::after { transfo
 .gate .gate-note { font-size: .8rem; }
 .gate-close { position: absolute; top: 10px; right: 12px; width: 40px; height: 40px; background: transparent; font-size: 1.7rem; line-height: 1; }
 .page-pret .mobile-menu { margin-left: auto; }
+
+.page-pret #order-steps code, .page-pret .lead + p code { font-family: var(--mono); overflow-wrap: anywhere; }
+.page-pret #order-code { font-size: 1.35rem; color: var(--orange); margin-right: 12px; }
+.page-pret #order-steps > p { margin-top: 14px; }
