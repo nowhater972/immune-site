@@ -12,6 +12,7 @@
   <link rel="stylesheet" href="/offres.css">
   <script defer src="/liens.js"></script>
   <script defer src="/portal.js"></script>
+  <script defer src="/premium.js"></script>
 </head>
 <body class="page-index">
 <a class="skip" href="#contenu">Aller au contenu</a>
@@ -134,12 +135,13 @@
         <a class="button button-main" href="/Rewind-Setup.exe" download>Télécharger Standard <span aria-hidden="true">↗</span></a>
       </article>
       <article class="offer-card offer-premium arrive" aria-labelledby="premium">
-        <p class="offer-state">Bientôt en vente</p>
+        <p class="offer-state">Abonnement mensuel</p>
         <h3 id="premium">Premium</h3>
-        <p class="offer-intro">Retrouver la version qui marchait.</p>
+        <p class="offer-price" id="premium-price">10&nbsp;€ par mois</p>
         <p>Pour ceux qui installent et testent souvent des mods.</p>
         <ul><li>Plusieurs sauvegardes nommées de ton dossier de jeu</li><li>Restauration des seuls fichiers que tu choisis, avec annulation</li><li>Lignes modifiées dans un fichier de configuration</li><li>Fichiers que plusieurs mods veulent remplacer</li><li><strong>Trouver le coupable&nbsp;:</strong> Rewind met des changements de côté, tu testes, il réduit la liste jusqu’au suspect</li></ul>
-        <p class="offer-foot">Les ventes ne sont pas encore ouvertes et le prix n’est pas fixé.</p>
+        <button type="button" class="button button-main" id="buy-premium">Prendre Premium <span aria-hidden="true">↗</span></button>
+        <p class="offer-note" id="buy-note" role="status" aria-live="polite">Abonnement renouvelé chaque mois, résiliable à tout moment.</p>
       </article>
     </div>
   </div>

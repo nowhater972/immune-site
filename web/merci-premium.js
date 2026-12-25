@@ -33,7 +33,7 @@
       if (order.claimed) {
         state.textContent = 'Ta clé a déjà été remise. Sur Discord, clique sur « Recevoir ma clé » et laisse la case vide pour la revoir.';
       } else if (order.paid) {
-        state.textContent = 'Ton paiement a bien été reçu (mode test).';
+        state.textContent = `Ton paiement a bien été reçu${order.test ? ' (mode test)' : ''}.`;
       } else {
         state.textContent = 'Paiement pas encore confirmé.';
         if (tries < 10) setTimeout(check, 6000);

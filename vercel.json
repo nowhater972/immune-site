@@ -36,7 +36,6 @@
   "redirects": [
     {
       "source": "/offres.html",
-      "missing": [{ "type": "query", "key": "essai" }],
       "destination": "/#offres",
       "permanent": false
     },

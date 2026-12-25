@@ -23,6 +23,8 @@
 .offer-premium li { border-color: #514a43; }
 .offer-foot { margin-top: auto; color: var(--muted); font-size: .88rem; }
 .offer-card .button { margin-top: auto; }
+.offer-premium ul { margin-bottom: 28px; }
+.offer-note { margin-top: 12px; color: var(--muted); font-size: .88rem; }
 .checkout-test { margin-top: 38px; max-width: 46rem; }
 .checkout-test h2 { margin-bottom: 12px; }
 .checkout-test button { margin: 14px 0; background-color: var(--bg); }
