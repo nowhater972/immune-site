@@ -6,7 +6,27 @@ on:
 permissions:
   contents: read
 jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Compiler la distribution avec les références Windows
+        run: |
+          if ! command -v mcs > /dev/null; then
+            sudo apt-get -qq update
+            sudo apt-get install -y --no-install-recommends mono-mcs
+          fi
+          sh app/build.sh
+      - uses: actions/upload-artifact@v4
+        with:
+          name: rewind-installeur-candidat
+          path: web/Rewind-Setup.exe
+          retention-days: 7
   windows:
+    needs: build
     runs-on: windows-2022
     timeout-minutes: 10
     defaults:
@@ -16,6 +36,10 @@ jobs:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
+      - uses: actions/download-artifact@v4
+        with:
+          name: rewind-installeur-candidat
+          path: ${{ runner.temp }}/rewind-candidate
       - name: Tester le scan et les fonctions Premium sur des fichiers temporaires
         working-directory: app
         run: |
@@ -31,9 +55,9 @@ jobs:
             if ($LASTEXITCODE -ne 0) { throw "Échec de $case." }
             Write-Host "$case OK"
           }
-      - name: Installer la version publique et vérifier son interface
+      - name: Installer le fichier compilé et vérifier son interface
         if: ${{ !cancelled() }}
-        run: .\qa\Test-Windows.ps1
+        run: .\qa\Test-Windows.ps1 -Candidate (Join-Path $env:RUNNER_TEMP 'rewind-candidate\Rewind-Setup.exe')
       - name: Conserver les captures des fenêtres de Rewind
         if: ${{ !cancelled() }}
         uses: actions/upload-artifact@v4

@@ -1,4 +1,6 @@
-﻿# Run inside a clean Windows test account. The installer uses the current user's profile.
+﻿param([string]$Candidate)
+
+# Run inside a clean Windows test account. The installer uses the current user's profile.
 $ErrorActionPreference = 'Stop'
 Add-Type -AssemblyName UIAutomationClient, UIAutomationTypes, WindowsBase, System.Drawing, System.Windows.Forms
 Add-Type @'
@@ -127,13 +129,19 @@ $pictures = Join-Path $env:RUNNER_TEMP 'rewind-captures'
 New-Item $work,$pictures,$demo -ItemType Directory | Out-Null
 $setup = Join-Path $work 'Rewind-Setup.exe'
 $site = 'https://rewind-pc.vercel.app'
-Invoke-WebRequest "$site/Rewind-Setup.exe" -OutFile $setup -UseBasicParsing
-$hash = (Get-FileHash $setup -Algorithm SHA256).Hash
-$page = (Invoke-WebRequest "$site/telecharger.html" -UseBasicParsing).Content
-if ($hash -ne (Get-FileHash 'web/Rewind-Setup.exe' -Algorithm SHA256).Hash -or $page -notmatch $hash) {
-    throw 'Le fichier en ligne, le dépôt et la page doivent correspondre.'
+if ($Candidate) {
+    Copy-Item -LiteralPath $Candidate -Destination $setup
+    $hash = (Get-FileHash $setup -Algorithm SHA256).Hash
+    Write-Host "Installateur candidat : $((Get-Item $setup).Length) octets. SHA-256 $hash"
+} else {
+    Invoke-WebRequest "$site/Rewind-Setup.exe" -OutFile $setup -UseBasicParsing
+    $hash = (Get-FileHash $setup -Algorithm SHA256).Hash
+    $page = (Invoke-WebRequest "$site/telecharger.html" -UseBasicParsing).Content
+    if ($hash -ne (Get-FileHash 'web/Rewind-Setup.exe' -Algorithm SHA256).Hash -or $page -notmatch $hash) {
+        throw 'Le fichier en ligne, le dépôt et la page doivent correspondre.'
+    }
+    Write-Host "Installateur public vérifié : $((Get-Item $setup).Length) octets."
 }
-Write-Host "Installateur public vérifié : $((Get-Item $setup).Length) octets."
 $installer = Start-Process $setup -PassThru
 $dialog = Wait-For 'confirmation installation' { Dialog-Of $installer.Id }
 if ($dialog.Current.Name -ne 'Installer Rewind PC') { throw 'Confirmation inattendue.' }
