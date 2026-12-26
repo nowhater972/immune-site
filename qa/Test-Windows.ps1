@@ -92,12 +92,12 @@ Invoke-WebRequest "$site/Rewind-Setup.exe" -OutFile $setup -UseBasicParsing
 $hash = (Get-FileHash $setup -Algorithm SHA256).Hash
 $page = (Invoke-WebRequest "$site/telecharger.html" -UseBasicParsing).Content
 if ($hash -ne (Get-FileHash 'web/Rewind-Setup.exe' -Algorithm SHA256).Hash -or $page -notmatch $hash) {
-    throw 'Le fichier en ligne, le dépôt et l’empreinte publiée doivent correspondre.'
+    throw 'Le fichier en ligne, le dépôt et la page doivent correspondre.'
 }
 Write-Host "Installateur public vérifié : $((Get-Item $setup).Length) octets."
 $installer = Start-Process $setup -PassThru
 $dialog = Wait-For 'confirmation installation' { Dialog-Of $installer.Id }
-if ($dialog.Current.Name -ne 'Installer Rewind PC') { throw 'Fenêtre d’installation inattendue.' }
+if ($dialog.Current.Name -ne 'Installer Rewind PC') { throw 'Confirmation inattendue.' }
 Click-Control ([RewindWindow]::GetDlgItem($dialog.Current.NativeWindowHandle, 6))
 $main = Wait-For 'fenêtre Rewind PC' {
     $el = By-Property $desktop $children ([Windows.Automation.AutomationElement]::NameProperty) 'Rewind PC'
@@ -110,7 +110,7 @@ Write-Host 'Installation, application ouverte et raccourci Démarrer vérifiés.
 Save-Picture $main 'rewind-accueil.png'
 
 Click-Button $main 'Activer Premium'
-$activation = Wait-For 'fenêtre d’activation' {
+$activation = Wait-For 'formulaire Premium' {
     Dialog-Of $main.Current.ProcessId 'Activer Premium'
 }
 $edit = Wait-For 'champ pour la clé' {
