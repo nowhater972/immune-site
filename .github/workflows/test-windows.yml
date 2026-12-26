@@ -1,0 +1,44 @@
+name: Vérifier Rewind sur Windows
+on:
+  push:
+    branches: [test/windows-70d8f9e]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  windows:
+    runs-on: windows-2022
+    timeout-minutes: 10
+    defaults:
+      run:
+        shell: powershell
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Tester le scan et les fonctions Premium sur des fichiers temporaires
+        working-directory: app
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $csc = "$env:WINDIR\Microsoft.NET\Framework64\v4.0.30319\csc.exe"
+          $refs = '/r:System.Windows.Forms.dll,System.Drawing.dll,System.IO.Compression.dll,System.IO.Compression.FileSystem.dll'
+          foreach ($case in @('ScanTest', 'PremiumTest')) {
+            $source = if ($case -eq 'ScanTest') { 'Test.cs' } else { 'PremiumTest.cs' }
+            $exe = Join-Path $env:RUNNER_TEMP "$case.exe"
+            & $csc /nologo /codepage:65001 /utf8output $refs "/main:$case" "/out:$exe" Rewind.cs Premium.cs PremiumForms.cs $source
+            if ($LASTEXITCODE -ne 0) { throw "Compilation de $case impossible." }
+            & $exe
+            if ($LASTEXITCODE -ne 0) { throw "Échec de $case." }
+            Write-Host "$case OK"
+          }
+      - name: Installer la version publique et vérifier son interface
+        if: ${{ !cancelled() }}
+        run: .\qa\Test-Windows.ps1
+      - name: Conserver les captures des fenêtres de Rewind
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: captures-rewind-windows
+          path: ${{ runner.temp }}/rewind-captures/*.png
+          if-no-files-found: ignore
+          retention-days: 7

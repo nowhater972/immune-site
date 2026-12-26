@@ -1,0 +1,160 @@
+﻿# Run inside a clean Windows test account. The installer uses the current user's profile.
+$ErrorActionPreference = 'Stop'
+Add-Type -AssemblyName UIAutomationClient, UIAutomationTypes, WindowsBase, System.Drawing
+Add-Type @'
+using System;
+using System.Runtime.InteropServices;
+public static class RewindWindow {
+    [DllImport("user32.dll", CharSet=CharSet.Unicode)] static extern IntPtr FindWindowEx(IntPtr parent, IntPtr after, string cls, string name);
+    [DllImport("user32.dll")] static extern uint GetWindowThreadProcessId(IntPtr window, out int process);
+    [DllImport("user32.dll")] static extern bool IsWindowVisible(IntPtr window);
+    public static IntPtr Dialog(int process, string caption) {
+        string cls = String.IsNullOrEmpty(caption) ? "#32770" : null;
+        IntPtr at = IntPtr.Zero;
+        while ((at = FindWindowEx(IntPtr.Zero, at, cls, String.IsNullOrEmpty(caption) ? null : caption)) != IntPtr.Zero) {
+            int owner;
+            GetWindowThreadProcessId(at, out owner);
+            if (owner == process && IsWindowVisible(at)) return at;
+        }
+        return IntPtr.Zero;
+    }
+    [DllImport("user32.dll")] public static extern IntPtr GetDlgItem(IntPtr window, int id);
+    [DllImport("user32.dll")] public static extern bool PostMessage(IntPtr control, uint message, IntPtr wp, IntPtr lp);
+    [DllImport("user32.dll")] public static extern bool PrintWindow(IntPtr window, IntPtr hdc, uint flags);
+}
+'@
+
+function Wait-For([string]$label, [scriptblock]$read) {
+    $timer = [Diagnostics.Stopwatch]::StartNew()
+    do {
+        try {
+            $result = & $read
+            if ($result) { return $result }
+        } catch [System.Windows.Automation.ElementNotAvailableException] { }
+        Start-Sleep -Milliseconds 250
+    } while ($timer.Elapsed.TotalSeconds -lt 30)
+    throw "Délai dépassé : $label"
+}
+
+$desktop = [Windows.Automation.AutomationElement]::RootElement
+$children = [Windows.Automation.TreeScope]::Children
+$descendants = [Windows.Automation.TreeScope]::Descendants
+function By-Property($root, $scope, $property, $value) {
+    $filter = [Windows.Automation.PropertyCondition]::new($property, $value)
+    return $root.FindFirst($scope, $filter)
+}
+function By-Name($root, [string]$name) {
+    return By-Property $root $descendants ([Windows.Automation.AutomationElement]::NameProperty) $name
+}
+function Dialog-Of([int]$processId, [string]$caption = '') {
+    $handle = [RewindWindow]::Dialog($processId, $caption)
+    if ($handle -ne [IntPtr]::Zero) { return [Windows.Automation.AutomationElement]::FromHandle($handle) }
+}
+function Click-Control([IntPtr]$handle) {
+    if ($handle -eq [IntPtr]::Zero -or ![RewindWindow]::PostMessage($handle, 0x00F5, [IntPtr]::Zero, [IntPtr]::Zero)) {
+        throw 'Bouton Windows introuvable.'
+    }
+}
+function Click-Button($root, [string]$text) {
+    $button = Wait-For $text { By-Name $root $text }
+    Click-Control $button.Current.NativeWindowHandle
+}
+function Save-Picture($window, [string]$name) {
+    $rect = $window.Current.BoundingRectangle
+    $bitmap = [Drawing.Bitmap]::new([int]$rect.Width, [int]$rect.Height)
+    $graphics = [Drawing.Graphics]::FromImage($bitmap)
+    try {
+        $dc = $graphics.GetHdc()
+        try {
+            if (![RewindWindow]::PrintWindow($window.Current.NativeWindowHandle, $dc, 2)) {
+                throw 'Capture de la fenêtre impossible.'
+            }
+        } finally { $graphics.ReleaseHdc($dc) }
+        $bitmap.Save((Join-Path $pictures $name), [Drawing.Imaging.ImageFormat]::Png)
+    } finally { $graphics.Dispose(); $bitmap.Dispose() }
+}
+
+$appHome = Join-Path $env:LOCALAPPDATA 'RewindPC'
+$installed = Join-Path $appHome 'Rewind.exe'
+$shortcut = Join-Path ([Environment]::GetFolderPath('Programs')) 'Rewind PC.lnk'
+$demoName = 'Rewind Demo'
+$deskPath = [Environment]::GetFolderPath('DesktopDirectory')
+$demo = Join-Path $deskPath $demoName
+if ((Test-Path $appHome) -or (Test-Path $demo) -or (Test-Path $shortcut)) {
+    throw 'Ce test nécessite un profil Windows sans installation Rewind ni dossier de démonstration existant.'
+}
+$work = Join-Path $env:RUNNER_TEMP 'rewind-release-test'
+$pictures = Join-Path $env:RUNNER_TEMP 'rewind-captures'
+New-Item $work,$pictures,$demo -ItemType Directory | Out-Null
+$setup = Join-Path $work 'Rewind-Setup.exe'
+$site = 'https://rewind-pc.vercel.app'
+Invoke-WebRequest "$site/Rewind-Setup.exe" -OutFile $setup -UseBasicParsing
+$hash = (Get-FileHash $setup -Algorithm SHA256).Hash
+$page = (Invoke-WebRequest "$site/telecharger.html" -UseBasicParsing).Content
+if ($hash -ne (Get-FileHash 'web/Rewind-Setup.exe' -Algorithm SHA256).Hash -or $page -notmatch $hash) {
+    throw 'Le fichier en ligne, le dépôt et l’empreinte publiée doivent correspondre.'
+}
+Write-Host "Installateur public vérifié : $((Get-Item $setup).Length) octets."
+$installer = Start-Process $setup -PassThru
+$dialog = Wait-For 'confirmation installation' { Dialog-Of $installer.Id }
+if ($dialog.Current.Name -ne 'Installer Rewind PC') { throw 'Fenêtre d’installation inattendue.' }
+Click-Control ([RewindWindow]::GetDlgItem($dialog.Current.NativeWindowHandle, 6))
+$main = Wait-For 'fenêtre Rewind PC' {
+    $el = By-Property $desktop $children ([Windows.Automation.AutomationElement]::NameProperty) 'Rewind PC'
+    if ($el -and (By-Name $el 'Choisir le dossier')) { $el }
+}
+if ((Get-FileHash $installed).Hash -ne $hash -or !(Test-Path $shortcut)) { throw 'Installation incomplète.' }
+$link = (New-Object -ComObject WScript.Shell).CreateShortcut($shortcut)
+if ($link.TargetPath -ne $installed) { throw 'Cible du raccourci incorrecte.' }
+Write-Host 'Installation, application ouverte et raccourci Démarrer vérifiés.'
+Save-Picture $main 'rewind-accueil.png'
+
+Click-Button $main 'Activer Premium'
+$activation = Wait-For 'fenêtre d’activation' {
+    Dialog-Of $main.Current.ProcessId 'Activer Premium'
+}
+$edit = Wait-For 'champ pour la clé' {
+    By-Property $activation $descendants ([Windows.Automation.AutomationElement]::ControlTypeProperty) ([Windows.Automation.ControlType]::Edit)
+}
+Save-Picture $activation 'rewind-activation.png'
+# Public, non-issued input from PremiumTest.cs. Only exercise paste handling.
+$keySample = 'REWIND-ABCD-EFGH-JKLM-NPQR'
+$value = $edit.GetCurrentPattern([Windows.Automation.ValuePattern]::Pattern)
+$value.SetValue([string]::Join([Environment]::NewLine, @('Message de démonstration', $keySample, 'Fin du message')))
+Wait-For 'collage du message complet' { $value.Current.Value -ceq $keySample } | Out-Null
+$activation.GetCurrentPattern([Windows.Automation.WindowPattern]::Pattern).Close()
+Write-Host 'Fenêtre Premium et collage de plusieurs lignes vérifiés. Aucune activation envoyée.'
+
+$config = Join-Path $demo 'graphismes.ini'
+$oldMod = Join-Path $demo 'ancien-mod.txt'
+Set-Content $config 'ombres=hautes'
+Set-Content $oldMod 'ancienne version'
+Click-Button $main 'Choisir le dossier'
+$picker = Wait-For 'sélecteur de dossier' { Dialog-Of $main.Current.ProcessId }
+$tree = Wait-For 'arborescence des dossiers' {
+    By-Property $picker $descendants ([Windows.Automation.AutomationElement]::ControlTypeProperty) ([Windows.Automation.ControlType]::Tree)
+}
+if (!(By-Name $tree $demoName)) {
+    $first = By-Property $tree $descendants ([Windows.Automation.AutomationElement]::ControlTypeProperty) ([Windows.Automation.ControlType]::TreeItem)
+    $expand = $first.GetCurrentPattern([Windows.Automation.ExpandCollapsePattern]::Pattern)
+    if ($expand.Current.ExpandCollapseState -eq 'Collapsed') { $expand.Expand() }
+}
+$node = Wait-For 'dossier de démonstration' { By-Name $tree $demoName }
+$node.GetCurrentPattern([Windows.Automation.SelectionItemPattern]::Pattern).Select()
+Click-Control ([RewindWindow]::GetDlgItem($picker.Current.NativeWindowHandle, 1))
+Wait-For 'dossier sélectionné' { By-Name $main $demo } | Out-Null
+Click-Button $main 'Créer une référence'
+$confirm = Wait-For 'confirmation de la référence' { Dialog-Of $main.Current.ProcessId }
+Click-Control ([RewindWindow]::GetDlgItem($confirm.Current.NativeWindowHandle, 6))
+Wait-For 'référence enregistrée' {
+    (Get-ChildItem (Join-Path $appHome 'References') -Filter '*.txt' -ErrorAction SilentlyContinue) -and (By-Name $main 'Analyser').Current.IsEnabled
+} | Out-Null
+Set-Content $config 'ombres=basses'
+Remove-Item -LiteralPath $oldMod
+Set-Content (Join-Path $demo 'nouvelle-texture.txt') 'nouveau mod'
+Click-Button $main 'Analyser'
+$summary = "Dossier « $demoName » • 2 fichiers • 3 observations. Comparaison terminée."
+Wait-For 'rapport de trois changements' { By-Name $main $summary } | Out-Null
+Save-Picture $main 'rewind-rapport.png'
+Write-Host 'Parcours Standard vérifié : sélection, référence et trois changements détectés.'
+$main.GetCurrentPattern([Windows.Automation.WindowPattern]::Pattern).Close()
