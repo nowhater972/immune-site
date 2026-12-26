@@ -22,19 +22,31 @@ public static class RewindWindow {
     [DllImport("user32.dll")] static extern bool EnumChildWindows(IntPtr parent, ChildCallback callback, IntPtr context);
     [DllImport("user32.dll", CharSet=CharSet.Unicode)] static extern int GetClassName(IntPtr child, System.Text.StringBuilder buffer, int capacity);
     [DllImport("user32.dll", CharSet=CharSet.Unicode)] static extern IntPtr SendMessage(IntPtr control, uint message, IntPtr length, System.Text.StringBuilder text);
-    public static IntPtr KeyEntry(IntPtr dialog) {
+    public static IntPtr VisibleChild(IntPtr dialog, string family) {
         IntPtr entry = IntPtr.Zero;
         EnumChildWindows(dialog, delegate(IntPtr child, IntPtr context) {
             var name = new System.Text.StringBuilder(150);
             GetClassName(child, name, name.Capacity);
             var cls = name.ToString().ToUpperInvariant();
-            if ((cls == "EDIT" || cls.StartsWith("WINDOWSFORMS10.EDIT.")) && IsWindowVisible(child)) {
+            if ((cls == family || cls.StartsWith("WINDOWSFORMS10." + family + ".")) && IsWindowVisible(child)) {
                 entry = child;
                 return false;
             }
             return true;
         }, IntPtr.Zero);
         return entry;
+    }
+    [DllImport("user32.dll", EntryPoint="SendMessageW")] static extern IntPtr ControlMessage(IntPtr control, uint message, IntPtr wp, IntPtr lp);
+    [DllImport("user32.dll", EntryPoint="SendMessageW", CharSet=CharSet.Unicode)] static extern IntPtr SetControlText(IntPtr control, uint message, IntPtr wp, string text);
+    public static void ChooseDesktopFolder(IntPtr tree, string name) {
+        // Expand Desktop, select it, then use the tree's built-in type-ahead search.
+        IntPtr root = ControlMessage(tree, 0x110A, IntPtr.Zero, IntPtr.Zero);
+        ControlMessage(tree, 0x1102, (IntPtr)2, root);
+        ControlMessage(tree, 0x110B, (IntPtr)9, root);
+        foreach (char ch in name) ControlMessage(tree, 0x0102, (IntPtr)(int)ch, (IntPtr)1);
+    }
+    public static void SetFolderPath(IntPtr edit, string path) {
+        SetControlText(edit, 0x000C, IntPtr.Zero, path);
     }
     public static bool ContainsSample(IntPtr edit, string expected) {
         var value = new System.Text.StringBuilder(256);
@@ -138,7 +150,7 @@ $activation = Wait-For 'formulaire Premium' {
 }
 Save-Picture $activation 'rewind-activation.png'
 $edit = Wait-For 'champ pour la clé' {
-    $field = [RewindWindow]::KeyEntry($activation.Current.NativeWindowHandle)
+    $field = [RewindWindow]::VisibleChild($activation.Current.NativeWindowHandle, 'EDIT')
     if ($field -ne [IntPtr]::Zero) { $field }
 }
 # Public example from PremiumTest.cs; paste only. No submission to the licensing server.
@@ -155,17 +167,27 @@ Set-Content $config 'ombres=hautes'
 Set-Content $oldMod 'ancienne version'
 Click-Button $main 'Choisir le dossier'
 $picker = Wait-For 'sélecteur de dossier' { Dialog-Of $main.Current.ProcessId }
-$tree = Wait-For 'arborescence des dossiers' {
-    By-Property $picker $descendants ([Windows.Automation.AutomationElement]::ControlTypeProperty) ([Windows.Automation.ControlType]::Tree)
+$pickerHandle = $picker.Current.NativeWindowHandle
+$node = By-Name $picker $demoName
+$selected = $false
+if ($node) {
+    $select = $null
+    if ($node.TryGetCurrentPattern([Windows.Automation.SelectionItemPattern]::Pattern, [ref]$select)) {
+        $select.Select()
+        $selected = $true
+    }
 }
-if (!(By-Name $tree $demoName)) {
-    $first = By-Property $tree $descendants ([Windows.Automation.AutomationElement]::ControlTypeProperty) ([Windows.Automation.ControlType]::TreeItem)
-    $expand = $first.GetCurrentPattern([Windows.Automation.ExpandCollapsePattern]::Pattern)
-    if ($expand.Current.ExpandCollapseState -eq 'Collapsed') { $expand.Expand() }
+if (!$selected) {
+    $tree = [RewindWindow]::VisibleChild($pickerHandle, 'SYSTREEVIEW32')
+    if ($tree -ne [IntPtr]::Zero) {
+        [RewindWindow]::ChooseDesktopFolder($tree, $demoName)
+    } else {
+        $inputHandle = [RewindWindow]::VisibleChild($pickerHandle, 'EDIT')
+        if ($inputHandle -eq [IntPtr]::Zero) { throw 'Champ et arborescence du sélecteur absents.' }
+        [RewindWindow]::SetFolderPath($inputHandle, $demo)
+    }
 }
-$node = Wait-For 'dossier de démonstration' { By-Name $tree $demoName }
-$node.GetCurrentPattern([Windows.Automation.SelectionItemPattern]::Pattern).Select()
-Click-Control ([RewindWindow]::GetDlgItem($picker.Current.NativeWindowHandle, 1))
+Click-Control ([RewindWindow]::GetDlgItem($pickerHandle, 1))
 Wait-For 'dossier sélectionné' { By-Name $main $demo } | Out-Null
 Click-Button $main 'Créer une référence'
 $confirm = Wait-For 'confirmation de la référence' { Dialog-Of $main.Current.ProcessId }
