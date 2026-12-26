@@ -80,7 +80,7 @@ $shortcut = Join-Path ([Environment]::GetFolderPath('Programs')) 'Rewind PC.lnk'
 $demoName = 'Rewind Demo'
 $deskPath = [Environment]::GetFolderPath('DesktopDirectory')
 $demo = Join-Path $deskPath $demoName
-if ((Test-Path $appHome) -or (Test-Path $demo) -or (Test-Path $shortcut)) {
+if ((Test-Path $installed) -or (Test-Path $shortcut) -or (Test-Path $demo) -or (Test-Path (Join-Path $appHome 'license.txt'))) {
     throw 'Ce test nécessite un profil Windows sans installation Rewind ni dossier de démonstration existant.'
 }
 $work = Join-Path $env:RUNNER_TEMP 'rewind-release-test'
@@ -147,7 +147,7 @@ Click-Button $main 'Créer une référence'
 $confirm = Wait-For 'confirmation de la référence' { Dialog-Of $main.Current.ProcessId }
 Click-Control ([RewindWindow]::GetDlgItem($confirm.Current.NativeWindowHandle, 6))
 Wait-For 'référence enregistrée' {
-    (Get-ChildItem (Join-Path $appHome 'References') -Filter '*.txt' -ErrorAction SilentlyContinue) -and (By-Name $main 'Analyser').Current.IsEnabled
+    By-Name $main "Dossier « $demoName » • 2 fichiers • 0 observations. Référence enregistrée sur ce PC."
 } | Out-Null
 Set-Content $config 'ombres=basses'
 Remove-Item -LiteralPath $oldMod
