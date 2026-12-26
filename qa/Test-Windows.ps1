@@ -1,6 +1,6 @@
 ﻿# Run inside a clean Windows test account. The installer uses the current user's profile.
 $ErrorActionPreference = 'Stop'
-Add-Type -AssemblyName UIAutomationClient, UIAutomationTypes, WindowsBase, System.Drawing
+Add-Type -AssemblyName UIAutomationClient, UIAutomationTypes, WindowsBase, System.Drawing, System.Windows.Forms
 Add-Type @'
 using System;
 using System.Runtime.InteropServices;
@@ -17,6 +17,29 @@ public static class RewindWindow {
             if (owner == process && IsWindowVisible(at)) return at;
         }
         return IntPtr.Zero;
+    }
+    delegate bool ChildCallback(IntPtr child, IntPtr context);
+    [DllImport("user32.dll")] static extern bool EnumChildWindows(IntPtr parent, ChildCallback callback, IntPtr context);
+    [DllImport("user32.dll", CharSet=CharSet.Unicode)] static extern int GetClassName(IntPtr child, System.Text.StringBuilder buffer, int capacity);
+    [DllImport("user32.dll", CharSet=CharSet.Unicode)] static extern IntPtr SendMessage(IntPtr control, uint message, IntPtr length, System.Text.StringBuilder text);
+    public static IntPtr KeyEntry(IntPtr dialog) {
+        IntPtr entry = IntPtr.Zero;
+        EnumChildWindows(dialog, delegate(IntPtr child, IntPtr context) {
+            var name = new System.Text.StringBuilder(150);
+            GetClassName(child, name, name.Capacity);
+            var cls = name.ToString().ToUpperInvariant();
+            if ((cls == "EDIT" || cls.StartsWith("WINDOWSFORMS10.EDIT.")) && IsWindowVisible(child)) {
+                entry = child;
+                return false;
+            }
+            return true;
+        }, IntPtr.Zero);
+        return entry;
+    }
+    public static bool ContainsSample(IntPtr edit, string expected) {
+        var value = new System.Text.StringBuilder(256);
+        SendMessage(edit, 0x000D, (IntPtr)value.Capacity, value);
+        return value.ToString() == expected;
     }
     [DllImport("user32.dll")] public static extern IntPtr GetDlgItem(IntPtr window, int id);
     [DllImport("user32.dll")] public static extern bool PostMessage(IntPtr control, uint message, IntPtr wp, IntPtr lp);
@@ -113,16 +136,17 @@ Click-Button $main 'Activer Premium'
 $activation = Wait-For 'formulaire Premium' {
     Dialog-Of $main.Current.ProcessId 'Activer Premium'
 }
-$edit = Wait-For 'champ pour la clé' {
-    By-Property $activation $descendants ([Windows.Automation.AutomationElement]::ControlTypeProperty) ([Windows.Automation.ControlType]::Edit)
-}
 Save-Picture $activation 'rewind-activation.png'
-# Public, non-issued input from PremiumTest.cs. Only exercise paste handling.
+$edit = Wait-For 'champ pour la clé' {
+    $field = [RewindWindow]::KeyEntry($activation.Current.NativeWindowHandle)
+    if ($field -ne [IntPtr]::Zero) { $field }
+}
+# Public example from PremiumTest.cs; paste only. No submission to the licensing server.
 $keySample = 'REWIND-ABCD-EFGH-JKLM-NPQR'
-$value = $edit.GetCurrentPattern([Windows.Automation.ValuePattern]::Pattern)
-$value.SetValue([string]::Join([Environment]::NewLine, @('Message de démonstration', $keySample, 'Fin du message')))
-Wait-For 'collage du message complet' { $value.Current.Value -ceq $keySample } | Out-Null
-$activation.GetCurrentPattern([Windows.Automation.WindowPattern]::Pattern).Close()
+[Windows.Forms.Clipboard]::SetText([string]::Join([Environment]::NewLine, @('Message de démonstration', $keySample, 'Fin du message')))
+if (![RewindWindow]::PostMessage($edit, 0x0302, [IntPtr]::Zero, [IntPtr]::Zero)) { throw 'Collage impossible.' }
+Wait-For 'collage du message complet' { [RewindWindow]::ContainsSample($edit, $keySample) } | Out-Null
+[RewindWindow]::PostMessage($activation.Current.NativeWindowHandle, 0x0010, [IntPtr]::Zero, [IntPtr]::Zero) | Out-Null
 Write-Host 'Fenêtre Premium et collage de plusieurs lignes vérifiés. Aucune activation envoyée.'
 
 $config = Join-Path $demo 'graphismes.ini'
