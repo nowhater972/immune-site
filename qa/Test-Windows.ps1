@@ -38,6 +38,10 @@ public static class RewindWindow {
     }
     [DllImport("user32.dll", EntryPoint="SendMessageW")] static extern IntPtr ControlMessage(IntPtr control, uint message, IntPtr wp, IntPtr lp);
     [DllImport("user32.dll", EntryPoint="SendMessageW", CharSet=CharSet.Unicode)] static extern IntPtr SetControlText(IntPtr control, uint message, IntPtr wp, string text);
+    public static int RowCount(IntPtr window) {
+        IntPtr list = VisibleChild(window, "SYSLISTVIEW32");
+        return list == IntPtr.Zero ? -1 : ControlMessage(list, 0x1004, IntPtr.Zero, IntPtr.Zero).ToInt32();
+    }
     public static void ChooseDesktopFolder(IntPtr tree, string name) {
         // Expand Desktop, select it, then use the tree's built-in type-ahead search.
         IntPtr root = ControlMessage(tree, 0x110A, IntPtr.Zero, IntPtr.Zero);
@@ -189,18 +193,39 @@ if (!$selected) {
 }
 Click-Control ([RewindWindow]::GetDlgItem($pickerHandle, 1))
 Wait-For 'dossier sélectionné' { By-Name $main $demo } | Out-Null
-Click-Button $main 'Créer une référence'
-$confirm = Wait-For 'confirmation de la référence' { Dialog-Of $main.Current.ProcessId }
+$references = Join-Path $appHome 'References'
+$before = @(Get-ChildItem $references -Filter '*.txt' -ErrorAction SilentlyContinue | ForEach-Object { $_.FullName })
+Click-Button $main 'Créer une référence' 
+$confirm = Wait-For 'confirmation de la référence' { Dialog-Of $main.Current.ProcessId 'Créer une référence' }
 Click-Control ([RewindWindow]::GetDlgItem($confirm.Current.NativeWindowHandle, 6))
-Wait-For 'référence enregistrée' {
-    By-Name $main "Dossier « $demoName » • 2 fichiers • 0 observations. Référence enregistrée sur ce PC."
-} | Out-Null
+try {
+    Wait-For 'référence enregistrée' {
+        foreach ($candidate in (Get-ChildItem $references -Filter '*.txt' -ErrorAction SilentlyContinue)) {
+            if ($before -contains $candidate.FullName) { continue }
+            $names = @(Get-Content $candidate.FullName | ForEach-Object {
+                $encoded = $_.Split([char]9)[0]
+                [Text.Encoding]::UTF8.GetString([Convert]::FromBase64String($encoded))
+            })
+            if (($names -contains 'graphismes.ini') -and ($names -contains 'ancien-mod.txt') -and (By-Name $main 'Analyser').Current.IsEnabled) { return $true }
+        }
+    } | Out-Null
+} catch {
+    Save-Picture $main 'controle-reference.png'
+    throw
+}
+Write-Host 'Référence du bon dossier et des deux fichiers vérifiée.'
 Set-Content $config 'ombres=basses'
 Remove-Item -LiteralPath $oldMod
 Set-Content (Join-Path $demo 'nouvelle-texture.txt') 'nouveau mod'
 Click-Button $main 'Analyser'
-$summary = "Dossier « $demoName » • 2 fichiers • 3 observations. Comparaison terminée."
-Wait-For 'rapport de trois changements' { By-Name $main $summary } | Out-Null
+try {
+    Wait-For 'rapport de trois changements' {
+        ([RewindWindow]::RowCount($main.Current.NativeWindowHandle) -eq 3) -and (By-Name $main 'Analyser').Current.IsEnabled
+    } | Out-Null
+} catch {
+    Save-Picture $main 'controle-rapport.png'
+    throw
+}
 Save-Picture $main 'rewind-rapport.png'
 Write-Host 'Parcours Standard vérifié : sélection, référence et trois changements détectés.'
 $main.GetCurrentPattern([Windows.Automation.WindowPattern]::Pattern).Close()
