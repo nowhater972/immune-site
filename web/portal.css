@@ -192,6 +192,10 @@ details[open] > summary .chev, .faq-group details[open] summary::after { transfo
 .guide-steps article:first-child { padding-top: 0; border: 0; }
 .guide-steps article h2 { margin: 9px 0 13px; }
 .guide-steps article p + p { margin-top: 10px; }
+.app-capture { margin: 18px 0; }
+.app-capture a, .faq-group details .app-capture a { display: block; width: fit-content; max-width: 100%; margin: 0; cursor: zoom-in; }
+.app-capture img { display: block; max-width: 100%; height: auto; border: 1px solid var(--paper-border); }
+.app-capture figcaption { margin-top: 7px; color: #524d46; font-size: .85rem; }
 .guide-steps .text-action, .download-info .text-action { margin-top: 12px; }
 .step-check { display: flex; width: fit-content; align-items: center; gap: 9px; margin-top: 17px; font-size: .88rem; font-weight: 700; background: #e1ddd2; border-radius: 3px; padding: 9px 12px; }
 .step-check:has(input:checked) { background: #e5ccba; }

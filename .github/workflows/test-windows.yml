@@ -1,0 +1,58 @@
+name: Vérifier Rewind sur Windows
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - web/Rewind-Setup.exe
+      - qa/Test-Windows.ps1
+      - .github/workflows/test-windows.yml
+permissions:
+  contents: read
+jobs:
+  windows:
+    runs-on: windows-2022
+    timeout-minutes: 10
+    defaults:
+      run:
+        shell: powershell
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Tester le scan et les fonctions Premium sur des fichiers temporaires
+        working-directory: app
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $csc = "$env:WINDIR\Microsoft.NET\Framework64\v4.0.30319\csc.exe"
+          $refs = '/r:System.Windows.Forms.dll,System.Drawing.dll,System.IO.Compression.dll,System.IO.Compression.FileSystem.dll'
+          foreach ($case in @('ScanTest', 'PremiumTest')) {
+            $source = if ($case -eq 'ScanTest') { 'Test.cs' } else { 'PremiumTest.cs' }
+            $exe = Join-Path $env:RUNNER_TEMP "$case.exe"
+            & $csc /nologo /codepage:65001 /utf8output $refs "/main:$case" "/out:$exe" Rewind.cs Premium.cs PremiumForms.cs $source
+            if ($LASTEXITCODE -ne 0) { throw "Compilation de $case impossible." }
+            & $exe
+            if ($LASTEXITCODE -ne 0) { throw "Échec de $case." }
+            Write-Host "$case OK"
+          }
+      - name: Installer et analyser avec le fichier distribué
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $package = (Resolve-Path 'web/Rewind-Setup.exe').Path
+          $checksum = (Get-FileHash $package -Algorithm SHA256).Hash
+          if ((Get-Content web/telecharger.html -Raw -Encoding UTF8) -notmatch "<code>$checksum</code>") {
+            throw 'Empreinte incorrecte sur la page de téléchargement.'
+          }
+          if ($env:GITHUB_EVENT_NAME -eq 'workflow_dispatch') {
+            .\qa\Test-Windows.ps1
+          } else {
+            .\qa\Test-Windows.ps1 -Candidate $package
+          }
+      - name: Conserver les captures de Rewind
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: captures-rewind-windows
+          path: ${{ runner.temp }}/rewind-captures/*.png
+          retention-days: 7
+          if-no-files-found: ignore
