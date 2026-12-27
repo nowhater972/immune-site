@@ -1,0 +1,39 @@
+.page-beta .download-layout { grid-template-columns: .93fr 1.07fr; gap: clamp(30px,5vw,76px); }
+.beta-intro h1 { font-size:clamp(2.75rem,5.52vw,4.78rem);line-height:.96 }
+.beta-intro .lead { max-width:475px;margin:22px 0 28px }
+.beta-intro strong { color:var(--text);font-weight:700 }
+.beta-actions {display:flex;gap:12px 24px;align-items:center;flex-wrap:wrap}
+.beta-hint { color:var(--muted);font-size:.875rem;margin:21px 0 0;padding-top:16px;border-top:1px solid var(--line);max-width:430px }
+.beta-hint code {color:var(--orange);font-weight:700}
+.beta-picture {min-width:0;position:relative}
+.beta-picture a {display:block;cursor:zoom-in}
+.beta-picture img {display:block;width:100%;height:auto;border-radius:6px;box-shadow:0 24px 48px #0005}
+.beta-picture figcaption {display:flex;align-items:center;gap:10px;font: .75rem/1.5 var(--mono);letter-spacing:.05em;text-transform:uppercase;margin-top:18px;color:var(--muted)}
+.beta-picture figcaption span:last-child{margin-left:auto}
+.page-beta .story-heading h2{font-size:clamp(3rem,5vw,4.75rem)}
+.story-card p+p {margin-top:12px}
+.story-card code {font-weight:700;color:var(--copper)}
+.story-card a {text-decoration:underline;text-underline-offset:.2em}
+.beta-notes {padding-block:clamp(42px,6vw,80px)}
+.beta-notes h2{font:700 clamp(2.1rem,4vw,3.8rem)/1.1 var(--display);text-transform:uppercase;margin:0 0 24px}
+.beta-notes details {padding:18px 0;border-top:1px solid var(--line)}
+.beta-notes summary{font-weight:700}
+.beta-notes p,.beta-notes code {color:var(--muted);margin:14px 0 0;font-size:.94rem;max-width:75ch;overflow-wrap:anywhere}
+.beta-notes code {display:block;color:var(--orange)}
+@media(prefers-reduced-motion:no-preference){.beta-intro{animation:enter-copy .55s both}.beta-picture{animation:enter-copy .75s both}}
+@media(min-width:731px) and (max-width:925px){.header-inner,.primary-nav{gap:16px}}
+@media(max-width:830px){
+  .page-beta .download-layout{grid-template-columns:minmax(0,1fr);padding-block:44px;gap:38px}
+  .beta-intro h1{font-size:clamp(2.65rem,12.9vw,5.4rem)}
+  .beta-intro .lead{margin:18px 0 22px}
+  .beta-picture{max-width:600px}
+}
+@media(max-width:480px){
+  .page-beta .download-layout{padding-block:32px}
+  .beta-actions{gap:5px 16px;justify-content:center}
+  .beta-actions .button{width:100%}
+  .beta-hint{margin-top:14px;padding-top:12px}
+  .page-beta .file-note{font-size:.68rem}
+  .page-beta .file-note b{padding-inline:1px}
+  .page-beta .story-heading h2{font-size:clamp(2.5rem,11.6vw,3.1rem)}
+}

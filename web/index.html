@@ -22,6 +22,12 @@
   <script defer src="/liens.js"></script>
   <script defer src="/portal.js"></script>
   <script defer src="/premium.js"></script>
+  <style>
+    .open-beta{display:inline-flex;gap:.55rem;align-items:center;font-size:.86rem;color:var(--orange);font-weight:700;margin-top:12px;padding:4px 0}
+    .open-beta:hover{text-decoration:underline}
+    @media(max-width:450px){.hero-copy .open-beta{grid-column:1/-1;margin-top:10px}}
+    @media(min-width:731px) and (max-width:925px){.header-inner,.primary-nav{gap:16px}}
+  </style>
 </head>
 <body class="page-index">
 <a class="skip" href="#contenu">Aller au contenu</a>
@@ -29,13 +35,13 @@
   <div class="wrap header-inner">
     <a class="wordmark" href="/" aria-label="Rewind, accueil"><span class="rewind-mark" aria-hidden="true"></span>Rewind</a>
     <nav class="primary-nav" aria-label="Navigation principale"><a href="/" aria-current="page">L’application</a>
-<a href="/#offres">Offres</a><a href="/guide.html">Guide</a>
+<a href="/#offres">Offres</a><a href="/beta.html">Bêta</a><a href="/guide.html">Guide</a>
 <a href="/aide.html">Aide</a></nav>
     <a class="nav-download" href="/telecharger.html">Télécharger <span aria-hidden="true">↗</span></a>
     <details class="mobile-menu">
       <summary aria-label="Menu de navigation"><span class="hamburger" aria-hidden="true"></span></summary>
       <nav aria-label="Navigation mobile"><a href="/" aria-current="page">L’application</a>
-<a href="/#offres">Offres</a><a href="/guide.html">Guide</a>
+<a href="/#offres">Offres</a><a href="/beta.html">Bêta</a><a href="/guide.html">Guide</a>
 <a href="/aide.html">Aide</a><a href="/telecharger.html">Téléchargement</a></nav>
     </details>
   </div>
@@ -49,6 +55,7 @@
       <p class="lead">Ton jeu plante après un mod ou une mise à jour&nbsp;? Rewind compare son dossier à un état qui fonctionnait et te montre où chercher.</p>
       <div class="hero-actions"><a class="button button-main" href="/Rewind-Setup.exe" download><span class="download-icon" aria-hidden="true"></span>Télécharger pour Windows</a> <a class="quiet-link" href="#rapport">Voir l’exemple <span aria-hidden="true">↓</span></a></div>
       <p class="file-note">Windows 10 et 11 <b aria-hidden="true">/</b> Gratuit</p>
+      <a class="open-beta" href="/beta.html">Rejoindre la bêta <span aria-hidden="true">↗</span></a>
     </div>
     <figure class="cassette-stage">
       <div class="paper-grid" aria-hidden="true"></div>
