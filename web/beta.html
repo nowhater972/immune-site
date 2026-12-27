@@ -72,8 +72,20 @@
         <p>Extrais le ZIP et lance <strong>Rewind-Setup-Beta.exe</strong>. Sur le <a href="https://discord.gg/BEH6RVbSdB" target="_blank" rel="noopener">Discord Rewind</a>, tape <code>/beta</code>. Dans l’appli, clique sur « Entrer mon code » et colle le code <code>BETA-…</code>. Les cinq jours commencent à la validation.</p>
       </li>
       <li class="story-card arrive"><div class="step-top"><span>02 / Test</span><span class="transport bars-two" aria-hidden="true"></span></div>
-        <h3>Essaie sans toucher à ton jeu</h3>
-        <p>Choisis le dossier <strong>Essai → Jeu</strong> du ZIP. Crée une référence et une sauvegarde. Remplace le fichier <strong>graphismes.ini</strong> par celui du dossier Mod, puis relance l’analyse. Tu peux restaurer la copie et annuler la restauration, même après le test.</p>
+        <h3>Teste Rewind sans toucher à ton jeu</h3>
+        <p>Le dossier <strong>Essai</strong> contient un faux jeu. Tu vas y changer un fichier pour voir si Rewind le repère.</p>
+        <ol style="padding-left:1.4em;margin:16px 0;display:grid;gap:12px;color:#524d46">
+          <li>Dans Rewind, clique sur <strong>Choisir un dossier</strong>. Ouvre le dossier <strong>Essai</strong> extrait du ZIP et sélectionne <strong>Jeu</strong>.</li>
+          <li>Clique sur <strong>Créer une référence</strong>, puis sur <strong>Enregistrer</strong>. Rewind mémorise l’état de départ.</li>
+          <li>Dans l’Explorateur Windows, ouvre <strong>Essai → Mod</strong>. Copie le fichier <strong>graphismes.ini</strong> et colle-le dans <strong>Essai → Jeu</strong>. Accepte de remplacer le fichier.</li>
+          <li>Reviens dans Rewind et clique sur <strong>Relancer l’analyse</strong>.</li>
+        </ol>
+        <p>Tu devrais voir <strong>« 1 fichier a changé »</strong> et la mention <strong>« Modifié »</strong> à côté de graphismes.ini.</p>
+        <details style="margin-top:16px">
+          <summary><strong>En option, teste aussi la restauration</strong></summary>
+          <p>Avant de remplacer le fichier, va dans <strong>Sauvegardes</strong> et clique sur <strong>Créer une sauvegarde</strong>. Donne-lui un nom et confirme.</p>
+          <p>Après le test, sélectionne ta sauvegarde. Clique sur <strong>Comparer</strong>, puis sur <strong>Tout restaurer</strong> pour retrouver le fichier de départ. Tu peux aussi <strong>Annuler la restauration</strong>, même après les 5 jours.</p>
+        </details>
       </li>
       <li class="story-card arrive"><div class="step-top"><span>03 / Retour</span><span class="transport bars-three" aria-hidden="true"></span></div>
         <h3>Récupère tes 30 jours</h3>
