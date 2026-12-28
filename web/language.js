@@ -16,6 +16,14 @@
   // Original markup is the French fallback. Only translate authored text and labels.
   // Never rewrite hrefs to downloads, input values, order codes, or executable paths.
   const english = {
+    "Sur Discord, envoie": "On Discord, send",
+    ", envoie": ", send",
+    "sans remplir l’option « code »": "with the “code” option left blank",
+    ". Copie le code": ". Copy the",
+    "que le bot te donne en privé et colle-le dans Rewind.": "code the bot sends you privately and paste it into Rewind.",
+    ". Dans Rewind, clique sur « Entrer mon code » et colle le code": ". In Rewind, click “Enter my code” and paste the",
+    "reçu en privé. Les 24 h commencent à la validation.": "code you received privately. Your 24 hours start when you confirm.",
+    "que le bot te donne en privé et colle-le dans Rewind. Les 24 h commencent à la validation.": "code the bot sends you privately and paste it into Rewind. Your 24 hours start when you confirm.",
     "Ta bêta est prête · Rewind PC": "Your beta is ready · Rewind PC",
     "Télécharge la bêta officielle de Rewind PC et retrouve les consignes du test de 24 h.": "Download the official Rewind PC beta and review the 24-hour trial instructions.",
     "Ta bêta": "Your beta",
