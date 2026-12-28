@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="referrer" content="no-referrer">
+  <meta name="theme-color" content="#141414">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src https://immune-backend.onrender.com; form-action 'none'; base-uri 'none'; object-src 'none'">
+  <title>Ton avis · Rewind PC</title>
+  <link rel="icon" type="image/png" href="/assets/rewind-icon.png">
+  <link rel="stylesheet" href="/portal.css">
+  <link rel="stylesheet" href="/language.css">
+  <link rel="stylesheet" href="/avis.css">
+  <script defer src="/language.js"></script>
+  <script defer src="/avis.js"></script>
+</head>
+<body class="page-avis">
+<a class="skip" href="#contenu">Aller au contenu</a>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="wordmark" href="/" aria-label="Rewind, accueil"><span class="rewind-mark" aria-hidden="true"></span>Rewind</a>
+    <nav class="primary-nav" aria-label="Navigation principale"><a href="/">L’application</a>
+<a href="/#offres">Offres</a><a href="/beta.html">Bêta</a><a href="/guide.html">Guide</a>
+<a href="/aide.html">Aide</a></nav>
+    <a class="nav-discord" href="https://discord.gg/BEH6RVbSdB" target="_blank" rel="noopener noreferrer" aria-label="Rejoindre le Discord"><img src="/assets/discord.svg" width="19" height="19" alt="">Discord</a>
+    <details class="mobile-menu">
+      <summary aria-label="Menu de navigation"><span class="hamburger" aria-hidden="true"></span></summary>
+      <nav aria-label="Navigation mobile"><a href="/">L’application</a>
+<a href="/#offres">Offres</a><a href="/beta.html">Bêta</a><a href="/guide.html">Guide</a>
+<a href="/aide.html">Aide</a><a href="/telecharger.html">Téléchargement</a></nav>
+    </details>
+  </div>
+</header>
+<main class="wrap review-layout" id="contenu" tabindex="-1">
+  <aside class="intro">
+    <p class="eyebrow"><span class="track-icon" aria-hidden="true"></span> Bêta / Retour</p>
+    <h1>Ton test<span class="ink-orange"> en bref.</span></h1>
+    <p>Trois questions sur le dossier Essai. Pas besoin d’avoir installé un vrai jeu.</p>
+    <div class="reward">
+      <span class="reward-label">Après l’envoi</span>
+      <strong>30 jours de Premium</strong>
+      <p>Le bot t’enverra ta clé et le lien de téléchargement par message privé sur Discord. Tu recevras aussi le rôle Bêta testeurs.</p>
+    </div>
+  </aside>
+  <section class="review">
+    <div class="notice" role="status" id="notice" tabindex="-1">
+      <p id="status">Après tes 24 h, envoie /avis sur le Discord Rewind pour ouvrir ton formulaire privé.</p>
+      <a id="discord" class="button button-main" href="https://discord.gg/BEH6RVbSdB" rel="noopener noreferrer" target="_blank">Ouvrir Discord</a>
+      <button id="retry" class="button button-main" type="button" hidden>Réessayer</button>
+    </div>
+    <form id="review-form" method="post" autocomplete="off">
+      <fieldset id="questions" disabled>
+        <legend class="sr">Ton retour sur la bêta</legend>
+        <fieldset class="question">
+          <legend><span>01</span> Rewind a-t-il détecté la modification de <code>graphismes.ini</code> ?</legend>
+          <div class="choices">
+            <label><input type="radio" name="detection" value="yes" required> Oui</label>
+            <label><input type="radio" name="detection" value="no"> Non</label>
+            <label><input type="radio" name="detection" value="stuck"> Je n’ai pas réussi à faire le test</label>
+          </div>
+        </fieldset>
+        <div class="question">
+          <label for="bugs"><span>02</span> As-tu rencontré des bugs ou des difficultés ?</label>
+          <textarea id="bugs" name="bugs" rows="2" maxlength="750" required placeholder="Explique ce qui s’est passé, ou écris « Aucun »."></textarea>
+        </div>
+        <div class="question">
+          <label for="idea"><span>03</span> Que voudrais-tu améliorer ou ajouter dans Rewind ?</label>
+          <textarea id="idea" name="idea" rows="2" maxlength="750" required placeholder="Une idée, une étape à simplifier…"></textarea>
+        </div>
+        <div class="question">
+          <label for="game"><span>04</span> As-tu aussi testé un vrai jeu ? Si oui, lequel ? <small>Facultatif</small></label>
+          <input id="game" name="game" maxlength="100" placeholder="Nom du jeu">
+        </div>
+        <p class="privacy">Seule l’équipe Rewind reçoit tes réponses. N’ajoute ni code, ni clé, ni information personnelle.</p>
+        <p id="error" role="alert" hidden></p>
+        <button type="submit" class="button button-main">Envoyer mon avis</button>
+      </fieldset>
+    </form>
+  </section>
+</main>
+</body>
+</html>
