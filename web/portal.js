@@ -186,59 +186,84 @@ function bindGateClose(dialog) {
   dialog.addEventListener('click', event => { if (event.target === dialog) dialog.close(); });
 }
 
-function initBetaGate(form, links) {
-  const dialog = document.getElementById('beta-gate');
-  if (!dialog) return;
-  const target = dialog.querySelector('.gate-choices a');
-  const url = (links.linkvertiseBeta || '').trim();
-  if (/^https:\/\//.test(url) && url !== links.linkvertise) {
-    target.href = url;
-    target.textContent = 'Continuer avec Linkvertise';
-    dialog.querySelector('#beta-gate-info').textContent = 'La bêta est gratuite. Une publicité sur Linkvertise aide à financer Rewind. Tu reviendras ensuite ici pour télécharger le ZIP.';
-    if (window.rewindTranslate) window.rewindTranslate(dialog);
+// LootLabs renvoie les deux éditions vers /pret-beta.html. Seul le parcours
+// Standard a besoin d'une redirection. Ne jamais mémoriser une URL externe.
+const standardReturnKey = 'rewind.lootlabs.standardUntil';
+
+function rememberDownload(service, beta) {
+  try {
+    if (service === 'LootLabs' && !beta) {
+      sessionStorage.setItem(standardReturnKey, String(Date.now() + 30 * 60 * 1000));
+    } else {
+      sessionStorage.removeItem(standardReturnKey);
+    }
+  } catch { /* Le lien de secours reste disponible sur la page du ZIP. */ }
+}
+
+function handleDownloadReturn() {
+  if (!document.body.classList.contains('page-pret')) return;
+  let until;
+  try {
+    until = Number(sessionStorage.getItem(standardReturnKey));
+    sessionStorage.removeItem(standardReturnKey);
+  } catch { return; }
+  if (until > Date.now() && document.querySelector('[data-beta-zip]')) {
+    const lang = new URLSearchParams(location.search).get('lang');
+    location.replace('/pret.html' + (lang === 'fr' || lang === 'en' ? '?lang=' + lang : ''));
   }
-  bindGateClose(dialog);
-  // Le navigateur valide la case de l’étape 02 avant de déclencher submit.
-  form.addEventListener('submit', event => {
-    event.preventDefault();
-    if (typeof dialog.showModal === 'function') dialog.showModal();
-    else location.assign(target.href);
+}
+
+function downloadServices(links, beta) {
+  const sources = [
+    ['LootLabs', links.lootlabs],
+    ['Linkvertise', beta ? links.linkvertiseBeta : links.linkvertise]
+  ];
+  return sources.map(([name, value]) => {
+    const url = (value || '').trim();
+    const wrongVersion = beta && name === 'Linkvertise' && url === links.linkvertise;
+    return {name, url: !wrongVersion && /^https:\/\//.test(url) ? url : ''};
   });
 }
 
 function initGate() {
-  const links = window.REWIND_LIENS || {};
   const betaForm = document.querySelector('form.test-download');
-  if (betaForm) return initBetaGate(betaForm, links);
-  const services = [['lootlabs', 'LootLabs'], ['linkvertise', 'Linkvertise']]
-    .map(([id, name]) => ({name, url: /^https:\/\//.test(links[id] || '') ? links[id] : ''}));
+  const triggers = betaForm ? [] : document.querySelectorAll('a[href="/Rewind-Setup.exe"]:not([data-direct]), a.nav-download');
+  if ((!betaForm && !triggers.length) || !('HTMLDialogElement' in window)) return;
+
   const preview = new URLSearchParams(location.search).get('apercu') === '1';
-  if (!preview && !services.some(service => service.url)) return;
-  const triggers = document.querySelectorAll('a[href="/Rewind-Setup.exe"]:not([data-direct]), a.nav-download');
-  if (!triggers.length || !('HTMLDialogElement' in window)) return;
+  const services = downloadServices(window.REWIND_LIENS || {}, !!betaForm)
+    .filter(service => service.url || preview);
+  if (!services.length) return;
 
   const dialog = document.createElement('dialog');
   dialog.className = 'gate';
   dialog.setAttribute('aria-labelledby', 'gate-title');
+  dialog.setAttribute('aria-describedby', 'gate-info');
   dialog.innerHTML = '<button type="button" class="gate-close" aria-label="Fermer">×</button>' +
-    '<h2 id="gate-title">Choisis ton lien.</h2>' +
-    '<p>Rewind Standard est gratuit. Une publicité sur le service de ton choix aide à financer le projet, puis tu arrives à l’installateur.</p>' +
+    '<h2 id="gate-title"></h2>' +
+    '<p id="gate-info"></p>' +
     '<div class="gate-choices"></div>' +
-    '<p class="gate-note">L’installateur s’appelle Rewind-Setup.exe. N’installe aucun autre programme proposé par une publicité.</p>' +
-    '<p class="gate-note">Page blanche&nbsp;? Ton bloqueur de publicités en est peut-être la cause (sur Brave, les Shields). Désactive-le sur la page ouverte, puis recharge.</p>';
+    '<p class="gate-note"></p>';
+  dialog.querySelector('h2').textContent = services.length > 1 ? 'Choisis ton lien.' : 'Avant de télécharger.';
+  dialog.querySelector('#gate-info').textContent = betaForm
+    ? 'La bêta est gratuite. Après la publicité, tu reviendras sur Rewind pour télécharger le ZIP.'
+    : 'Rewind Standard est gratuit. Après la publicité, tu reviendras sur Rewind pour télécharger l’installateur.';
+  dialog.querySelector('.gate-note').textContent = betaForm
+    ? 'Le fichier officiel est un ZIP. N’installe aucun programme proposé par une publicité.'
+    : 'L’installateur s’appelle Rewind-Setup.exe. N’installe aucun autre programme proposé par une publicité.';
+
   const choices = dialog.querySelector('.gate-choices');
-  if (!preview && services.filter(service => service.url).length === 1) {
-    dialog.querySelector('h2').textContent = 'Avant de télécharger.';
-    dialog.querySelector('p').textContent = 'Rewind Standard est gratuit. Une publicité aide à financer le projet, puis tu arrives à l’installateur.';
-  }
   services.forEach(service => {
-    if (!service.url && !preview) return;
     const item = document.createElement(service.url ? 'a' : 'span');
     item.className = 'button button-main';
     if (service.url) {
       item.href = service.url;
       item.rel = 'noopener';
       item.textContent = (isEn ? 'Continue with ' : 'Continuer avec ') + service.name;
+      item.addEventListener('click', event => {
+        if (event.defaultPrevented || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+        rememberDownload(service.name, !!betaForm);
+      });
     } else {
       item.textContent = service.name + (isEn ? ' — link coming soon' : ' : lien à ajouter');
       item.setAttribute('aria-disabled', 'true');
@@ -248,6 +273,14 @@ function initGate() {
   if (window.rewindTranslate) window.rewindTranslate(dialog);
   document.body.append(dialog);
   bindGateClose(dialog);
+  if (betaForm) {
+    // Le navigateur valide la case de l’étape 02 avant de déclencher submit.
+    betaForm.addEventListener('submit', event => {
+      event.preventDefault();
+      dialog.showModal();
+    });
+    return;
+  }
   triggers.forEach(link => link.addEventListener('click', event => {
     if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
     event.preventDefault();
@@ -294,6 +327,7 @@ function initCopy() {
   });
 }
 
+handleDownloadReturn();
 initNavigation();
 initMotion();
 initReport();

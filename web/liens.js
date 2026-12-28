@@ -1,12 +1,10 @@
 'use strict';
 
-// Colle ici tes liens éditeur (https://...). Vide = service non proposé.
-// Version stable : si les deux liens sont vides, le téléchargement est direct.
-// Destination à indiquer chez LootLabs / Linkvertise : https://rewind-pc.vercel.app/pret.html
+// Un lien vide masque le service. Sans service, le téléchargement reste direct.
 window.REWIND_LIENS = {
-  lootlabs: '', // en attente, page blanche : https://lootdest.org/s?uzAJmFec
-  linkvertise: 'https://link-target.net/10656166/9EXNQmcvsp0B',
-  // Bêta uniquement. Destination : https://rewind-pc.vercel.app/pret-beta.html
-  // Vide = accès à la page du ZIP sans publicité.
-  linkvertiseBeta: 'https://direct-link.net/10656166/oIXiDgUOqO8N'
+  // Retour partagé vers /pret-beta.html. Le site retient le choix Standard dans l’onglet.
+  lootlabs: 'https://lootdest.org/s?F2j9WSTT',
+  // Linkvertise a une destination distincte pour chaque version.
+  linkvertise: 'https://link-target.net/10656166/9EXNQmcvsp0B', // /pret.html
+  linkvertiseBeta: 'https://direct-link.net/10656166/oIXiDgUOqO8N' // /pret-beta.html
 };
