@@ -22,7 +22,6 @@
     "est prête.": "is ready.",
     "Merci de soutenir Rewind. Télécharge le ZIP sur ton PC, extrais-le puis lance": "Thanks for supporting Rewind. Download the ZIP on your PC, extract it, then run",
     "pour recevoir ton code de départ. Les 24 h commencent quand tu le valides dans Rewind.": "to get your activation code. Your 24 hours start when you enter it in Rewind.",
-    "Tu voulais la version stable ? Accéder à l’installateur": "Looking for the stable version? Get the installer",
     "Revoir les étapes du test": "Review the test steps",
     "La bêta est gratuite. Après la publicité, tu reviendras sur Rewind pour télécharger le ZIP.": "The beta is free. After the ad, you’ll come back to Rewind to download the ZIP.",
     "Rewind Standard est gratuit. Après la publicité, tu reviendras sur Rewind pour télécharger l’installateur.": "Rewind Standard is free. After the ad, you’ll come back to Rewind to download the installer.",

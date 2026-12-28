@@ -186,42 +186,13 @@ function bindGateClose(dialog) {
   dialog.addEventListener('click', event => { if (event.target === dialog) dialog.close(); });
 }
 
-// LootLabs renvoie les deux éditions vers /pret-beta.html. Seul le parcours
-// Standard a besoin d'une redirection. Ne jamais mémoriser une URL externe.
-const standardReturnKey = 'rewind.lootlabs.standardUntil';
-
-function rememberDownload(service, beta) {
-  try {
-    if (service === 'LootLabs' && !beta) {
-      sessionStorage.setItem(standardReturnKey, String(Date.now() + 30 * 60 * 1000));
-    } else {
-      sessionStorage.removeItem(standardReturnKey);
-    }
-  } catch { /* Le lien de secours reste disponible sur la page du ZIP. */ }
-}
-
-function handleDownloadReturn() {
-  if (!document.body.classList.contains('page-pret')) return;
-  let until;
-  try {
-    until = Number(sessionStorage.getItem(standardReturnKey));
-    sessionStorage.removeItem(standardReturnKey);
-  } catch { return; }
-  if (until > Date.now() && document.querySelector('[data-beta-zip]')) {
-    const lang = new URLSearchParams(location.search).get('lang');
-    location.replace('/pret.html' + (lang === 'fr' || lang === 'en' ? '?lang=' + lang : ''));
-  }
-}
-
 function downloadServices(links, beta) {
-  const sources = [
-    ['LootLabs', links.lootlabs],
-    ['Linkvertise', beta ? links.linkvertiseBeta : links.linkvertise]
-  ];
-  return sources.map(([name, value]) => {
-    const url = (value || '').trim();
-    const wrongVersion = beta && name === 'Linkvertise' && url === links.linkvertise;
-    return {name, url: !wrongVersion && /^https:\/\//.test(url) ? url : ''};
+  return [['LootLabs', 'lootlabs'], ['Linkvertise', 'linkvertise']].map(([name, key]) => {
+    const standardUrl = (links[key] || '').trim();
+    const betaUrl = (links[key + 'Beta'] || '').trim();
+    const url = beta ? betaUrl : standardUrl;
+    // Un même lien ne peut pas desservir deux pages de retour distinctes.
+    return {name, url: /^https:\/\//.test(url) && standardUrl !== betaUrl ? url : ''};
   });
 }
 
@@ -260,10 +231,6 @@ function initGate() {
       item.href = service.url;
       item.rel = 'noopener';
       item.textContent = (isEn ? 'Continue with ' : 'Continuer avec ') + service.name;
-      item.addEventListener('click', event => {
-        if (event.defaultPrevented || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
-        rememberDownload(service.name, !!betaForm);
-      });
     } else {
       item.textContent = service.name + (isEn ? ' — link coming soon' : ' : lien à ajouter');
       item.setAttribute('aria-disabled', 'true');
@@ -327,7 +294,6 @@ function initCopy() {
   });
 }
 
-handleDownloadReturn();
 initNavigation();
 initMotion();
 initReport();
