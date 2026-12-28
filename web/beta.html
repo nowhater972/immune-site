@@ -19,6 +19,21 @@
   <link rel="preload" href="/assets/barlow-condensed.woff" as="font" type="font/woff" crossorigin>
   <link rel="stylesheet" href="/portal.css">
   <link rel="stylesheet" href="/beta.css">
+  <style>
+    /* Les cartes doivent défiler librement pour que le bouton reste accessible. */
+    .page-beta .story-cards .story-card { position:relative; top:auto; }
+    .page-beta .story-cards { gap:22px; }
+    #test { border:2px solid var(--copper); border-top-width:5px; background:#fff8ee; }
+    #test .step-top { gap:10px; flex-wrap:wrap; color:var(--copper); font-weight:700; }
+    #test .test-label { color:var(--paper); background:var(--copper); padding:5px 9px; border-radius:3px; letter-spacing:.04em; font-size:.69rem; }
+    #test ol { padding-left:1.4em; margin:16px 0; display:grid; gap:12px; color:#524d46; }
+    #test li::marker { color:var(--copper); font-weight:700; }
+    .test-download { border-top:1px dashed #b6ada2; margin-top:22px; padding-top:16px; }
+    .test-download label { display:flex; align-items:center; gap:12px; min-height:44px; cursor:pointer; font-weight:700; }
+    .test-download input { accent-color:var(--copper); width:21px; height:21px; flex:none; margin:0; }
+    .test-download .button { width:100%; margin-top:10px; }
+    .test-download p { margin-top:12px; font-size:.875rem; }
+  </style>
   <script defer src="/portal.js"></script>
 </head>
 <body class="page-beta">
@@ -46,7 +61,7 @@
       <h1 id="titre-beta">Teste Rewind<br><span class="ink-orange">pendant 5&nbsp;jours.</span></h1>
       <p class="lead">Essaie le diagnostic et les sauvegardes sur ton PC. À la fin des 5 jours, partage ton avis sur Discord pour recevoir <strong>30 jours de Premium</strong> et le rôle Bêta testeurs.</p>
       <div class="beta-actions">
-        <a class="button button-main" href="/Rewind-PC-Beta-7.3.zip" download><span class="download-icon" aria-hidden="true"></span>Télécharger la bêta</a>
+        <a class="button button-main" href="#test">Lire l’étape 02 et télécharger <span aria-hidden="true">↓</span></a>
         <a class="quiet-link" href="https://discord.gg/BEH6RVbSdB" target="_blank" rel="noopener">Ouvrir Discord <span aria-hidden="true">↗</span></a>
       </div>
       <p class="file-note">Windows 10 et 11 <b aria-hidden="true">/</b> ZIP · 669 Kio <b aria-hidden="true">/</b> Gratuit</p>
@@ -67,14 +82,14 @@
       <a class="text-action" href="/telecharger.html">Accéder à la version stable <span aria-hidden="true">↗</span></a>
     </div>
     <ol class="story-cards">
-      <li class="story-card arrive"><div class="step-top"><span>01 / Installation</span><span class="transport bars-one" aria-hidden="true"></span></div>
+      <li class="story-card arrive" id="installation" tabindex="-1"><div class="step-top"><span>01 / Installation</span><span class="transport bars-one" aria-hidden="true"></span></div>
         <h3>Active ton essai</h3>
         <p>Extrais le ZIP et lance <strong>Rewind-Setup-Beta.exe</strong>. Sur le <a href="https://discord.gg/BEH6RVbSdB" target="_blank" rel="noopener">Discord Rewind</a>, tape <code>/beta</code>. Dans l’appli, clique sur « Entrer mon code » et colle le code <code>BETA-…</code>. Les cinq jours commencent à la validation.</p>
       </li>
-      <li class="story-card arrive"><div class="step-top"><span>02 / Test</span><span class="transport bars-two" aria-hidden="true"></span></div>
-        <h3>Teste Rewind sans toucher à ton jeu</h3>
+      <li class="story-card" id="test" tabindex="-1" aria-labelledby="titre-test"><div class="step-top"><span>02 / Test</span><span class="test-label">À lire avant de télécharger</span></div>
+        <h3 id="titre-test">Teste Rewind sans toucher à ton jeu</h3>
         <p>Le dossier <strong>Essai</strong> contient un faux jeu. Tu vas y changer un fichier pour voir si Rewind le repère.</p>
-        <ol style="padding-left:1.4em;margin:16px 0;display:grid;gap:12px;color:#524d46">
+        <ol>
           <li>Dans Rewind, clique sur <strong>Choisir un dossier</strong>. Ouvre le dossier <strong>Essai</strong> extrait du ZIP et sélectionne <strong>Jeu</strong>.</li>
           <li>Clique sur <strong>Créer une référence</strong>, puis sur <strong>Enregistrer</strong>. Rewind mémorise l’état de départ.</li>
           <li>Dans l’Explorateur Windows, ouvre <strong>Essai → Mod</strong>. Copie le fichier <strong>graphismes.ini</strong> et colle-le dans <strong>Essai → Jeu</strong>. Accepte de remplacer le fichier.</li>
@@ -86,6 +101,11 @@
           <p>Avant de remplacer le fichier, va dans <strong>Sauvegardes</strong> et clique sur <strong>Créer une sauvegarde</strong>. Donne-lui un nom et confirme.</p>
           <p>Après le test, sélectionne ta sauvegarde. Clique sur <strong>Comparer</strong>, puis sur <strong>Tout restaurer</strong> pour retrouver le fichier de départ. Tu peux aussi <strong>Annuler la restauration</strong>, même après les 5 jours.</p>
         </details>
+        <form class="test-download" action="/Rewind-PC-Beta-7.3.zip" method="get">
+          <label><input type="checkbox" required> J’ai lu les 4 consignes du test.</label>
+          <button type="submit" class="button button-main"><span class="download-icon" aria-hidden="true"></span>Télécharger la bêta</button>
+          <p>Une fois le ZIP téléchargé, <a href="#installation">suis les instructions d’installation de l’étape 01</a>.</p>
+        </form>
       </li>
       <li class="story-card arrive"><div class="step-top"><span>03 / Retour</span><span class="transport bars-three" aria-hidden="true"></span></div>
         <h3>Récupère tes 30 jours</h3>
