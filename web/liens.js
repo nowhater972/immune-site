@@ -8,5 +8,5 @@ window.REWIND_LIENS = {
   linkvertise: 'https://link-target.net/10656166/9EXNQmcvsp0B',
   // Bêta uniquement. Destination : https://rewind-pc.vercel.app/pret-beta.html
   // Vide = accès à la page du ZIP sans publicité.
-  linkvertiseBeta: ''
+  linkvertiseBeta: 'https://direct-link.net/10656166/oIXiDgUOqO8N'
 };
