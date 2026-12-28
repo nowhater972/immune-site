@@ -17,22 +17,35 @@ html[lang="en"] .fr-only { display:none; }
 }
 .card .rw-language { margin-bottom:18px; }
 .card .logo:has(+ .rw-language) { margin-bottom:12px; }
+@media (min-width:981px) {
+  .site-header .header-inner {gap:16px}
+}
 @media (min-width:731px) and (max-width:980px) {
   .site-header .header-inner,.site-header .primary-nav {gap:12px}
-  .site-header .primary-nav a,.site-header .nav-download {font-size:.77rem}
-  .site-header .nav-download {gap:6px; padding-inline:9px}
+  .site-header .primary-nav a,.site-header .nav-download,.site-header .nav-discord {font-size:.77rem}
+  .site-header .nav-download,.site-header .nav-discord {gap:6px; padding-inline:9px}
 }
-@media (max-width:730px) {
-  .page-pret .rw-language {margin-left:auto}
-  .page-pret .rw-language + .mobile-menu {margin-left:0}
+@media (min-width:731px) and (max-width:815px) {
+  .site-header .header-inner,.site-header .primary-nav {gap:9px}
+  .site-header .wordmark {font-size:1.26rem;gap:6px}
+  .site-header .nav-download span {display:none}
 }
-@media (max-width:490px) {
+@media (max-width:590px) {
   .site-header .header-inner {gap:7px}
-  .site-header .nav-download {font-size:.75rem; padding-inline:8px; gap:5px}
+  .site-header .nav-download,.site-header .nav-discord {font-size:.75rem; padding-inline:8px; gap:5px}
   .site-header .nav-download span {display:none}
   .site-header .rw-language {width:47px}
   .site-header .wordmark {font-size:1.28rem;gap:6px}
 }
-@media (max-width:375px) {
-  .site-header .header-inner:has(.rw-language) .wordmark {font-size:0; gap:0}
+@media (max-width:455px) {
+  .site-header .header-inner:has(.nav-download) .wordmark {font-size:0; gap:0}
+}
+@media (max-width:385px) {
+  .site-header .header-inner {gap:4px}
+  .site-header .rw-language {width:40px}
+  .site-header .nav-discord,.site-header .nav-download {padding-inline:6px}
+}
+@media (max-width:340px) {
+  .site-header .header-inner {width:calc(100% - 20px)}
+  .site-header .nav-discord img {width:16px;height:16px}
 }
