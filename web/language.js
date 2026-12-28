@@ -16,6 +16,17 @@
   // Original markup is the French fallback. Only translate authored text and labels.
   // Never rewrite hrefs to downloads, input values, order codes, or executable paths.
   const english = {
+    "Ta bêta est prête · Rewind PC": "Your beta is ready · Rewind PC",
+    "Télécharge la bêta officielle de Rewind PC et retrouve les consignes du test de 24 h.": "Download the official Rewind PC beta and review the 24-hour trial instructions.",
+    "Ta bêta": "Your beta",
+    "est prête.": "is ready.",
+    "Merci de soutenir Rewind. Télécharge le ZIP sur ton PC, extrais-le puis lance": "Thanks for supporting Rewind. Download the ZIP on your PC, extract it, then run",
+    "pour recevoir ton code de départ. Les 24 h commencent quand tu le valides dans Rewind.": "to get your activation code. Your 24 hours start when you enter it in Rewind.",
+    "Revoir les étapes du test": "Review the test steps",
+    "La bêta est gratuite. Une publicité sur Linkvertise aide à financer Rewind. Tu reviendras ensuite ici pour télécharger le ZIP.": "The beta is free. An ad on Linkvertise helps fund Rewind. You’ll come back here to download the ZIP.",
+    "La bêta est gratuite. En attendant l’activation de Linkvertise, tu peux accéder directement au ZIP.": "The beta is free. Until Linkvertise is active, you can go straight to the ZIP.",
+    "Le fichier officiel est un ZIP. N’installe aucun programme proposé par une publicité.": "The official download is a ZIP. Don’t install any software offered by an ad.",
+    "Continuer avec Linkvertise": "Continue with Linkvertise",
     "Déjà sur la bêta ?": "Already using the beta?",
     "Ferme Rewind et installe la 7.6. Si ton essai a déjà commencé, sa date de fin reste la même.": "Close Rewind and update to 7.6. If your trial has already started, its end time stays the same.",
     "Rewind PC — Diagnostic de jeux pour Windows": "Rewind PC — Game diagnostics for Windows",
