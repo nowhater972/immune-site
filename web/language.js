@@ -17,7 +17,7 @@
   // Never rewrite hrefs to downloads, input values, order codes, or executable paths.
   const english = {
     "Déjà sur la bêta ?": "Already using the beta?",
-    "Ferme Rewind et installe la 7.5 avant de restaurer des fichiers. Ton essai continue.": "Close Rewind and update to 7.5 before restoring files. Your trial continues.",
+    "Ferme Rewind et installe la 7.6. Si ton essai a déjà commencé, sa date de fin reste la même.": "Close Rewind and update to 7.6. If your trial has already started, its end time stays the same.",
     "Rewind PC — Diagnostic de jeux pour Windows": "Rewind PC — Game diagnostics for Windows",
     "Télécharge Rewind et repère les fichiers ajoutés, modifiés ou manquants dans tes jeux PC. Les scans restent sur ton ordinateur.": "Download Rewind to find added, modified or missing files in your PC games. Scans stay on your computer.",
     "Rewind PC — Quel fichier a changé ?": "Rewind PC — Which file changed?",
@@ -113,14 +113,14 @@
     "Pied de page": "Footer",
     "Confidentialité": "Privacy",
     "Retour en haut": "Back to top",
-    "Rewind PC — Bêta ouverte 7.5": "Rewind PC — Open beta 7.5",
-    "Teste la bêta de Rewind sur Windows pendant 5 jours. Donne ton avis sur Discord et reçois 30 jours de Premium.": "Try the Rewind beta on Windows for 5 days. Share feedback on Discord to get 30 days of Premium.",
-    "Teste Rewind pendant 5 jours puis donne ton avis sur Discord pour obtenir 30 jours de Premium.": "Try Rewind for 5 days and give feedback on Discord for 30 days of Premium.",
+    "Rewind PC — Bêta ouverte 7.6": "Rewind PC — Open beta 7.6",
+    "Teste la bêta de Rewind sur Windows pendant 24 h. Donne ton avis sur Discord et reçois 30 jours de Premium.": "Try the Rewind beta on Windows for 24 hours. Share feedback on Discord to get 30 days of Premium.",
+    "Teste Rewind pendant 24 h puis donne ton avis sur Discord pour obtenir 30 jours de Premium.": "Try Rewind for 24 hours and give feedback on Discord for 30 days of Premium.",
     "Version stable": "Stable version",
-    "Bêta ouverte / 7.5": "Open beta / 7.5",
+    "Bêta ouverte / 7.6": "Open beta / 7.6",
     "Teste Rewind": "Try Rewind",
-    "pendant 5 jours.": "for 5 days.",
-    "Essaie le diagnostic et les sauvegardes sur ton PC. À la fin des 5 jours, partage ton avis sur Discord pour recevoir": "Test diagnostics and backups on your PC. After 5 days, share feedback on Discord to get",
+    "pendant 24 h.": "for 24 hours.",
+    "Essaie le diagnostic et les sauvegardes sur ton PC. Au bout de 24 h, partage ton avis sur Discord pour recevoir": "Test diagnostics and backups on your PC. After 24 hours, share feedback on Discord to get",
     "et le rôle Bêta testeurs.": "and the beta tester role.",
     "30 jours de Premium": "30 days of Premium",
     "Lire l’étape 02 et télécharger": "Read step 02 and download",
@@ -130,7 +130,7 @@
     "pour recevoir ton code de départ.": "to get your start code.",
     "Agrandir la capture de Rewind": "Enlarge the Rewind screenshot",
     "Bêta Rewind sur Windows avec choix de la langue, consignes et bouton pour entrer ton code.": "Rewind beta on Windows with language options, instructions and the button to enter your code.",
-    "Windows / 7.5": "Windows / 7.5",
+    "Windows / 7.6": "Windows / 7.6",
     "Mode d’emploi": "How to test",
     "Du premier scan": "From first scan",
     "à ton avis.": "to feedback.",
@@ -142,7 +142,7 @@
     ". Sur le": ". On the",
     ", tape": ", type",
     ". Dans l’appli, clique sur « Entrer mon code » et colle le code": ". In the app, click “Enter my code” and paste the code starting with",
-    ". Les cinq jours commencent à la validation.": ". Your five days start when you confirm.",
+    ". Les 24 h commencent à la validation.": ". Your 24 hours start when you confirm.",
     "Discord Rewind": "Rewind Discord server",
     "02 / Test": "02 / Test",
     "À lire avant de télécharger": "Read before downloading",
@@ -177,7 +177,7 @@
     "Créer une sauvegarde": "Create backup",
     "Après le test, sélectionne ta sauvegarde. Clique sur": "After the test, select your backup. Click",
     "pour retrouver le fichier de départ. Tu peux aussi": "to bring the original file back. You can also",
-    ", même après les 5 jours.": ", even after the 5 days.",
+    ", même après les 24 h.": ", even after the 24 hours.",
     "Comparer": "Compare",
     "Tout restaurer": "Restore all",
     "Annuler la restauration": "Undo restore",
@@ -187,7 +187,7 @@
     "suis les instructions d’installation de l’étape 01": "follow the installation instructions in step 01",
     "03 / Retour": "03 / Feedback",
     "Récupère tes 30 jours": "Claim your 30 days",
-    "Après cinq jours, copie le code": "After five days, copy the code starting with",
+    "Après 24 h, copie le code": "After 24 hours, copy the code starting with",
     "dans Rewind. Sur Discord, tape": "in Rewind. On Discord, type",
     ", choisis l’option": ", choose the option",
     "et colle-le. Réponds aux trois questions. Le code est utilisable une seule fois, à la validation du formulaire.": "and paste it. Answer the three questions. The code can be used once and is redeemed when you submit the form.",
@@ -251,7 +251,7 @@
     "pour Windows.": "for Windows.",
     "Installe l’application sur le PC où se trouvent tes jeux. Tes fichiers sont analysés directement sur cet ordinateur.": "Install the app on the PC where you keep your games. It scans your files locally.",
     "63,0 Kio": "63.0 KiB",
-    "Tester la bêta pendant 5 jours": "Try the beta for 5 days",
+    "Tester la bêta pendant 24 h": "Try the beta for 24 hours",
     "Copier le lien pour mon PC": "Copy link for my PC",
     "Informations sur l’installateur": "Installer details",
     "Système": "System",
@@ -374,7 +374,7 @@
   if (language === 'en') {
     const preview = document.querySelector('.beta-picture img');
     if (preview) {
-      preview.src = '/assets/rewind-beta-75-en.png';
+      preview.src = '/assets/rewind-beta-76-en.png';
       preview.parentElement.href = preview.src;
     }
     // The stable Windows version still uses French button names.
