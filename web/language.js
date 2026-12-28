@@ -16,6 +16,11 @@
   // Original markup is the French fallback. Only translate authored text and labels.
   // Never rewrite hrefs to downloads, input values, order codes, or executable paths.
   const english = {
+    "Après 24 h, envoie": "After 24 hours, send",
+    "sur le même compte Discord. Ouvre le lien privé du bot et réponds aux trois questions sur le dossier Essai. Le nom d’un vrai jeu est facultatif.": "using the same Discord account. Open the bot’s private link and answer three questions about the Essai folder. Naming a real game is optional.",
+    "Le lien est valable une heure et ne sert qu’une fois. Après l’envoi, tu reçois le rôle Bêta testeurs, ta clé Premium et le lien de la version stable. Si le lien expire ou si tes messages privés sont fermés, retape": "The link is valid for one hour and can only be used once. After submitting, you’ll get the beta tester role, your Premium key and the stable download link. If the link expires or your direct messages are off, send",
+    "À la fin, envoie": "When your trial ends, send",
+    "sur Discord pour ouvrir le formulaire.": "on Discord to open the form.",
     "Ton avis · Rewind PC": "Your feedback · Rewind PC",
     "Bêta / Retour": "Beta / Feedback",
     "Ton test": "Your test",
@@ -41,7 +46,7 @@
     "Envoyer mon avis": "Send my feedback",
     "Sur Discord, envoie": "On Discord, send",
     ", envoie": ", send",
-    "sans remplir l’option « code »": "with the “code” option left blank",
+    "sans ajouter de code": "on its own",
     ". Copie le code": ". Copy the",
     "que le bot te donne en privé et colle-le dans Rewind.": "code the bot sends you privately and paste it into Rewind.",
     ". Dans Rewind, clique sur « Entrer mon code » et colle le code": ". In Rewind, click “Enter my code” and paste the",
@@ -59,7 +64,7 @@
     "Le fichier officiel est un ZIP. N’installe aucun programme proposé par une publicité.": "The official download is a ZIP. Don’t install any software offered by an ad.",
     "Continuer avec Linkvertise": "Continue with Linkvertise",
     "Déjà sur la bêta ?": "Already using the beta?",
-    "Ferme Rewind et installe la 7.6. Si ton essai a déjà commencé, sa date de fin reste la même.": "Close Rewind and update to 7.6. If your trial has already started, its end time stays the same.",
+    "Ferme Rewind et installe la 7.7. Si ton essai a déjà commencé, sa date de fin reste la même.": "Close Rewind and update to 7.7. If your trial has already started, its end time stays the same.",
     "Rewind PC — Diagnostic de jeux pour Windows": "Rewind PC — Game diagnostics for Windows",
     "Télécharge Rewind et repère les fichiers ajoutés, modifiés ou manquants dans tes jeux PC. Les scans restent sur ton ordinateur.": "Download Rewind to find added, modified or missing files in your PC games. Scans stay on your computer.",
     "Rewind PC — Quel fichier a changé ?": "Rewind PC — Which file changed?",
@@ -155,14 +160,14 @@
     "Pied de page": "Footer",
     "Confidentialité": "Privacy",
     "Retour en haut": "Back to top",
-    "Rewind PC — Bêta ouverte 7.6": "Rewind PC — Open beta 7.6",
-    "Teste la bêta de Rewind sur Windows pendant 24 h. Donne ton avis sur Discord et reçois 30 jours de Premium.": "Try the Rewind beta on Windows for 24 hours. Share feedback on Discord to get 30 days of Premium.",
-    "Teste Rewind pendant 24 h puis donne ton avis sur Discord pour obtenir 30 jours de Premium.": "Try Rewind for 24 hours and give feedback on Discord for 30 days of Premium.",
+    "Rewind PC — Bêta ouverte 7.7": "Rewind PC — Open beta 7.7",
+    "Teste la bêta de Rewind sur Windows pendant 24 h. Remplis le formulaire et reçois 30 jours de Premium.": "Try the Rewind beta on Windows for 24 hours. Complete the feedback form to get 30 days of Premium.",
+    "Teste Rewind pendant 24 h puis remplis le formulaire pour obtenir 30 jours de Premium.": "Try Rewind for 24 hours and complete the feedback form for 30 days of Premium.",
     "Version stable": "Stable version",
-    "Bêta ouverte / 7.6": "Open beta / 7.6",
+    "Bêta ouverte / 7.7": "Open beta / 7.7",
     "Teste Rewind": "Try Rewind",
     "pendant 24 h.": "for 24 hours.",
-    "Essaie le diagnostic et les sauvegardes sur ton PC. Au bout de 24 h, partage ton avis sur Discord pour recevoir": "Test diagnostics and backups on your PC. After 24 hours, share feedback on Discord to get",
+    "Essaie le diagnostic et les sauvegardes sur ton PC. Au bout de 24 h, envoie /avis sur Discord et remplis le formulaire pour recevoir": "Test diagnostics and backups on your PC. After 24 hours, send /avis on Discord and complete the form to get",
     "et le rôle Bêta testeurs.": "and the beta tester role.",
     "30 jours de Premium": "30 days of Premium",
     "Lire l’étape 02 et télécharger": "Read step 02 and download",
@@ -172,7 +177,7 @@
     "pour recevoir ton code de départ.": "to get your start code.",
     "Agrandir la capture de Rewind": "Enlarge the Rewind screenshot",
     "Bêta Rewind sur Windows avec choix de la langue, consignes et bouton pour entrer ton code.": "Rewind beta on Windows with language options, instructions and the button to enter your code.",
-    "Windows / 7.6": "Windows / 7.6",
+    "Windows / 7.7": "Windows / 7.7",
     "Mode d’emploi": "How to test",
     "Du premier scan": "From first scan",
     "à ton avis.": "to feedback.",
@@ -229,12 +234,6 @@
     "suis les instructions d’installation de l’étape 01": "follow the installation instructions in step 01",
     "03 / Retour": "03 / Feedback",
     "Récupère tes 30 jours": "Claim your 30 days",
-    "Après 24 h, copie le code": "After 24 hours, copy the code starting with",
-    "dans Rewind. Sur Discord, tape": "in Rewind. On Discord, type",
-    ", choisis l’option": ", choose the option",
-    "et colle-le. Réponds aux trois questions. Le code est utilisable une seule fois, à la validation du formulaire.": "and paste it. Answer the three questions. The code can be used once and is redeemed when you submit the form.",
-    "Le bot te donne en privé ta clé Premium et le lien de la version stable. Le rôle Bêta testeurs reste sur Discord. Pour retrouver ta clé, retape": "The bot privately sends your Premium key and the stable version link. You keep the beta tester role on Discord. To retrieve your key, type",
-    "sans code.": "again without a code.",
     "Avant de commencer": "Before you start",
     "Installation et compatibilité": "Installation and compatibility",
     "La bêta remplace la bêta précédente. Elle dispose de son propre raccourci et de ses propres sauvegardes, séparés de la version stable. L’installateur est non signé. Windows peut indiquer « Éditeur inconnu ». Si Windows le bloque, garde tes protections actives et signale le message sur Discord.": "This update replaces the previous beta. It has its own shortcut and backups, separate from the stable version. The installer is unsigned. Windows may show “Unknown publisher”. If Windows blocks it, keep your protections on and report the message on Discord.",
@@ -242,7 +241,7 @@
     "Comment fonctionne la récompense ?": "How does the reward work?",
     "Un test par compte Discord et par installation. Les 30 jours de Premium commencent à la validation de ton avis, sans renouvellement automatique. Dans la version stable, choisis « Activer Premium ». Le cadeau ne modifie aucun abonnement existant.": "One trial per Discord account and installation. Your 30 days of Premium start when your feedback is accepted, with no automatic renewal. In the stable version, choose “Activer Premium” (Activate Premium). The reward leaves existing subscriptions unchanged.",
     "Quelles données quittent mon PC ?": "What data leaves my PC?",
-    "Tes scans et sauvegardes restent sur ton PC. Pour vérifier le test et remettre le cadeau, Rewind conserve ton identifiant Discord, un identifiant aléatoire d’installation, les dates, les informations d’activation et de livraison. Le code de fin est supprimé après utilisation. Les réponses vont au salon privé de l’équipe, puis leur texte est supprimé de la base Rewind. Ne mets aucune clé ni information personnelle dans tes réponses.": "Scans and backups stay on your PC. To verify the trial and deliver your reward, Rewind stores your Discord ID, a random installation ID, dates, and activation and delivery details. The finish code is deleted after use. Feedback goes to the team’s private channel, then the text is deleted from the Rewind database. Leave out keys and personal information.",
+    "Tes scans et sauvegardes restent sur ton PC. Pour vérifier le test et remettre le cadeau, Rewind conserve ton identifiant Discord, un identifiant aléatoire d’installation, les dates, les informations d’activation et de livraison. Le lien du formulaire est privé et à usage unique. Les réponses vont au salon privé de l’équipe, puis leur texte est supprimé de la base Rewind. Ne mets aucune clé ni information personnelle dans tes réponses.": "Scans and backups stay on your PC. To verify the trial and deliver your reward, Rewind stores your Discord ID, a random installation ID, dates, and activation and delivery details. The form link is private and can only be used once. Feedback goes to the team’s private channel, then the text is deleted from the Rewind database. Leave out keys and personal information.",
     "Guide de démarrage · Rewind PC": "Getting started · Rewind PC",
     "Installe Rewind, choisis ton dossier de jeu et crée ta première référence. Un guide pour comparer les fichiers de ton jeu sous Windows.": "Install Rewind, choose your game folder and create your first baseline. Learn to compare game files on Windows.",
     "Guide de démarrage": "Getting started",
@@ -416,7 +415,7 @@
   if (language === 'en') {
     const preview = document.querySelector('.beta-picture img');
     if (preview) {
-      preview.src = '/assets/rewind-beta-76-en.png';
+      preview.src = '/assets/rewind-beta-77-en.png';
       preview.parentElement.href = preview.src;
     }
     // The stable Windows version still uses French button names.
