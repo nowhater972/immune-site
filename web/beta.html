@@ -36,6 +36,7 @@
   </style>
   <link rel="stylesheet" href="/language.css">
   <script defer src="/language.js"></script>
+  <script defer src="/liens.js"></script>
   <script defer src="/portal.js"></script>
 </head>
 <body class="page-beta">
@@ -104,7 +105,7 @@
           <p>Avant de remplacer le fichier, va dans <strong>Sauvegardes</strong> et clique sur <strong>Créer une sauvegarde</strong>. Donne-lui un nom et confirme.</p>
           <p>Après le test, sélectionne ta sauvegarde. Clique sur <strong>Comparer</strong>, puis sur <strong>Tout restaurer</strong> pour retrouver le fichier de départ. Tu peux aussi <strong>Annuler la restauration</strong>, même après les 24 h.</p>
         </details>
-        <form class="test-download" action="/Rewind-PC-Beta-7.6.zip" method="get">
+        <form class="test-download" action="/pret-beta.html" method="get">
           <label><input type="checkbox" required> J’ai lu les 4 consignes du test.</label>
           <button type="submit" class="button button-main"><span class="download-icon" aria-hidden="true"></span>Télécharger la bêta</button>
           <p>Une fois le ZIP téléchargé, <a href="#installation">suis les instructions d’installation de l’étape 01</a>.</p>
@@ -126,6 +127,13 @@
   <details><summary>Quelles données quittent mon PC ?</summary><p>Tes scans et sauvegardes restent sur ton PC. Pour vérifier le test et remettre le cadeau, Rewind conserve ton identifiant Discord, un identifiant aléatoire d’installation, les dates, les informations d’activation et de livraison. Le code de fin est supprimé après utilisation. Les réponses vont au salon privé de l’équipe, puis leur texte est supprimé de la base Rewind. Ne mets aucune clé ni information personnelle dans tes réponses.</p></details>
 </section>
 </main>
+<dialog id="beta-gate" class="gate" aria-labelledby="gate-title" aria-describedby="beta-gate-info">
+  <button type="button" class="gate-close" aria-label="Fermer">×</button>
+  <h2 id="gate-title">Avant de télécharger.</h2>
+  <p id="beta-gate-info">La bêta est gratuite. En attendant l’activation de Linkvertise, tu peux accéder directement au ZIP.</p>
+  <div class="gate-choices"><a class="button button-main" href="/pret-beta.html" rel="noopener">Accéder au téléchargement</a></div>
+  <p class="gate-note">Le fichier officiel est un ZIP. N’installe aucun programme proposé par une publicité.</p>
+</dialog>
 <footer class="site-footer">
   <div class="wrap footer-inner">
     <a class="wordmark" href="/" aria-label="Rewind, accueil"><span class="rewind-mark" aria-hidden="true"></span>Rewind</a>

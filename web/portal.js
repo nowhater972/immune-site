@@ -181,8 +181,35 @@ function initHelp() {
   openTarget();
 }
 
+function bindGateClose(dialog) {
+  dialog.querySelector('.gate-close').addEventListener('click', () => dialog.close());
+  dialog.addEventListener('click', event => { if (event.target === dialog) dialog.close(); });
+}
+
+function initBetaGate(form, links) {
+  const dialog = document.getElementById('beta-gate');
+  if (!dialog) return;
+  const target = dialog.querySelector('.gate-choices a');
+  const url = (links.linkvertiseBeta || '').trim();
+  if (/^https:\/\//.test(url) && url !== links.linkvertise) {
+    target.href = url;
+    target.textContent = 'Continuer avec Linkvertise';
+    dialog.querySelector('#beta-gate-info').textContent = 'La bêta est gratuite. Une publicité sur Linkvertise aide à financer Rewind. Tu reviendras ensuite ici pour télécharger le ZIP.';
+    if (window.rewindTranslate) window.rewindTranslate(dialog);
+  }
+  bindGateClose(dialog);
+  // Le navigateur valide la case de l’étape 02 avant de déclencher submit.
+  form.addEventListener('submit', event => {
+    event.preventDefault();
+    if (typeof dialog.showModal === 'function') dialog.showModal();
+    else location.assign(target.href);
+  });
+}
+
 function initGate() {
   const links = window.REWIND_LIENS || {};
+  const betaForm = document.querySelector('form.test-download');
+  if (betaForm) return initBetaGate(betaForm, links);
   const services = [['lootlabs', 'LootLabs'], ['linkvertise', 'Linkvertise']]
     .map(([id, name]) => ({name, url: /^https:\/\//.test(links[id] || '') ? links[id] : ''}));
   const preview = new URLSearchParams(location.search).get('apercu') === '1';
@@ -220,8 +247,7 @@ function initGate() {
   });
   if (window.rewindTranslate) window.rewindTranslate(dialog);
   document.body.append(dialog);
-  dialog.querySelector('.gate-close').addEventListener('click', () => dialog.close());
-  dialog.addEventListener('click', event => { if (event.target === dialog) dialog.close(); });
+  bindGateClose(dialog);
   triggers.forEach(link => link.addEventListener('click', event => {
     if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
     event.preventDefault();
