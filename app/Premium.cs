@@ -46,20 +46,28 @@ static class Data {
     }
 
     // Écrit d'abord à côté, puis remplace : un arrêt brutal ne laisse pas de fichier à moitié écrit.
-    public static void CopyOver(string source, string target) {
-        Directory.CreateDirectory(Path.GetDirectoryName(target));
-        // Un fichier mis en lecture seule par le joueur (fréquent pour les .ini) le reste.
-        bool readOnly = File.Exists(target) && (File.GetAttributes(target) & FileAttributes.ReadOnly) != 0;
-        string temp = target + "." + Guid.NewGuid().ToString("N") + ".rewind";
+    public static void CopyOver(string source, string target, Change expected = null) {
+        string parent = Path.GetDirectoryName(target);
+        Directory.CreateDirectory(parent);
+        string temp = Path.Combine(parent, Guid.NewGuid().ToString("N") + ".rewind");
         try {
             File.Copy(source, temp);
-            if (File.Exists(target)) {
-                File.SetAttributes(target, FileAttributes.Normal);
-                File.Delete(target);
+            File.SetAttributes(temp, FileAttributes.Normal);
+            if (expected != null) expected.CheckCurrent(target);
+            if ((expected != null && expected.Kind == Kind.Missing) || !File.Exists(target)) {
+                File.Move(temp, target);
+                return;
             }
-            File.Move(temp, target);
-            if (readOnly) File.SetAttributes(target, File.GetAttributes(target) | FileAttributes.ReadOnly);
-        } finally { if (File.Exists(temp)) { File.SetAttributes(temp, FileAttributes.Normal); File.Delete(temp); } }
+            // Ne jamais effacer la cible avant que le remplacement ait réussi.
+            var attr = File.GetAttributes(target);
+            bool readOnly = (attr & FileAttributes.ReadOnly) != 0;
+            if (readOnly) File.SetAttributes(target, attr & ~FileAttributes.ReadOnly);
+            try { File.Replace(temp, target, null); }
+            finally {
+                if (readOnly && File.Exists(target))
+                    File.SetAttributes(target, File.GetAttributes(target) | FileAttributes.ReadOnly);
+            }
+        } finally { Remove(temp); }
     }
 
     public static List<string> Walk(string prefix, ref int unreadable, Action<string> progress) {
@@ -93,7 +101,16 @@ sealed class Save {
 
 enum Kind { Added, Modified, Missing }
 
-sealed class Change { public string Rel; public Kind Kind; public Entry Old; public long Size; }
+sealed class Change {
+    public string Rel, CurrentHash; public Kind Kind; public Entry Old; public long Size;
+    // Le jeu peut avoir réécrit un réglage entre la comparaison et la confirmation.
+    public void CheckCurrent(string path) {
+        bool stale = Kind == Kind.Missing
+            ? File.Exists(path) || Directory.Exists(path)
+            : !File.Exists(path) || Data.Hash(path) != CurrentHash;
+        if (stale) throw new IOException("Le dossier a changé depuis la comparaison. Ferme le jeu, puis compare à nouveau.");
+    }
+}
 
 static class Saves {
     public const long DefaultLimit = 25L * 1024 * 1024;
@@ -182,11 +199,15 @@ static class Saves {
             string line;
             while ((line = r.ReadLine()) != null) {
                 var a = line.Split('\t');
-                if (a.Length != 4 || a[1].Length != 64) throw new IOException("Sauvegarde illisible.");
-                var e = new Entry { Rel = Data.UnB64(a[0]), Hash = a[1], Size = long.Parse(a[2]), Stored = a[3] == "1" };
+                long size;
+                if (a.Length != 4 || a[1].Length != 64 || !Regex.IsMatch(a[1], @"\A[0-9A-F]{64}\z")
+                    || !long.TryParse(a[2], out size) || size < 0 || (a[3] != "0" && a[3] != "1"))
+                    throw new IOException("Sauvegarde illisible.");
+                var e = new Entry { Rel = Data.UnB64(a[0]), Hash = a[1], Size = size, Stored = a[3] == "1" };
                 if (!e.Stored) save.NotCopied++;
                 save.Files.Add(e.Rel, e);
             }
+            if (save.Files.Count == 0) throw new IOException("Sauvegarde illisible.");
             return save;
         }
     }
@@ -214,8 +235,9 @@ static class Saves {
             string rel = path.Substring(prefix.Length); seen.Add(rel);
             try {
                 Entry old; long size = new FileInfo(path).Length;
-                if (!save.Files.TryGetValue(rel, out old)) changes.Add(new Change { Rel = rel, Kind = Kind.Added, Size = size });
-                else if (size != old.Size || Data.Hash(path) != old.Hash) changes.Add(new Change { Rel = rel, Kind = Kind.Modified, Old = old, Size = size });
+                string hash = Data.Hash(path);
+                if (!save.Files.TryGetValue(rel, out old)) changes.Add(new Change { Rel = rel, Kind = Kind.Added, Size = size, CurrentHash = hash });
+                else if (size != old.Size || hash != old.Hash) changes.Add(new Change { Rel = rel, Kind = Kind.Modified, Old = old, Size = size, CurrentHash = hash });
             } catch (Exception e) { if (!Data.Expected(e)) throw; bad++; }
         }
         if (bad == 0)
@@ -235,7 +257,7 @@ static class Restore {
 
     public static int Apply(string dir, IEnumerable<Change> changes, List<string> failures) {
         string prefix = Data.Prefix(dir);
-        string undo = Path.Combine(Folder(prefix), DateTime.Now.ToString("yyyyMMdd-HHmmss-fff"));
+        string undo = Path.Combine(Folder(prefix), DateTime.Now.ToString("yyyyMMdd-HHmmss-fffffff",System.Globalization.CultureInfo.InvariantCulture) + "-" + Guid.NewGuid().ToString("N"));
         Directory.CreateDirectory(undo);
         int done = 0, n = 0;
         using (var journal = new StreamWriter(Path.Combine(undo, "journal.txt"))) {
@@ -245,14 +267,20 @@ static class Restore {
                 try {
                     string target = Data.Resolve(prefix, c.Rel), blob = Saves.Blob(c.Old.Hash), backup = "-";
                     if (Data.Hash(blob) != c.Old.Hash) throw new IOException("La copie sauvegardée est abîmée.");
-                    if (File.Exists(target)) { backup = (n++).ToString(); Data.CopyOver(target, Path.Combine(undo, backup)); }
+                    c.CheckCurrent(target);
+                    if (c.Kind != Kind.Missing) {
+                        backup = (n++).ToString();
+                        string prior = Path.Combine(undo, backup);
+                        Data.CopyOver(target, prior);
+                        c.CheckCurrent(prior);
+                    }
                     journal.WriteLine(Data.B64(c.Rel) + "\t" + backup + "\t" + c.Old.Hash);
-                    Data.CopyOver(blob, target);
+                    Data.CopyOver(blob, target, c);
                     done++;
                 } catch (Exception e) { if (!Data.Expected(e)) throw; failures.Add(c.Rel + " : " + e.Message); }
             }
         }
-        if (done == 0 && n == 0) Data.RemoveFolder(undo);
+        if (done == 0) Data.RemoveFolder(undo);
         var old = History(prefix);
         for (int i = 0; i < old.Count - 5; i++) Data.RemoveFolder(old[i]);
         return done;
@@ -476,17 +504,18 @@ sealed class Hunt {
                 foreach (var c in target) {
                     string file = Data.Resolve(prefix, c.Rel);
                     string backup = c.Kind == Kind.Missing ? "-" : (n++).ToString();
-                    journal.WriteLine(Data.B64(c.Rel) + "\t" + backup + "\t" + (c.Old == null ? "-" : c.Old.Hash));
+                    c.CheckCurrent(file);
                     if (backup != "-") {
                         string copy = Path.Combine(Folder, backup);
                         Data.CopyOver(file, copy);
-                        if (Data.Hash(copy) != Data.Hash(file)) throw new IOException("Copie de sécurité incorrecte : " + c.Rel);
+                        c.CheckCurrent(copy);
                     }
+                    if (c.Old != null && Data.Hash(Saves.Blob(c.Old.Hash)) != c.Old.Hash)
+                        throw new IOException("La copie sauvegardée est abîmée : " + c.Rel);
+                    c.CheckCurrent(file);
+                    journal.WriteLine(Data.B64(c.Rel) + "\t" + backup + "\t" + (c.Old == null ? "-" : c.Old.Hash));
                     if (c.Kind == Kind.Added) Data.Remove(file);
-                    else {
-                        if (Data.Hash(Saves.Blob(c.Old.Hash)) != c.Old.Hash) throw new IOException("La copie sauvegardée est abîmée : " + c.Rel);
-                        Data.CopyOver(Saves.Blob(c.Old.Hash), file);
-                    }
+                    else Data.CopyOver(Saves.Blob(c.Old.Hash), file, c);
                     reverted.Add(c);
                 }
             }
@@ -497,6 +526,11 @@ sealed class Hunt {
     }
 
     // Peut être relancé autant de fois que nécessaire. Le journal reste tant qu'un fichier manque.
+    static void Preserve(string file) {
+        // Le jeu a pu régénérer ce fichier pendant un essai.
+        Data.CopyOver(file, Path.Combine(Folder, "garde-" + Guid.NewGuid().ToString("N") + Path.GetExtension(file)));
+    }
+
     public static bool RestoreAll(List<string> failures) {
         if (!Pending) return true;
         var lines = File.ReadAllLines(Journal);
@@ -512,11 +546,15 @@ sealed class Hunt {
                     string backup = Path.Combine(Folder, a[1]);
                     if (File.Exists(backup)) {
                         // Fichier resté intact (écriture refusée par Windows) : rien à recopier.
-                        if (!File.Exists(file) || Data.Hash(file) != Data.Hash(backup)) Data.CopyOver(backup, file);
+                        string current = File.Exists(file) ? Data.Hash(file) : null;
+                        if (current != Data.Hash(backup)) {
+                            if (current != null && current != a[2]) Preserve(file);
+                            Data.CopyOver(backup, file);
+                        }
                         Data.Remove(backup);
                     }
                 } else if (File.Exists(file)) {
-                    if (Data.Hash(file) != a[2]) Data.CopyOver(file, Path.Combine(Folder, "garde-" + Guid.NewGuid().ToString("N") + Path.GetExtension(file)));
+                    if (Data.Hash(file) != a[2]) Preserve(file);
                     Data.Remove(file);
                 }
             } catch (Exception e) { if (!Data.Expected(e)) throw; ok = false; failures.Add(rel + " : " + e.Message); }

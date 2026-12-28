@@ -54,10 +54,13 @@ class Rewind : Form {
         activate=Ui.Button(premium,"Activer Premium",delegate {using(var f=new ActivationForm())f.ShowDialog(this);RefreshPremium();});
         RefreshPremium();
         status.AutoSize=true;panel.Controls.Add(status);
+        var rows=new List<string[]>();
+        report.VirtualMode=true;
+        report.RetrieveVirtualItem+=(s,e)=>{e.Item=new ListViewItem(rows[e.ItemIndex]);};
         report.Dock=DockStyle.Fill;report.View=View.Details;report.FullRowSelect=true;report.GridLines=true;
         report.Columns.Add("État",110);report.Columns.Add("Fichier",240);report.Columns.Add("Explication",430); panel.Controls.Add(report);
         choose.Click+=delegate {using(var d=new FolderBrowserDialog {Description="Dossier d’installation du jeu",ShowNewFolderButton=false}) if(d.ShowDialog()==DialogResult.OK) {
-            root=Path.GetFullPath(d.SelectedPath);folder.Text=root;report.Items.Clear();status.Text="Dossier sélectionné.";scan.Enabled=save.Enabled=true;}};
+            root=Path.GetFullPath(d.SelectedPath);folder.Text=root;report.VirtualListSize=0;status.Text="Dossier sélectionné.";scan.Enabled=save.Enabled=true;}};
         scan.Click+=delegate {Start(false);};save.Click+=delegate {
             if(MessageBox.Show("Le jeu fonctionne avec cette installation ? Rewind enregistrera son état comme référence pour ce dossier, en remplaçant le relevé précédent.","Créer une référence",MessageBoxButtons.YesNo)==DialogResult.Yes) Start(true);};
         worker.WorkerReportsProgress=true;
@@ -65,7 +68,7 @@ class Rewind : Form {
         worker.ProgressChanged+=(s,e)=>{status.Text=(string)e.UserState;};
         worker.RunWorkerCompleted+=(s,e)=>{choose.Enabled=scan.Enabled=save.Enabled=true;
             if(e.Error!=null) {status.Text="Scan interrompu : "+e.Error.Message;return;}
-            var r=(Result)e.Result; report.BeginUpdate();try {foreach(var row in r.Rows)report.Items.Add(new ListViewItem(row));}finally{report.EndUpdate();} status.Text=r.Summary;
+            var r=(Result)e.Result; rows=r.Rows;report.VirtualListSize=rows.Count;report.Invalidate(); status.Text=r.Summary;
         };
     }
     Button activate;
@@ -74,8 +77,8 @@ class Rewind : Form {
         if(!Licensing.Active) using(var f=new ActivationForm())f.ShowDialog(this);
         RefreshPremium();return Licensing.Active;
     }
-    void Start(bool snapshot) {report.Items.Clear();choose.Enabled=save.Enabled=scan.Enabled=false; status.Text="Lecture en cours…"; worker.RunWorkerAsync(snapshot);}
-    internal sealed class Result {public List<string[]> Rows=new List<string[]>(); public string Summary;public int Total;public void Add(string kind,string file,string why){Total++;if(Rows.Count<2500) Rows.Add(new[]{kind,file,why});}}
+    void Start(bool snapshot) {report.VirtualListSize=0;choose.Enabled=save.Enabled=scan.Enabled=false; status.Text="Lecture en cours…"; worker.RunWorkerAsync(snapshot);}
+    internal sealed class Result {public List<string[]> Rows=new List<string[]>(); public string Summary;public int Total;public void Add(string kind,string file,string why){Total++;Rows.Add(new[]{kind,file,why});}}
     static string Digest(Stream input) {using(var h=SHA256.Create())return BitConverter.ToString(h.ComputeHash(input)).Replace("-","");}
     static string Key(string p) {using(var s=new MemoryStream(Encoding.UTF8.GetBytes(p.ToUpperInvariant())))return Digest(s);}
     static Dictionary<string,string> ReadReference(string file) {
@@ -84,11 +87,11 @@ class Rewind : Form {
     }
     internal static Result Inspect(string dir,bool snapshot,Action<string> progress) {
         var r=new Result();string prefix=Path.GetFullPath(dir).TrimEnd(Path.DirectorySeparatorChar)+Path.DirectorySeparatorChar;
-        if(Home.StartsWith(prefix,StringComparison.OrdinalIgnoreCase))throw new IOException("Choisis le dossier du jeu plutôt que son dossier parent.");
+        if(Data.Prefix(Home).StartsWith(prefix,StringComparison.OrdinalIgnoreCase))throw new IOException("Choisis le dossier du jeu plutôt que son dossier parent.");
         var file=Path.Combine(Home,"References",Key(prefix)+".txt");
         bool compare=!snapshot&&File.Exists(file);
         var old=compare?ReadReference(file):new Dictionary<string,string>(StringComparer.OrdinalIgnoreCase);
-        var seen=new Dictionary<string,string>(StringComparer.OrdinalIgnoreCase); var stack=new Stack<string>();stack.Push(dir);
+        var seen=new Dictionary<string,string>(StringComparer.OrdinalIgnoreCase); var stack=new Stack<string>();stack.Push(prefix);
         string title="Dossier « "+Path.GetFileName(prefix.TrimEnd(Path.DirectorySeparatorChar))+" »";int identified=0;
         foreach(var p in Profiles) if(File.Exists(Path.Combine(dir,p[1]))) {title=p[0];identified++;
             for(int i=2;i<p.Length;i++) if(!File.Exists(Path.Combine(dir,p[i]))) r.Add("À vérifier",p[i],"Ce fichier repère est habituel pour cette édition. Vérifie la version dans le lanceur.");}
@@ -119,7 +122,7 @@ class Rewind : Form {
                 try {using(var w=new StreamWriter(temp,false,new UTF8Encoding(false)))foreach(var p in seen)w.WriteLine(Convert.ToBase64String(Encoding.UTF8.GetBytes(p.Key))+"\t"+p.Value);
                     if(File.Exists(file))File.Replace(temp,file,null);else File.Move(temp,file);}finally{if(File.Exists(temp))File.Delete(temp);}note="Référence enregistrée sur ce PC.";}
         }
-        r.Summary=title+" • "+count+" fichiers • "+r.Total+" observations. "+note+(compare&&incomplete?" Lecture partielle : recherche des fichiers manquants suspendue.":"")+(r.Total>2500?" Affichage limité à 2 500 lignes.":"");return r;
+        r.Summary=title+" • "+count+" fichiers • "+r.Total+" observations. "+note+(compare&&incomplete?" Lecture partielle : recherche des fichiers manquants suspendue.":"");return r;
     }
     static void Install() {
         if(MessageBox.Show("Installer Rewind pour ton compte Windows et créer un raccourci dans Démarrer ?","Installer Rewind PC",MessageBoxButtons.YesNo,MessageBoxIcon.Question)!=DialogResult.Yes)return;

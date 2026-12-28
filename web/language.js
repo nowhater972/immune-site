@@ -16,6 +16,8 @@
   // Original markup is the French fallback. Only translate authored text and labels.
   // Never rewrite hrefs to downloads, input values, order codes, or executable paths.
   const english = {
+    "Déjà sur la bêta ?": "Already using the beta?",
+    "Ferme Rewind et installe la 7.5 avant de restaurer des fichiers. Ton essai continue.": "Close Rewind and update to 7.5 before restoring files. Your trial continues.",
     "Rewind PC — Diagnostic de jeux pour Windows": "Rewind PC — Game diagnostics for Windows",
     "Télécharge Rewind et repère les fichiers ajoutés, modifiés ou manquants dans tes jeux PC. Les scans restent sur ton ordinateur.": "Download Rewind to find added, modified or missing files in your PC games. Scans stay on your computer.",
     "Rewind PC — Quel fichier a changé ?": "Rewind PC — Which file changed?",
@@ -111,11 +113,11 @@
     "Pied de page": "Footer",
     "Confidentialité": "Privacy",
     "Retour en haut": "Back to top",
-    "Rewind PC — Bêta ouverte 7.4": "Rewind PC — Open beta 7.4",
+    "Rewind PC — Bêta ouverte 7.5": "Rewind PC — Open beta 7.5",
     "Teste la bêta de Rewind sur Windows pendant 5 jours. Donne ton avis sur Discord et reçois 30 jours de Premium.": "Try the Rewind beta on Windows for 5 days. Share feedback on Discord to get 30 days of Premium.",
     "Teste Rewind pendant 5 jours puis donne ton avis sur Discord pour obtenir 30 jours de Premium.": "Try Rewind for 5 days and give feedback on Discord for 30 days of Premium.",
     "Version stable": "Stable version",
-    "Bêta ouverte / 7.4": "Open beta / 7.4",
+    "Bêta ouverte / 7.5": "Open beta / 7.5",
     "Teste Rewind": "Try Rewind",
     "pendant 5 jours.": "for 5 days.",
     "Essaie le diagnostic et les sauvegardes sur ton PC. À la fin des 5 jours, partage ton avis sur Discord pour recevoir": "Test diagnostics and backups on your PC. After 5 days, share feedback on Discord to get",
@@ -123,12 +125,12 @@
     "30 jours de Premium": "30 days of Premium",
     "Lire l’étape 02 et télécharger": "Read step 02 and download",
     "Ouvrir Discord": "Open Discord",
-    "ZIP · 681 Kio": "ZIP · 681 KiB",
+    "ZIP · 682 Kio": "ZIP · 682 KiB",
     "Sur Discord, tape": "On Discord, type",
     "pour recevoir ton code de départ.": "to get your start code.",
     "Agrandir la capture de Rewind": "Enlarge the Rewind screenshot",
     "Bêta Rewind sur Windows avec choix de la langue, consignes et bouton pour entrer ton code.": "Rewind beta on Windows with language options, instructions and the button to enter your code.",
-    "Windows / 7.4": "Windows / 7.4",
+    "Windows / 7.5": "Windows / 7.5",
     "Mode d’emploi": "How to test",
     "Du premier scan": "From first scan",
     "à ton avis.": "to feedback.",
@@ -248,7 +250,7 @@
     "Téléchargement officiel": "Official download",
     "pour Windows.": "for Windows.",
     "Installe l’application sur le PC où se trouvent tes jeux. Tes fichiers sont analysés directement sur cet ordinateur.": "Install the app on the PC where you keep your games. It scans your files locally.",
-    "62,0 Kio": "62.0 KiB",
+    "63,0 Kio": "63.0 KiB",
     "Tester la bêta pendant 5 jours": "Try the beta for 5 days",
     "Copier le lien pour mon PC": "Copy link for my PC",
     "Informations sur l’installateur": "Installer details",
@@ -328,8 +330,8 @@
     "prêt.": "all set.",
     "Merci d’avoir soutenu Rewind. Télécharge ton installateur, puis ouvre-le sur le PC où se trouvent tes jeux.": "Thanks for supporting Rewind. Download the installer and open it on the PC where you keep your games.",
     "Télécharger Rewind-Setup.exe": "Download Rewind-Setup.exe",
-    "Merci pour ton achat · Rewind PC": "Thanks for your purchase · Rewind PC",
-    "Merci pour ton achat !": "Thanks for your purchase!",
+    "Ta commande · Rewind PC": "Your order · Rewind PC",
+    "Ta commande": "Your order",
     "Vérification de ton paiement… Cela peut prendre une minute.": "Checking your payment… This can take a minute.",
     "Va sur notre Discord pour recevoir ta clé d’activation.": "Join our Discord server to get your activation key.",
     "Copie ton code. Sur le Discord, ouvre": "Copy your code. On Discord, open",
@@ -372,7 +374,7 @@
   if (language === 'en') {
     const preview = document.querySelector('.beta-picture img');
     if (preview) {
-      preview.src = '/assets/rewind-beta-74-en.png';
+      preview.src = '/assets/rewind-beta-75-en.png';
       preview.parentElement.href = preview.src;
     }
     // The stable Windows version still uses French button names.
