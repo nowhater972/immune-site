@@ -1,6 +1,7 @@
 'use strict';
 
 (() => {
+  const isEn = document.documentElement.lang === 'en';
   const api = 'https://immune-backend.onrender.com/rewind/checkout';
   const button = document.getElementById('buy-premium');
   const note = document.getElementById('buy-note');
@@ -12,19 +13,23 @@
     .then((response) => response.json())
     .then((status) => {
       if (!status.configured) return;
-      const amount = new Intl.NumberFormat('fr-FR', {style: 'currency', currency: status.currency,
+      const amount = new Intl.NumberFormat(isEn ? 'en-GB' : 'fr-FR', {style: 'currency', currency: status.currency,
         minimumFractionDigits: status.amount % 100 ? 2 : 0}).format(status.amount / 100);
-      const units = {day: 'jour', week: 'semaine', month: 'mois', year: 'an'};
-      const every = status.interval_count > 1 ? `tous les ${status.interval_count} ` : 'par ';
-      price.textContent = `${amount} ${every}${units[status.interval] || status.interval}`;
-      if (status.test) note.textContent = 'Mode test : aucun argent n’est prélevé pour le moment.';
+      const units = isEn ? {day:'day',week:'week',month:'month',year:'year'} : {day: 'jour', week: 'semaine', month: 'mois', year: 'an'};
+      const count = status.interval_count;
+      const unit = units[status.interval] || status.interval;
+      const suffix = isEn
+        ? (count > 1 ? `every ${count} ${unit}s` : `per ${unit}`)
+        : (count > 1 ? `tous les ${count} ${unit}${unit === 'mois' ? '' : 's'}` : `par ${unit}`);
+      price.textContent = amount + ' ' + suffix;
+      if (status.test) note.textContent = (isEn ? 'Test mode. You won’t be charged.' : 'Mode test : aucun argent n’est prélevé pour le moment.');
     })
     .catch(() => {});
 
   button.addEventListener('click', async () => {
     button.disabled = true;
     const before = note.textContent;
-    note.textContent = 'Ouverture du paiement sécurisé…';
+    note.textContent = (isEn ? 'Opening secure checkout…' : 'Ouverture du paiement sécurisé…');
     try {
       const response = await fetch(api, {method: 'POST', credentials: 'omit'});
       if (!response.ok) throw new Error();
@@ -32,7 +37,7 @@
       if (url.origin !== 'https://checkout.stripe.com') throw new Error();
       location.assign(url.href);
     } catch {
-      note.textContent = 'Le paiement ne s’ouvre pas. Réessaie dans une minute.';
+      note.textContent = (isEn ? 'Couldn’t open checkout. Try again in a minute.' : 'Le paiement ne s’ouvre pas. Réessaie dans une minute.');
       button.disabled = false;
     }
   });

@@ -1,5 +1,7 @@
 'use strict';
 
+const isEn = document.documentElement.lang === 'en';
+
 function initNavigation() {
   const menu = document.querySelector('.mobile-menu');
   if (!menu) return;
@@ -112,7 +114,7 @@ function initGuide() {
   function update(persist) {
     const done = checks.filter(c => c.checked).map(c => c.dataset.guide);
     meter.value = done.length;
-    label.textContent = done.length === checks.length ? 'Guide terminé.' : done.length + ' / ' + checks.length + ' étapes terminées';
+    label.textContent = done.length === checks.length ? (isEn ? 'Guide complete.' : 'Guide terminé.') : done.length + ' / ' + checks.length + (isEn ? ' steps completed' : ' étapes terminées');
     reset.hidden = !done.length;
     if (persist) {
       try { localStorage.setItem(key, JSON.stringify(done)); } catch { /* Session-only progress. */ }
@@ -153,7 +155,7 @@ function initHelp() {
       matches += visible;
     }
     empty.hidden = matches !== 0;
-    count.textContent = terms.length ? (matches + (matches > 1 ? ' réponses' : ' réponse')) : '';
+    count.textContent = terms.length ? (matches + (isEn ? (matches === 1 ? ' answer' : ' answers') : (matches > 1 ? ' réponses' : ' réponse'))) : '';
   }
   function openTarget() {
     const target = document.getElementById(location.hash.slice(1));
@@ -209,13 +211,14 @@ function initGate() {
     if (service.url) {
       item.href = service.url;
       item.rel = 'noopener';
-      item.textContent = 'Continuer avec ' + service.name;
+      item.textContent = (isEn ? 'Continue with ' : 'Continuer avec ') + service.name;
     } else {
-      item.textContent = service.name + ' : lien à ajouter';
+      item.textContent = service.name + (isEn ? ' — link coming soon' : ' : lien à ajouter');
       item.setAttribute('aria-disabled', 'true');
     }
     choices.append(item);
   });
+  if (window.rewindTranslate) window.rewindTranslate(dialog);
   document.body.append(dialog);
   dialog.querySelector('.gate-close').addEventListener('click', () => dialog.close());
   dialog.addEventListener('click', event => { if (event.target === dialog) dialog.close(); });
@@ -238,10 +241,10 @@ function initDownloads() {
       message.setAttribute('role', 'status');
       const guide = document.createElement('a');
       guide.href = '/guide.html#installation';
-      guide.textContent = 'Ouvrir le guide d’installation ↗';
+      guide.textContent = (isEn ? 'Open the installation guide ↗' : 'Ouvrir le guide d’installation ↗');
       receipt.append(message, guide);
       area.append(receipt);
-      message.textContent = 'Téléchargement demandé. Sur ton PC, ouvre Rewind-Setup.exe.';
+      message.textContent = (isEn ? 'Download requested. Open Rewind-Setup.exe on your PC.' : 'Téléchargement demandé. Sur ton PC, ouvre Rewind-Setup.exe.');
     });
   });
 }
@@ -255,12 +258,12 @@ function initCopy() {
     const url = new URL('/telecharger.html', location.href).href;
     try {
       await navigator.clipboard.writeText(url);
-      output.textContent = 'Lien du téléchargement copié.';
+      output.textContent = (isEn ? 'Download link copied.' : 'Lien du téléchargement copié.');
     } catch {
       const link = document.createElement('a');
       link.href = url;
       link.textContent = url;
-      output.replaceChildren('Lien à copier : ', link);
+      output.replaceChildren((isEn ? 'Copy this link — ' : 'Lien à copier : '), link);
     }
   });
 }
