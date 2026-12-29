@@ -362,3 +362,13 @@ details[open] > summary .chev, .faq-group details[open] summary::after { transfo
 .gate-choices [aria-disabled] { opacity: .55; }
 .gate .gate-note { font-size: .8rem; }
 .gate-close { position: absolute; top: 10px; right: 12px; width: 40px; height: 40px; background: transparent; font-size: 1.7rem; line-height: 1; }
+
+/* Notice shown before the ad choices and before either direct download. */
+.win-note { margin:18px 0; max-width:32rem; padding:12px 14px; border-left:3px solid var(--orange); background:#ff702410; text-align:left; font:400 .86rem/1.5 var(--body); color:var(--text); overflow-wrap:anywhere }
+.win-note strong, .win-note a, .win-guide { display:block }
+.win-note a, .win-guide a { margin-top:5px; font-weight:700; color:#ff965e; text-decoration:underline; text-underline-offset:3px }
+.test-download .win-note { color:var(--paper-ink); background:#ab3b0d0a; border-color:var(--copper) }
+.test-download .win-note a { color:#943400 }
+.win-guide a { color:inherit }
+.gate { max-height:calc(100dvh - 28px); overflow:auto; overscroll-behavior:contain }
+@media (max-width:480px) { .gate { padding:18px } .gate .win-note { font-size:.82rem; padding:10px 12px } .gate .gate-choices { margin:16px 0 } .gate .gate-choices .button { padding:12px 8px; white-space:normal; text-align:center } }

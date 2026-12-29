@@ -174,10 +174,11 @@ function initGate() {
   const dialog = document.createElement('dialog');
   dialog.className = 'gate';
   dialog.setAttribute('aria-labelledby', 'gate-title');
-  dialog.setAttribute('aria-describedby', 'gate-info');
+  dialog.setAttribute('aria-describedby', 'gate-info gate-win');
   dialog.innerHTML = '<button type="button" class="gate-close" aria-label="Fermer">×</button>' +
     '<h2 id="gate-title"></h2>' +
     '<p id="gate-info"></p>' +
+    '<aside class="win-note" id="gate-win"><strong>Rewind n’est pas signé. Windows peut afficher « Éditeur inconnu ».</strong> <span>Garde tes protections activées.</span> <a href="/windows.html" target="_blank" rel="noopener noreferrer">Comprendre l’alerte et vérifier le fichier</a></aside>' +
     '<div class="gate-choices"></div>' +
     '<p class="gate-note"></p>';
   dialog.querySelector('h2').textContent = services.length > 1 ? 'Choisis ton lien.' : 'Avant de télécharger.';
@@ -202,6 +203,7 @@ function initGate() {
     }
     choices.append(item);
   });
+  dialog.querySelector('#gate-win a').href = '/windows.html?lang=' + (isEn ? 'en' : 'fr');
   if (window.rewindTranslate) window.rewindTranslate(dialog);
   document.body.append(dialog);
   bindGateClose(dialog);
@@ -235,7 +237,7 @@ function initDownloads() {
       guide.textContent = (isEn ? 'Open the installation guide ↗' : 'Ouvrir le guide d’installation ↗');
       receipt.append(message, guide);
       area.append(receipt);
-      message.textContent = (isEn ? 'Download requested. Open Rewind-Setup.exe on your PC.' : 'Téléchargement demandé. Sur ton PC, ouvre Rewind-Setup.exe.');
+      message.textContent = (isEn ? 'Download requested. Check Rewind-Setup.exe before opening it.' : 'Téléchargement demandé. Vérifie Rewind-Setup.exe avant de l’ouvrir.');
     });
   });
 }

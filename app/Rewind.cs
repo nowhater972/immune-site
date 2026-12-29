@@ -203,7 +203,7 @@ internal static class WindowTheme {
         // Les couleurs personnalisées peuvent être indisponibles sur les anciennes versions.
         if(set(CaptionColor, highContrast ? DefaultColor : NativeColor(0x141414)) < 0)return;
         set(TextColor, highContrast ? DefaultColor : NativeColor(active ? 0xff8953 : 0xb9b5b0));
-        set(BorderColor, highContrast ? DefaultColor : NativeColor(active ? 0xff692c : 0x563323));
+        set(BorderColor, highContrast ? DefaultColor : NativeColor(0x000000));
     }
     internal static void Attach(Form form) {
         if(Environment.OSVersion.Platform!=PlatformID.Win32NT)return;

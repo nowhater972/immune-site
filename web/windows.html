@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#141414">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'">
+  <title>Alerte Windows et vérification du fichier | Rewind PC</title>
+  <link rel="icon" href="/assets/rewind-icon.png">
+  <link rel="stylesheet" href="/portal.css">
+  <link rel="stylesheet" href="/language.css">
+  <link rel="stylesheet" href="/windows.css">
+  <script defer src="/language.js"></script>
+  <script defer src="/windows.js"></script>
+</head>
+<body class="win">
+<a class="skip" href="#contenu">Aller au contenu</a>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="wordmark" href="/" aria-label="Rewind, accueil"><span class="rewind-mark" aria-hidden="true"></span>Rewind</a>
+    <a class="win-help" href="/aide.html">Aide</a>
+    <span class="mobile-menu" hidden></span>
+  </div>
+</header>
+<main id="contenu" class="wrap">
+  <section class="win-main" aria-labelledby="titre">
+    <div class="win-text">
+      <p class="eyebrow"><span class="track-icon" aria-hidden="true"></span> Installation Windows</p>
+      <h1 id="titre">Éditeur <span class="ink-orange">inconnu ?</span></h1>
+      <p class="win-lead">Windows peut afficher « Windows a protégé votre ordinateur » ou « Application non reconnue » quand tu ouvres Rewind.</p>
+      <p>Les installateurs de Rewind ne sont pas signés. Windows ne peut donc pas confirmer l’identité de l’éditeur. SmartScreen peut aussi manquer d’informations sur ce fichier.</p>
+      <p class="win-stop"><strong>Une menace est signalée ?</strong> N’ouvre pas le fichier. En cas de doute ou de blocage, laisse les protections actives et demande de l’aide.</p>
+    </div>
+    <section class="win-check" aria-labelledby="verif">
+      <div class="win-meta"><svg width="26" height="30" viewBox="0 0 26 30" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 2h13l7 7v19H3Z M15 2v8h8 M8 16h10 M8 21h7"/></svg><span>Standard &amp; Bêta 7.8</span></div>
+      <h2 id="verif">Vérifie ton fichier</h2>
+      <p id="aide-verif">Choisis le ZIP ou l’installateur sur ton appareil. La comparaison se fait ici, sans envoyer ni lancer ton fichier.</p>
+      <label id="pick" hidden>
+        <span class="button button-main"><span>Choisir un fichier</span><span aria-hidden="true">＋</span></span>
+        <input id="file" type="file" accept=".exe,.zip" aria-describedby="aide-verif">
+      </label>
+      <p id="result" role="status" aria-live="polite" aria-atomic="true"></p>
+      <noscript>La vérification automatique nécessite JavaScript. Tu peux consulter les empreintes ci-dessous.</noscript>
+      <p class="win-fine">Un résultat identique confirme que le fichier correspond à la version indiquée. Cela ne garantit pas l’absence de virus.</p>
+      <details>
+        <summary>Voir les empreintes SHA-256</summary>
+        <dl id="manifest">
+          <dt data-bytes="73728">Rewind-Setup.exe</dt><dd><code>4d629b4ac6269b743a5c06c43fbac63d7f8801557c743d49bd0faa89b187ace5</code></dd>
+          <dt data-bytes="703414">Rewind-PC-Beta-7.8.zip</dt><dd><code>4b7811afa1059d298eee59ecaf1f533bc9ae64daf66bc0b472aaaf21a54442ed</code></dd>
+          <dt data-bytes="1173504">Rewind-Setup-Beta.exe</dt><dd><code>fdb9ae744bc435c459b6e3afe6c72ef877f7eb599e6e65b2a14f087762d5fd65</code></dd>
+        </dl>
+      </details>
+    </section>
+  </section>
+  <section class="win-method">
+    <h2>Avant de l’ouvrir<span class="ink-orange">.</span></h2>
+    <ol>
+      <li><h3>Vérifie l’adresse</h3><p>Après la publicité, reviens sur <a href="/">rewind-pc.vercel.app</a>. N’installe aucun programme proposé par une annonce.</p></li>
+      <li><h3>Compare la bonne version</h3><p>Pour Standard, choisis <code>Rewind-Setup.exe</code>. Pour la bêta, vérifie d’abord <code>Rewind-PC-Beta-7.8.zip</code>, puis <code>Rewind-Setup-Beta.exe</code> une fois extrait.</p></li>
+      <li><h3>Lance une analyse antivirus</h3><p>Fais un clic droit sur le fichier et choisis « Analyser avec Microsoft Defender ». Sur Windows 11, ouvre d’abord « Afficher d’autres options » si nécessaire.</p></li>
+    </ol>
+  </section>
+  <footer class="win-contact">
+    <p>Besoin d’aide ? <a href="mailto:rewindpro.official@gmail.com">rewindpro.official@gmail.com</a></p>
+    <a href="https://support.microsoft.com/fr-fr/windows/experience/scan-an-item-with-windows-security" rel="noopener noreferrer" target="_blank">Aide Microsoft ↗</a>
+  </footer>
+</main>
+</body>
+</html>

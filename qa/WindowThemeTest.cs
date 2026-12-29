@@ -24,7 +24,7 @@ static class WindowThemeTest {
             Check(values.Count==4 && values[20]==1,"Mode sombre");
             Check(values[35]==0x141414,"Fond noir");
             Check(values[36]==(active?0x5389ff:0xb0b5b9),"Titre");
-            Check(values[34]==(active?0x2c69ff:0x233356),"Bordure");
+            Check(values[34]==0x000000,"Bordure noire");
             values.Clear();
             apply.Invoke(null,new object[]{active,true,set});
             Check(values[20]==0 && values[35]==-1 && values[36]==-1 && values[34]==-1,"Contraste du système");
