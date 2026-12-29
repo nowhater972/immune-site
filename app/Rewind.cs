@@ -33,6 +33,7 @@ class Rewind : Form {
         new[]{"GTA V Legacy","GTA5.exe","PlayGTAV.exe","update/update.rpf"}
     };
     public Rewind() {
+        WindowTheme.Attach(this);
         Text="Rewind PC"; Font=new Font("Segoe UI",10); Size=new Size(880,620); MinimumSize=new Size(690,460); StartPosition=FormStartPosition.CenterScreen;
         var panel=new TableLayoutPanel {Dock=DockStyle.Fill, Padding=new Padding(20),ColumnCount=1,RowCount=7};
         Controls.Add(panel);
@@ -46,13 +47,15 @@ class Rewind : Form {
         foreach(var b in new[]{choose,scan,save}) {b.AutoSize=true;b.Padding=new Padding(6);buttons.Controls.Add(b);}
         scan.Enabled=save.Enabled=false;
         var premium=Ui.Row(panel);
-        Ui.Button(premium,"Sauvegardes et coupable",delegate {
-            if(!Unlocked())return;
+        Ui.Button(premium,"Sauvegardes",delegate {
             if(root==null){status.Text="Choisis d’abord le dossier du jeu.";return;}
             using(var f=new SavesForm(root))f.ShowDialog(this);});
         Ui.Button(premium,"Conflits de mods",delegate {if(Unlocked()) using(var f=new ConflictsForm())f.ShowDialog(this);});
         activate=Ui.Button(premium,"Activer Premium",delegate {using(var f=new ActivationForm())f.ShowDialog(this);RefreshPremium();});
         RefreshPremium();
+        refresh.Tick+=delegate {RefreshPremium();CheckPremium();};
+        Shown+=delegate {refresh.Start();CheckPremium();};
+        FormClosed+=delegate {refresh.Stop();refresh.Dispose();};
         status.AutoSize=true;panel.Controls.Add(status);
         var rows=new List<string[]>();
         report.VirtualMode=true;
@@ -71,9 +74,36 @@ class Rewind : Form {
             var r=(Result)e.Result; rows=r.Rows;report.VirtualListSize=rows.Count;report.Invalidate(); status.Text=r.Summary;
         };
     }
+    // L'interface suit l'expiration sans envoyer de requête à chaque seconde.
+    readonly System.Windows.Forms.Timer refresh=new System.Windows.Forms.Timer {Interval=1000};
+    bool checking;
+    readonly Stopwatch lastCheck = new Stopwatch();
+    void CheckPremium() {
+        if(checking || !Licensing.NeedsRefresh || (lastCheck.IsRunning && lastCheck.ElapsedMilliseconds < 45000))return;
+        if(!Licensing.HasKeyFile && !Licensing.Active) { lastCheck.Restart(); return; }
+        checking=true;
+        RefreshPremium();
+        var worker=new BackgroundWorker();
+        worker.DoWork+=delegate {Licensing.Recheck();};
+        worker.RunWorkerCompleted+=(s,e)=> {
+            worker.Dispose();
+            if(IsDisposed||Disposing)return;
+            lastCheck.Restart();
+            checking=false;
+            if(e.Error!=null && !Licensing.Active && !this.worker.IsBusy)
+                status.Text="Vérification Premium indisponible. Standard reste accessible.";
+            RefreshPremium();
+        };
+        worker.RunWorkerAsync();
+    }
     Button activate;
-    void RefreshPremium() {activate.Text=Licensing.Active?"Premium activé ✓":"Activer Premium";activate.Enabled=!Licensing.Active;}
+    void RefreshPremium() {
+        bool ok=Licensing.Active;
+        activate.Text=ok?"Premium activé ✓":checking?"Vérification…":"Activer Premium";
+        activate.Enabled=!ok&&!checking;
+    }
     bool Unlocked() {
+        if(checking&&!Licensing.Active){status.Text="Vérification de ta clé en cours…";return false;}
         if(!Licensing.Active) using(var f=new ActivationForm())f.ShowDialog(this);
         RefreshPremium();return Licensing.Active;
     }
@@ -149,10 +179,49 @@ class Rewind : Form {
             bool first;using(var mutex=new Mutex(true,"RewindPC",out first)) {
                 if(!first){MessageBox.Show("Rewind est déjà ouvert.","Rewind PC");return;}
                 Recover();
-                ThreadPool.QueueUserWorkItem(delegate {try {Licensing.Recheck();}catch(Exception){}});
                 Application.Run(new Rewind());
             }
         }
         catch(Exception e){MessageBox.Show(e.Message,"Rewind PC",MessageBoxButtons.OK,MessageBoxIcon.Error);}
+    }
+}
+
+// Conserve le cadre et les boutons natifs (déplacement, redimensionnement et ancrage).
+// Ces deux clients sont distribués et compilés séparément avec leurs listes de sources existantes.
+internal static class WindowTheme {
+    const int DarkMode=20, BorderColor=34, CaptionColor=35, TextColor=36;
+    const int DefaultColor=-1; // DWMWA_COLOR_DEFAULT
+    [System.Runtime.InteropServices.DllImport("dwmapi.dll",ExactSpelling=true)]
+    static extern int DwmSetWindowAttribute(IntPtr hwnd,int attribute,ref int value,int size);
+
+    // DWM attend un COLORREF, dont les composantes sont dans l'ordre BGR.
+    static int NativeColor(int rgb) {
+        return ColorTranslator.ToWin32(Color.FromArgb(255,(rgb>>16)&255,(rgb>>8)&255,rgb&255));
+    }
+    internal static void Apply(bool active,bool highContrast,Func<int,int,int> set) {
+        set(DarkMode,highContrast ? 0 : 1);
+        // Les couleurs personnalisées peuvent être indisponibles sur les anciennes versions.
+        if(set(CaptionColor, highContrast ? DefaultColor : NativeColor(0x141414)) < 0)return;
+        set(TextColor, highContrast ? DefaultColor : NativeColor(active ? 0xff8953 : 0xb9b5b0));
+        set(BorderColor, highContrast ? DefaultColor : NativeColor(active ? 0xff692c : 0x563323));
+    }
+    internal static void Attach(Form form) {
+        if(Environment.OSVersion.Platform!=PlatformID.Win32NT)return;
+        bool active=false;
+        Action paint=delegate {
+            if(!form.IsHandleCreated || form.IsDisposed || form.Disposing)return;
+            try {
+                IntPtr hwnd=form.Handle;
+                Apply(active,SystemInformation.HighContrast,(attribute,value)=>
+                    DwmSetWindowAttribute(hwnd,attribute,ref value,sizeof(int)));
+            } catch(DllNotFoundException) {
+                // Sans DWM, Windows garde son cadre standard.
+            } catch(EntryPointNotFoundException) {}
+        };
+        form.HandleCreated+=delegate { paint(); };
+        form.Activated+=delegate { active=true;paint(); };
+        form.Deactivate+=delegate { active=false;paint(); };
+        form.SystemColorsChanged+=delegate { paint(); };
+        if(form.IsHandleCreated)paint();
     }
 }

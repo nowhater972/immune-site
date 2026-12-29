@@ -15,6 +15,38 @@ static class PremiumTest {
     }
     static List<Change> Diffs(Save s, string game) { int bad; var c = Saves.Compare(s, game, out bad, null); Check(bad == 0, "lecture complète"); return c; }
 
+    static void Standard(string tmp) {
+        string game = P(tmp, "Essai/Jeu"), other = P(tmp, "Autre jeu");
+        Put(game, "graphismes.ini", "original"); Put(game, "mods/base.txt", "base");
+        Put(other, "graphismes.ini", "autre");
+        Check(!Licensing.Active, "profil Standard isolé");
+        for (int i = 1; i <= 5; i++) Saves.Create(game, "Copie " + i, false, null);
+        var saved = Saves.List(game);
+        Check(saved.Count == 5, "cinq sauvegardes gratuites");
+        bool refused = false;
+        try { Saves.Create(Data.Prefix(game), "En trop", false, null); }
+        catch (IOException e) { refused = e.Message == Saves.LimitMessage; }
+        Check(refused && Saves.List(game).Count == 5 && saved.TrueForAll(s => File.Exists(s.File)), "sixième refusée sans effacer les précédentes");
+        Saves.Create(other, "Autre copie", false, null);
+        Check(Saves.List(other).Count == 1, "limite indépendante par dossier");
+        Saves.Delete(saved[4]);
+        var good = Saves.Create(game, "Avant mod", false, null);
+        Check(Saves.List(game).Count == 5, "emplacement libéré après suppression volontaire");
+        Put(game, "graphismes.ini", "mod"); File.Delete(P(game, "mods/base.txt")); Put(game, "nouveau.txt", "ajout");
+        string before = Snapshot(game);
+        var errors = new List<string>();
+        var all = Diffs(good, game).FindAll(Restore.Possible);
+        Check(all.Count == 2 && Restore.Apply(game, all, errors) == 2 && errors.Count == 0, "restauration groupée Standard");
+        Check(File.ReadAllText(P(game, "graphismes.ini")) == "original" && File.ReadAllText(P(game, "mods/base.txt")) == "base"
+            && File.ReadAllText(P(game, "nouveau.txt")) == "ajout", "les ajouts sont préservés");
+        Check(!Restore.CanUndo(other) && File.ReadAllText(P(other, "graphismes.ini")) == "autre", "deuxième dossier intact");
+        Check(Restore.Undo(game, errors) == 2 && errors.Count == 0 && Snapshot(game) == before, "annulation gratuite et exacte");
+        Restore.Apply(game, Diffs(good, game), errors);
+        Put(game, "graphismes.ini", "édition récente");
+        Restore.Undo(game, errors);
+        Check(errors.Count == 1 && File.ReadAllText(P(game, "graphismes.ini")) == "édition récente", "annulation sans écraser un changement plus récent");
+    }
+
     static int Main(string[] args) {
         if (args.Length == 3 && args[0] == "activate") {
             Data.Home = args[2];
@@ -24,6 +56,7 @@ static class PremiumTest {
         }
         string tmp = Path.Combine(Path.GetTempPath(), "rewind-premium-" + Guid.NewGuid().ToString("N"));
         Data.Home = Path.Combine(tmp, "home");
+        Standard(tmp);
         string game = Path.Combine(tmp, "Mon Jeu");
         Put(game, "game.exe", "exe"); Put(game, "Data/config.ini", "a=1\nb=2\nc=3\n"); Put(game, "Data/base.dat", "base"); Put(game, "Data/same1.txt", "dup"); Put(game, "Data/same2.txt", "dup");
 
@@ -134,6 +167,16 @@ static class PremiumTest {
         var wrong = Licensing.Activate("http://127.0.0.1:1", "rw-abcde-fghjk");
         Check(wrong.Refused && wrong.Message.Contains("code de commande"), "message pour le code de commande");
 
+        Directory.CreateDirectory(Data.Home);
+        string cached=Path.Combine(Data.Home,"license.txt");
+        File.WriteAllText(cached,key);
+        Check(Licensing.SavedKey==key && !Licensing.Active,"clé en attente de vérification");
+        File.WriteAllText(cached,"invalide");
+        Licensing.Recheck();
+        Check(Licensing.SavedKey==null && !Licensing.Active,"absence de droit local");
+        Check(Licensing.LeaseSeconds("VALID 300")==300&&Licensing.LeaseSeconds("VALID 1")==1,"durée vérifiée");
+        foreach(var reply in new[]{"","VALID 301","VALID 0","VALID -1","VALID 2\n","inconnu","VALID 2 suite"})
+            Check(Licensing.LeaseSeconds(reply)==0,"réponse inattendue");
         Directory.Delete(tmp, true);
         Console.WriteLine((checks - failed) + "/" + checks + " vérifications OK");
         return failed == 0 ? 0 : 1;

@@ -114,6 +114,9 @@ sealed class Change {
 
 static class Saves {
     public const long DefaultLimit = 25L * 1024 * 1024;
+    public const int StandardLimit = 5;
+    public const string LimitMessage = "Tu as déjà au moins 5 sauvegardes pour ce jeu. Supprime une ancienne sauvegarde pour libérer une place. Tes fichiers sont conservés.";
+    static readonly object storeLock = new object();
 
     static string Folder(string prefix) { return Path.Combine(Data.Home, "Saves", Data.FolderKey(prefix)); }
     public static string Blob(string hash) { return Path.Combine(Data.Home, "Store", hash.Substring(0, 2), hash); }
@@ -147,8 +150,22 @@ static class Saves {
         } finally { if (File.Exists(temp)) File.Delete(temp); }
     }
 
+    static void CheckLimit(string prefix) {
+        if (Licensing.Active) return;
+        string folder = Folder(prefix);
+        // Comme dans la liste affichée, seuls les fichiers de sauvegarde lisibles comptent.
+        if (Directory.Exists(folder) && Directory.GetFiles(folder, "*.rws").Length >= StandardLimit
+            && List(prefix).Count >= StandardLimit) throw new IOException(LimitMessage);
+    }
+
     public static Save Create(string dir, string name, bool includeLarge, Action<string> progress) {
+        // Évite deux créations simultanées au dernier emplacement et le nettoyage des copies en cours.
+        lock (storeLock) return CreateLocked(dir, name, includeLarge, progress);
+    }
+
+    static Save CreateLocked(string dir, string name, bool includeLarge, Action<string> progress) {
         string prefix = Data.Prefix(dir); CheckFolder(prefix);
+        CheckLimit(prefix);
         int unreadable = 0;
         var files = Data.Walk(prefix, ref unreadable, progress);
         var save = new Save { Name = name, Date = DateTime.Now };
@@ -173,12 +190,20 @@ static class Saves {
             foreach (var e in save.Files.Values)
                 w.WriteLine(Data.B64(e.Rel) + "\t" + e.Hash + "\t" + e.Size + "\t" + (e.Stored ? "1" : "0"));
         }
-        System.IO.File.Move(save.File + ".tmp", save.File);
+        try {
+            // Le droit Premium peut expirer pendant une longue copie.
+            CheckLimit(prefix);
+            System.IO.File.Move(save.File + ".tmp", save.File);
+        } finally { Data.Remove(save.File + ".tmp"); }
         return save;
     }
 
     // Supprime la sauvegarde, puis les copies qu'aucune autre sauvegarde n'utilise.
     public static void Delete(Save save) {
+        lock (storeLock) DeleteLocked(save);
+    }
+
+    static void DeleteLocked(Save save) {
         System.IO.File.Delete(save.File);
         var used = new HashSet<string>();
         string all = Path.Combine(Data.Home, "Saves"), store = Path.Combine(Data.Home, "Store");
@@ -307,8 +332,16 @@ static class Restore {
             string rel = Data.UnB64(a[0]);
             try {
                 string target = Data.Resolve(prefix, rel);
-                if (a[1] != "-") Data.CopyOver(Path.Combine(undo, a[1]), target);
-                else if (File.Exists(target)) {
+                if (a[1] != "-") {
+                    string prior = Path.Combine(undo, a[1]);
+                    if (File.Exists(target)) {
+                        string current = Data.Hash(target);
+                        // Une annulation partielle peut déjà avoir remis ce fichier.
+                        if (current == Data.Hash(prior)) { done++; continue; }
+                        if (current != a[2]) throw new IOException("Modifié depuis la restauration. Le fichier est conservé.");
+                    }
+                    Data.CopyOver(prior, target);
+                } else if (File.Exists(target)) {
                     if (Data.Hash(target) != a[2]) throw new IOException("Modifié depuis la restauration : gardé tel quel.");
                     Data.Remove(target);
                 }
@@ -575,13 +608,39 @@ static class Licensing {
     }
     static string KeyFile { get { return Path.Combine(Data.Home, "license.txt"); } }
 
-    public static bool Active { get { return File.Exists(KeyFile); } }
-    public static string SavedKey { get { return Active ? File.ReadAllText(KeyFile).Trim() : null; } }
+    // La clé enregistrée sert à demander l’accès. Seule une réponse récente du serveur le donne.
+    static readonly object renewal = new object();
+    static readonly System.Diagnostics.Stopwatch age = System.Diagnostics.Stopwatch.StartNew();
+    // Publier les deux échéances en une seule fois, même pendant une lecture en arrière-plan.
+    sealed class Lease {
+        readonly long untilMs, untilUtc;
+        public Lease(long startMs, long startUtc, int seconds) {
+            untilMs = startMs + seconds * 1000L;
+            untilUtc = startUtc + seconds * TimeSpan.TicksPerSecond;
+        }
+        public long RemainingMs {
+            get { return Math.Min(untilMs - age.ElapsedMilliseconds,
+                (untilUtc - DateTime.UtcNow.Ticks) / TimeSpan.TicksPerMillisecond); }
+        }
+    }
+    static volatile Lease current;
+    public static bool Active { get { var grant = current; return grant != null && grant.RemainingMs > 0; } }
+    internal static bool NeedsRefresh {
+        get { var grant = current; return grant == null || grant.RemainingMs <= 120000; }
+    }
+    internal static bool HasKeyFile { get { return File.Exists(KeyFile); } }
+    public static string SavedKey {
+        get {
+            if(!File.Exists(KeyFile) || new FileInfo(KeyFile).Length>128)return null;
+            var saved=File.ReadAllText(KeyFile).Trim();
+            return saved.Length>0 && FindKey(saved)==saved ? saved : null;
+        }
+    }
 
     // Identifiant aléatoire propre à cette installation : aucune information sur le matériel.
     static string Device() {
         string file = Path.Combine(Data.Home, "device.txt");
-        if (File.Exists(file)) { string s = File.ReadAllText(file).Trim(); if (s.Length == 64) return s; }
+        if (File.Exists(file)) { string s = File.ReadAllText(file).Trim(); if (Regex.IsMatch(s, @"\A[a-f0-9]{64}\z")) return s; }
         var bytes = new byte[32];
         using (var random = RandomNumberGenerator.Create()) random.GetBytes(bytes);
         string id = Data.Hex(bytes).ToLowerInvariant();
@@ -592,6 +651,14 @@ static class Licensing {
     public sealed class Reply { public bool Ok, Refused; public string Message; }
 
     public static Reply Activate(string api, string key) {
+        lock(renewal) { return Verify(api,key,true); }
+    }
+    internal static int LeaseSeconds(string raw) {
+        var match=Regex.Match(raw??"", @"\AVALID ([1-9][0-9]{0,2})\z");
+        int n;
+        return match.Success && Int32.TryParse(match.Groups[1].Value,out n) && n<=300 ? n : 0;
+    }
+    static Reply Verify(string api,string key,bool remember) {
         string pasted = (key ?? "").ToUpperInvariant();
         key = FindKey(pasted);
         if (key == null) return new Reply { Refused = true, Message = Regex.IsMatch(pasted, "\\bRW(-[A-Z0-9]{5}){2}\\b")
@@ -599,28 +666,43 @@ static class Licensing {
             : "La clé ressemble à REWIND-XXXX-XXXX-XXXX-XXXX." };
         try {
             ServicePointManager.SecurityProtocol = (SecurityProtocolType)3072; // TLS 1.2
-            var request = (HttpWebRequest)WebRequest.Create(api + "/rewind/activate");
+            if(api!=Api) return new Reply { Message="Serveur de vérification inconnu." };
+            long startMs=age.ElapsedMilliseconds, startUtc=DateTime.UtcNow.Ticks;
+            var request = (HttpWebRequest)WebRequest.Create(Api + "/rewind/lease");
             request.Method = "POST"; request.ContentType = "application/json";
-            request.Timeout = 100000; request.AllowAutoRedirect = false;
+            request.Timeout = 75000; request.ReadWriteTimeout = 15000; request.AllowAutoRedirect = false;
             byte[] body = Encoding.UTF8.GetBytes("{\"key\":\"" + key + "\",\"device\":\"" + Device() + "\"}");
             using (var s = request.GetRequestStream()) s.Write(body, 0, body.Length);
+            int seconds;
             using (var response = (HttpWebResponse)request.GetResponse())
-            using (var reader = new StreamReader(response.GetResponseStream())) {
-                if (response.StatusCode != HttpStatusCode.OK || !Regex.IsMatch(reader.ReadToEnd(), "\"valid\"\\s*:\\s*true"))
+            using (var reader = new StreamReader(response.GetResponseStream(), Encoding.ASCII, false)) {
+                string media = (response.ContentType ?? "").Split(';')[0].Trim();
+                // Même si le serveur ne précise pas la longueur, ne lire qu'une réponse courte.
+                char[] answer = new char[65];
+                if (response.StatusCode != HttpStatusCode.OK || response.ContentLength > 64 ||
+                    !String.Equals(media, "text/plain", StringComparison.OrdinalIgnoreCase) ||
+                    (seconds = LeaseSeconds(new string(answer, 0, reader.ReadBlock(answer, 0, answer.Length)))) == 0)
                     return new Reply { Message = "Réponse inattendue du serveur." };
             }
-            Directory.CreateDirectory(Data.Home); File.WriteAllText(KeyFile, key);
+            var grant = new Lease(startMs, startUtc, seconds);
+            if (grant.RemainingMs <= 0)
+                return new Reply { Message="Vérification expirée. Réessaie." };
+            if(remember){Directory.CreateDirectory(Data.Home); File.WriteAllText(KeyFile, key);}
+            current = grant;
             return new Reply { Ok = true, Message = "Premium activé. Merci !" };
         } catch (WebException e) {
-            var response = e.Response as HttpWebResponse;
-            if (response != null) {
+            using (var response = e.Response as HttpWebResponse) {
+                if (response == null) return new Reply { Message = "Connexion impossible. Vérifie ton accès Internet." };
                 int code = (int)response.StatusCode;
-                string text; using (var reader = new StreamReader(response.GetResponseStream())) text = reader.ReadToEnd();
+                char[] error = new char[1024];
+                string text;
+                using (var reader = new StreamReader(response.GetResponseStream()))
+                    text = new string(error, 0, reader.ReadBlock(error, 0, error.Length));
                 var detail = Regex.Match(text, "\"detail\"\\s*:\\s*\"([^\"\\\\]*)\"");
-                // Seuls les refus de clé comptent : une autre erreur 404 ne doit rien retirer.
+                // Un refus explicite invalide l'accès. Une panne ne le prolonge pas.
                 string why = detail.Success ? detail.Groups[1].Value : "";
-                if ((code == 403 || code == 404) && (why.StartsWith("Clé inconnue") || why.StartsWith("Cette clé")))
-                    return new Reply { Refused = true, Message = why };
+                if (code == 403 || (code == 404 && why.StartsWith("Clé inconnue")))
+                    return new Reply { Refused = true, Message = why.Length > 0 ? why : "Accès Premium refusé." };
             }
             return new Reply { Message = "Serveur injoignable. Vérifie ta connexion et réessaie dans une minute." };
         } catch (IOException e) {
@@ -628,9 +710,12 @@ static class Licensing {
         }
     }
 
-    // Au démarrage : une panne réseau ne retire rien, seul un refus explicite désactive.
+    // Une indisponibilité temporaire ne supprime pas la clé et ne prolonge jamais les droits.
     public static void Recheck() {
-        string key = SavedKey; if (key == null) return;
-        if (Activate(Api, key).Refused) File.Delete(KeyFile);
+        if(!System.Threading.Monitor.TryEnter(renewal))return;
+        try {
+            string key=SavedKey;
+            if(key==null || Verify(Api,key,false).Refused) current = null;
+        } finally {System.Threading.Monitor.Exit(renewal);}
     }
 }

@@ -98,41 +98,6 @@ function initReport() {
   list.hidden = false;
 }
 
-function initGuide() {
-  const widget = document.querySelector('.guide-progress');
-  if (!widget) return;
-  const checks = Array.from(document.querySelectorAll('[data-guide]'));
-  const meter = document.getElementById('progress');
-  const label = document.getElementById('progress-text');
-  const reset = document.getElementById('reset-guide');
-  const key = 'rewind.guide.v1';
-  let saved = [];
-  try {
-    const parsed = JSON.parse(localStorage.getItem(key) || '[]');
-    if (Array.isArray(parsed)) saved = parsed;
-  } catch { /* The checklist also works with browser storage disabled. */ }
-  function update(persist) {
-    const done = checks.filter(c => c.checked).map(c => c.dataset.guide);
-    meter.value = done.length;
-    label.textContent = done.length === checks.length ? (isEn ? 'Guide complete.' : 'Guide terminé.') : done.length + ' / ' + checks.length + (isEn ? ' steps completed' : ' étapes terminées');
-    reset.hidden = !done.length;
-    if (persist) {
-      try { localStorage.setItem(key, JSON.stringify(done)); } catch { /* Session-only progress. */ }
-    }
-  }
-  checks.forEach(c => {
-    c.checked = saved.includes(c.dataset.guide);
-    c.addEventListener('change', () => update(true));
-  });
-  reset.addEventListener('click', () => {
-    checks.forEach(c => { c.checked = false; });
-    update(true);
-    checks[0].focus();
-  });
-  widget.hidden = false;
-  update(false);
-}
-
 function initHelp() {
   const field = document.getElementById('search-help');
   if (!field) return;
@@ -297,7 +262,6 @@ function initCopy() {
 initNavigation();
 initMotion();
 initReport();
-initGuide();
 initHelp();
 initGate();
 initDownloads();

@@ -25,6 +25,7 @@ static class Ui {
         form.Controls.Add(p); return p;
     }
     public static void Setup(Form f, string title, int width, int height) {
+        WindowTheme.Attach(f);
         f.Text = title; f.Font = new Font("Segoe UI", 10); f.Size = new Size(width, height);
         f.MinimumSize = new Size(width * 3 / 4, height * 3 / 4); f.StartPosition = FormStartPosition.CenterParent;
     }
@@ -55,7 +56,7 @@ sealed class ActivationForm : Form {
     public ActivationForm() {
         Ui.Setup(this, "Activer Premium", 560, 300);
         var p = Ui.Panel(this, 0, 0, 0, 100);
-        p.Controls.Add(new Label { AutoSize = true, MaximumSize = new Size(500, 0), Text = "Premium : sauvegardes nommées, restauration, lignes modifiées, conflits de mods et recherche du fichier coupable.\n\nColle la clé reçue sur Discord." });
+        p.Controls.Add(new Label { AutoSize = true, MaximumSize = new Size(500, 0), Text = "Premium inclut les sauvegardes illimitées, la restauration au choix, la comparaison des réglages, les conflits de mods et la recherche du coupable.\n\nColle la clé reçue sur Discord." });
         // Plusieurs lignes acceptées : une case simple ne garderait que la première ligne du message collé.
         var box = new TextBox { Dock = DockStyle.Fill, Multiline = true, Height = 27, MaxLength = 4000, CharacterCasing = CharacterCasing.Upper }; p.Controls.Add(box);
         box.TextChanged += delegate {
@@ -91,6 +92,10 @@ sealed class SavesForm : Form {
     readonly CheckBox large = new CheckBox { Text = "Copier aussi les fichiers de plus de 25 Mo", AutoSize = true };
     readonly ListView list;
     readonly Label status = new Label { AutoSize = true };
+    readonly Label allowance = new Label { AutoSize = true, Margin = new Padding(3, 5, 3, 0) };
+    readonly FlowLayoutPanel premiumTools;
+    readonly Timer accessTimer = new Timer { Interval = 1000 };
+    bool showingPremium;
     readonly BackgroundWorker worker = new BackgroundWorker { WorkerReportsProgress = true };
     readonly List<Control> actions = new List<Control>();
     Func<object> job; Action<object> then;
@@ -99,21 +104,23 @@ sealed class SavesForm : Form {
 
     public SavesForm(string folder) {
         root = folder;
-        Ui.Setup(this, "Premium · Sauvegardes", 940, 640);
-        var p = Ui.Panel(this, 0, 0, 0, 100, 0, 0);
+        Ui.Setup(this, "Rewind PC · Sauvegardes", 940, 640);
+        var p = Ui.Panel(this, 0, 0, 0, 100, 0, 0, 0);
         p.Controls.Add(new Label { Text = root, AutoSize = false, AutoEllipsis = true, Dock = DockStyle.Fill, Height = 24 });
         var top = Ui.Row(p); top.Controls.Add(saves);
         actions.Add(Ui.Button(top, "Comparer", delegate { Compare(); }));
         actions.Add(Ui.Button(top, "Nouvelle sauvegarde", delegate { NewSave(); }));
         actions.Add(Ui.Button(top, "Supprimer", delegate { DeleteSave(); }));
-        var options = Ui.Row(p); options.Controls.Add(large);
-        list = Ui.List(p); list.CheckBoxes = true;
+        var options = Ui.Row(p); options.Controls.Add(large); options.Controls.Add(allowance);
+        list = Ui.List(p);
         list.Columns.Add("État", 110); list.Columns.Add("Fichier", 370); list.Columns.Add("Restauration", 380);
         var bottom = Ui.Row(p);
-        actions.Add(Ui.Button(bottom, "Voir les lignes modifiées", delegate { ShowDiff(); }));
-        actions.Add(Ui.Button(bottom, "Restaurer les fichiers cochés", delegate { RestoreChecked(); }));
+        actions.Add(Ui.Button(bottom, "Tout restaurer", delegate { RestoreFiles(false); }));
         actions.Add(Ui.Button(bottom, "Annuler la restauration", delegate { UndoRestore(); }));
-        actions.Add(Ui.Button(bottom, "Trouver le coupable", delegate { StartHunt(); }));
+        premiumTools = Ui.Row(p);
+        actions.Add(Ui.Button(premiumTools, "Restaurer les fichiers cochés", delegate { RestoreFiles(true); }));
+        actions.Add(Ui.Button(premiumTools, "Voir les lignes modifiées", delegate { ShowDiff(); }));
+        actions.Add(Ui.Button(premiumTools, "Trouver le coupable", delegate { StartHunt(); }));
         p.Controls.Add(status);
         actions.Add(saves); actions.Add(large);
         worker.DoWork += (s, e) => { e.Result = job(); };
@@ -124,12 +131,39 @@ sealed class SavesForm : Form {
             try { then(e.Result); } catch (Exception ex) { status.Text = ex.Message; Ui.Error(this, ex); }
         };
         FormClosing += (s, e) => { if (worker.IsBusy) { e.Cancel = true; status.Text = "Attends la fin de l’opération en cours."; } };
-        saves.SelectedIndexChanged += delegate { list.Items.Clear(); compared = null; };
+        saves.SelectedIndexChanged += delegate { ClearComparison(); };
         LoadSaves();
+        accessTimer.Tick += delegate {
+            if (showingPremium == Licensing.Active) return;
+            RefreshAccess();
+            if (!worker.IsBusy) status.Text = showingPremium ? "Accès Premium confirmé."
+                : "Mode Standard. Tes sauvegardes restent accessibles. Tu peux tout restaurer et annuler.";
+        };
+        Shown += delegate { accessTimer.Start(); };
+        FormClosed += delegate { accessTimer.Dispose(); };
         status.Text = saves.Items.Count == 0 ? "Fais une « Nouvelle sauvegarde » quand ton jeu marche." : "Choisis une sauvegarde puis « Comparer ».";
     }
 
     void Report(string text) { worker.ReportProgress(0, text); }
+
+    void ClearComparison() {
+        list.Items.Clear(); compared = null; changes.Clear();
+    }
+
+    void RefreshAccess() {
+        bool paid = Licensing.Active;
+        showingPremium = paid;
+        list.CheckBoxes = premiumTools.Visible = paid;
+        allowance.Text = paid ? "Premium · Sauvegardes illimitées"
+            : "Standard · " + saves.Items.Count + " sauvegarde(s) pour ce jeu · Limite de " + Saves.StandardLimit;
+    }
+
+    bool RequirePremium() {
+        if (Licensing.Active) return true;
+        RefreshAccess();
+        status.Text = "Cette fonction nécessite Premium. Tu peux toujours tout restaurer et annuler gratuitement.";
+        return false;
+    }
 
     void Run(Func<object> work, Action<object> done) {
         if (worker.IsBusy) return;
@@ -139,12 +173,17 @@ sealed class SavesForm : Form {
     }
 
     void LoadSaves() {
+        ClearComparison();
         saves.Items.Clear();
         foreach (var s in Saves.List(root)) saves.Items.Add(s);
         if (saves.Items.Count > 0) saves.SelectedIndex = 0;
+        RefreshAccess();
     }
 
     void NewSave() {
+        if (!Licensing.Active && saves.Items.Count >= Saves.StandardLimit) {
+            RefreshAccess(); status.Text = Saves.LimitMessage; return;
+        }
         string name = Ui.Prompt(this, "Nom de la sauvegarde", "Avant mon nouveau mod");
         if (name == null) return;
         bool all = large.Checked;
@@ -162,19 +201,21 @@ sealed class SavesForm : Form {
     void DeleteSave() {
         var save = saves.SelectedItem as Save;
         if (save == null || !Ui.Ask(this, "Supprimer la sauvegarde « " + save.Name + " » ? Les fichiers du jeu ne sont pas touchés.")) return;
-        Run(() => { Saves.Delete(save); return null; }, o => { list.Items.Clear(); compared = null; LoadSaves(); status.Text = "Sauvegarde supprimée."; });
+        Run(() => { Saves.Delete(save); return null; }, o => { LoadSaves(); status.Text = "Sauvegarde supprimée."; });
     }
 
     void Compare() {
         var save = saves.SelectedItem as Save;
         if (save == null) { status.Text = "Crée d’abord une sauvegarde."; return; }
+        ClearComparison();
+        RefreshAccess();
         int unreadable = 0;
         Run(() => Saves.Compare(save, root, out unreadable, Report), o => {
             compared = save; changes = (List<Change>)o;
             list.BeginUpdate(); list.Items.Clear();
             foreach (var c in changes) {
                 if (list.Items.Count >= 3000) break;
-                string how = c.Kind == Kind.Added ? "Absent de la sauvegarde" : Restore.Possible(c) ? "Possible" : "Non copié (fichier trop gros)";
+                string how = c.Kind == Kind.Added ? "Ajout conservé" : Restore.Possible(c) ? "Possible" : "Copie indisponible";
                 list.Items.Add(new ListViewItem(new[] { c.Kind == Kind.Added ? "Ajouté" : c.Kind == Kind.Modified ? "Modifié" : "Manquant", c.Rel, how }) { Tag = c });
             }
             list.EndUpdate();
@@ -185,6 +226,7 @@ sealed class SavesForm : Form {
     }
 
     void ShowDiff() {
+        if (!RequirePremium()) return;
         var item = list.FocusedItem != null && list.FocusedItem.Selected ? list.FocusedItem : null;
         var c = item == null ? null : (Change)item.Tag;
         if (c == null || c.Kind != Kind.Modified) { status.Text = "Clique sur une ligne « Modifié » puis sur ce bouton."; return; }
@@ -199,14 +241,29 @@ sealed class SavesForm : Form {
         } catch (Exception e) { Ui.Error(this, e); }
     }
 
-    void RestoreChecked() {
-        var chosen = new List<Change>();
-        foreach (ListViewItem item in list.CheckedItems) if (Restore.Possible((Change)item.Tag)) chosen.Add((Change)item.Tag);
-        if (chosen.Count == 0) { status.Text = "Coche des fichiers « Modifié » ou « Manquant » restaurables."; return; }
-        if (!Ui.Ask(this, "Le jeu est fermé ? " + chosen.Count + " fichier(s) reviendront à la version de « " + compared.Name + " ». La version actuelle est gardée pour pouvoir annuler.")) return;
+    void RestoreFiles(bool selection) {
+        if (selection && !RequirePremium()) return;
+        if (compared == null || compared != saves.SelectedItem) {
+            status.Text = "Choisis une sauvegarde et clique sur « Comparer » avant de restaurer."; return;
+        }
+        // La liste affichée est limitée à 3 000 lignes. Le groupe utilise la comparaison complète.
+        var chosen = selection ? new List<Change>() : changes.FindAll(Restore.Possible);
+        if (selection) foreach (ListViewItem item in list.CheckedItems)
+            if (Restore.Possible((Change)item.Tag)) chosen.Add((Change)item.Tag);
+        if (chosen.Count == 0) {
+            status.Text = selection ? "Coche les fichiers à restaurer." : "Aucun fichier modifié ou manquant ne peut être restauré."; return;
+        }
+        int skipped = changes.FindAll(c => c.Kind != Kind.Added && !Restore.Possible(c)).Count;
+        string note = !selection && skipped > 0 ? "\n" + skipped + " fichier(s) sans copie seront ignorés." : "";
+        if (!Ui.Ask(this, "Le jeu est fermé ? Remettre " + chosen.Count + " fichier(s) de « " + compared.Name + " » ?"
+            + "\nLes ajouts seront conservés. Tu pourras annuler cette restauration." + note)) return;
+        if (selection && !RequirePremium()) return;
         var failures = new List<string>();
-        Run(() => (object)Restore.Apply(root, chosen, failures), o => {
-            list.Items.Clear();
+        Run(() => {
+            if (selection && !Licensing.Active) throw new IOException("Vérifie ton accès Premium avant la restauration au choix.");
+            return (object)Restore.Apply(root, chosen, failures);
+        }, o => {
+            ClearComparison();
             status.Text = (int)o + " fichier(s) restauré(s).";
             if (failures.Count > 0) MessageBox.Show(this, "Non restaurés :\n" + string.Join("\n", failures.ToArray()), "Rewind PC");
         });
@@ -217,13 +274,14 @@ sealed class SavesForm : Form {
         if (!Ui.Ask(this, "Remettre les fichiers tels qu’ils étaient avant la dernière restauration ? Ferme le jeu avant.")) return;
         var failures = new List<string>();
         Run(() => (object)Restore.Undo(root, failures), o => {
-            list.Items.Clear();
+            ClearComparison();
             status.Text = (int)o + " fichier(s) remis.";
             if (failures.Count > 0) MessageBox.Show(this, "Non remis :\n" + string.Join("\n", failures.ToArray()), "Rewind PC");
         });
     }
 
     void StartHunt() {
+        if (!RequirePremium()) return;
         var save = saves.SelectedItem as Save;
         if (compared == null || compared != save) { status.Text = "Choisis la dernière sauvegarde où le jeu marchait, clique sur « Comparer », puis relance."; return; }
         var testable = Hunt.Testable(changes);
@@ -231,9 +289,10 @@ sealed class SavesForm : Form {
         int skipped = 0; foreach (var c in changes) if (c.Kind != Kind.Added && !Saves.HasCopy(c.Old)) skipped++;
         string note = skipped == 0 ? "" : "\n\n" + skipped + " changement(s) ne pourront pas être testés (gros fichiers non copiés).";
         if (!Ui.Ask(this, "Rewind va mettre de côté des fichiers parmi " + testable.Count + " changements, puis te demander de lancer le jeu. Tout est remis à la fin." + note + "\n\nFerme le jeu, et désactive la mise à jour automatique du lanceur pendant la recherche. Continuer ?")) return;
+        if (!RequirePremium()) return;
         try { using (var f = new HuntForm(new Hunt(root, testable))) f.ShowDialog(this); }
         catch (Exception e) { Ui.Error(this, e); }
-        list.Items.Clear(); compared = null; status.Text = "Recherche terminée.";
+        ClearComparison(); status.Text = "Recherche terminée.";
     }
 }
 
@@ -289,6 +348,11 @@ sealed class HuntForm : Form {
     void Answer(bool ok) { if (started) Try(delegate { hunt.Answer(ok); Display(); }); }
 
     void Try(Action action) {
+        // Ne pas toucher aux fichiers pendant que le jeu est ouvert. Fermer reste toujours possible.
+        if (!Licensing.Active) {
+            text.Text = "Accès Premium à vérifier. Ferme ton jeu, puis clique sur « Arrêter et tout remettre » pour récupérer tes fichiers.";
+            return;
+        }
         works.Enabled = crashes.Enabled = false; Cursor = Cursors.WaitCursor;
         try { action(); }
         catch (Exception e) { Ui.Error(this, e); Close(); return; }
@@ -316,6 +380,7 @@ sealed class ConflictsForm : Form {
         });
         Ui.Button(row, "Retirer", delegate { while (mods.SelectedIndices.Count > 0) mods.Items.RemoveAt(mods.SelectedIndices[0]); });
         Ui.Button(row, "Chercher les conflits", delegate {
+            if (!Licensing.Active) { status.Text = "Vérifie ton accès Premium avant de chercher les conflits."; return; }
             if (mods.Items.Count < 2) { status.Text = "Ajoute au moins deux mods."; return; }
             var paths = new List<string>(); foreach (string m in mods.Items) paths.Add(m);
             try {

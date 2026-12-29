@@ -5,14 +5,15 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#131313">
   <title>Guide de démarrage · Rewind PC</title>
-  <meta name="description" content="Installe Rewind, choisis ton dossier de jeu et crée ta première référence. Un guide pour comparer les fichiers de ton jeu sous Windows.">
+  <meta name="description" content="Suis le test de la bêta 7.8 ou compare les fichiers de ton jeu avec la version officielle de Rewind PC.">
   <link rel="icon" type="image/png" href="/assets/rewind-icon.png">
   <link rel="preload" href="/assets/barlow-condensed.woff" as="font" type="font/woff" crossorigin>
   <link rel="stylesheet" href="/portal.css">
   <link rel="stylesheet" href="/language.css">
+  <link rel="stylesheet" href="/guide.css">
   <script defer src="/language.js"></script>
-  <script defer src="/liens.js"></script>
   <script defer src="/portal.js"></script>
+  <script defer src="/guide.js"></script>
 </head>
 <body class="page-guide">
 <a class="skip" href="#contenu">Aller au contenu</a>
@@ -33,34 +34,239 @@
   </div>
 </header>
 <main id="contenu">
-<section class="inner-hero"><div class="wrap">
-  <p class="eyebrow"><span class="track-icon" aria-hidden="true"></span> Guide de démarrage</p>
-  <h1>Ton premier<br><span class="ink-orange">diagnostic.</span></h1>
-  <p class="lead">Suis les étapes sur ton PC et coche-les au fur et à mesure.</p>
-</div></section>
-<div class="light-section"><div class="wrap guide-layout">
-  <aside class="guide-index">
-    <h2>Dans ce guide</h2>
-    <ol><li><a href="#installation">Installer Rewind</a></li><li><a href="#dossier">Choisir le dossier</a></li><li><a href="#releve">Créer la référence</a></li><li><a href="#analyse">Lire le résultat</a></li></ol>
-    <div class="guide-progress" hidden><label for="progress">Ta progression</label><progress id="progress" max="4" value="0">0 / 4</progress><p id="progress-text" aria-live="polite"></p><button class="reset-button" type="button" id="reset-guide">Recommencer</button></div>
-  </aside>
-  <div class="guide-steps">
-    <article id="installation"><p class="kicker">Étape 01 / 04</p><h2>Installe Rewind.</h2><p>Télécharge <strong>Rewind-Setup.exe</strong> sur ton PC Windows et ouvre-le. Confirme l’installation pour ton compte. Tu trouveras ensuite «&nbsp;Rewind PC&nbsp;» dans le menu Démarrer.</p><a class="text-action" href="/telecharger.html">Accéder au téléchargement <span aria-hidden="true">↗</span></a><label class="step-check"><input type="checkbox" data-guide="installation"> Rewind est installé</label></article>
-    <article id="dossier"><p class="kicker">Étape 02 / 04</p><h2>Choisis le dossier du jeu.</h2><p>Dans Rewind, clique sur <strong>Choisir le dossier</strong>. Sélectionne celui qui contient le fichier de lancement du jeu. Si tu as plusieurs jeux dans la même bibliothèque, ouvre le sous-dossier du jeu à analyser.</p>
-<figure id="fenetre-rewind" class="app-capture">
-  <a href="/assets/rewind-accueil.png" aria-label="Agrandir la capture de Rewind au premier lancement"><img src="/assets/rewind-accueil.png" width="880" height="620" loading="lazy" decoding="async" alt="Fenêtre de Rewind sur Windows avec le bouton « Choisir le dossier »."></a>
-</figure>
-<label class="step-check"><input type="checkbox" data-guide="dossier"> Mon dossier est sélectionné</label></article>
-    <article id="releve"><p class="kicker">Étape 03 / 04</p><h2>Garde un état qui fonctionne.</h2><p>Teste ton jeu avec les mods que tu veux conserver. Ferme-le, puis clique sur <strong>Créer une référence</strong>. Attends le message «&nbsp;Référence enregistrée sur ce PC&nbsp;» avant de modifier ton installation.</p><p>Créer une nouvelle référence pour le même dossier remplace la précédente.</p><label class="step-check"><input type="checkbox" data-guide="releve"> Ma référence est enregistrée</label></article>
-    <article id="analyse"><p class="kicker">Étape 04 / 04</p><h2>Lance une comparaison.</h2><p>Après une mise à jour ou un souci avec un mod, sélectionne le même dossier et clique sur <strong>Analyser</strong>. Lis le chemin et l’explication de chaque écart. Vérifie d’abord les changements qui correspondent au moment où le problème a commencé.</p><a class="text-action" href="/#rapport">Voir un exemple de rapport <span aria-hidden="true">↗</span></a>
-<figure id="capture-rapport" class="app-capture">
-  <a href="/assets/rewind-rapport.png" aria-label="Agrandir la capture du rapport Windows"><img src="/assets/rewind-rapport.png" width="880" height="620" loading="lazy" decoding="async" alt="Rapport de Rewind montrant les fichiers ajoutés, modifiés et manquants après un scan."></a>
-  <figcaption>Dans ce dossier de démonstration, graphismes.ini a été modifié, nouvelle-texture.txt a été ajouté et ancien-mod.txt manque.</figcaption>
-</figure>
-<label class="step-check"><input type="checkbox" data-guide="analyse"> J’ai lu mon rapport</label></article>
+<div class="wrap walkthrough">
+  <div class="guide-head">
+    <div>
+      <p class="eyebrow"><span class="track-icon" aria-hidden="true"></span> Guide de démarrage</p>
+      <h1>Ton premier <span class="ink-orange">scan.</span></h1>
+    </div>
+    <nav class="editions" aria-label="Choisis ta version de Rewind">
+      <a href="#activation" data-version="beta"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3h6m-5 0v7L4 19q-1 2 2 2h12q3 0 2-2l-6-9V3M8 14h8"/></svg>Bêta 7.8</a>
+      <a href="#installation" data-version="stable"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8m-4-4v4"/></svg>Version officielle</a>
+    </nav>
   </div>
-</div></div>
-<section class="wrap end-link"><div><p class="eyebrow">Besoin d’aide&nbsp;?</p><h2>Un doute sur ton scan&nbsp;?</h2></div><a class="button button-outline" href="/aide.html">Ouvrir l’aide <span aria-hidden="true">↗</span></a></section>
+  <section class="path" data-path="beta" aria-label="Bêta 7.8">
+    <h2 class="fallback">Bêta 7.8</h2>
+    <nav class="step-nav" aria-label="Dans ce guide"><a href="#activation"><span>01</span><b>Activation</b></a><a href="#reference"><span>02</span><b>Référence</b></a><a href="#modification"><span>03</span><b>Analyse</b></a><a href="#avis"><span>04</span><b>Avis</b></a></nav>
+    <article id="activation" aria-labelledby="titre-activation">
+      <div class="directions">
+        <h3 id="titre-activation" tabindex="-1">Active ta bêta.</h3>
+        <ol>
+            <li>Extrais le ZIP de la bêta, puis lance <b>Rewind-Setup-Beta.exe</b>.</li>
+            <li>Sur le <a href="https://discord.gg/BEH6RVbSdB" target="_blank" rel="noopener noreferrer">Discord Rewind</a>, envoie <code>/beta</code> sans rien ajouter.</li>
+            <li>Dans Rewind, clique sur « Entrer mon code ». Colle le code reçu en privé et clique sur « Valider le code ».</li>
+        </ol>
+        <p class="hint">Les 24 h commencent quand Rewind valide ton code.</p>
+        <a class="example" href="/beta.html#test">Télécharger la bêta <span aria-hidden="true">↗</span></a>
+      </div>
+      <figure>
+        <a class="shot" data-view href="/assets/rewind-beta-78-fr.png">
+          <span class="caption-bar" aria-hidden="true"><i class="mini-mark"></i>Rewind PC Bêta<i class="window-icons"></i></span>
+          <img width="1280" height="822" src="/assets/rewind-beta-78-fr.png" alt="Écran de départ de la bêta avec le bouton Entrer mon code." fetchpriority="high">
+          <span class="expand"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6"/></svg>Agrandir</span>
+        </a>
+      </figure>
+      <div class="movement">
+        <label><input type="checkbox" data-guide="activation" autocomplete="off">J’ai activé ma bêta</label>
+        <div><a class="button button-main" href="#reference">Étape suivante <span aria-hidden="true">→</span></a></div>
+      </div>
+    </article>
+    <article id="reference" aria-labelledby="titre-reference">
+      <div class="directions">
+        <h3 id="titre-reference" tabindex="-1">Crée ta référence.</h3>
+        <ol>
+            <li>Clique sur « Choisir un dossier ». Dans le ZIP extrait, sélectionne <code>Essai → Jeu</code>.</li>
+            <li>Clique sur « Créer une référence », puis sur « Enregistrer ». Garde le fichier d’origine pour le moment.</li>
+            <li>Attends le message <b>« Étape 1/2 validée »</b>.</li>
+        </ol>
+        <p class="hint">La liste vide est normale. Tu viens d’enregistrer l’état de départ du faux jeu.</p>
+        <a class="example" data-view href="/assets/guide/dossier-fr.png">Voir où choisir le dossier <span aria-hidden="true">↗</span></a>
+      </div>
+      <figure>
+        <a class="shot" data-view href="/assets/guide/reference-fr.png">
+          <span class="caption-bar" aria-hidden="true"><i class="mini-mark"></i>Rewind PC Bêta<i class="window-icons"></i></span>
+          <img width="1280" height="822" src="/assets/guide/reference-fr.png" alt="Référence créée pour Essai → Jeu et première étape validée." loading="lazy">
+          <span class="expand"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6"/></svg>Agrandir</span>
+        </a>
+      </figure>
+      <div class="movement">
+        <label><input type="checkbox" data-guide="reference" autocomplete="off">Ma référence est enregistrée</label>
+        <div><a class="prev" href="#activation">Précédent</a><a class="button button-main" href="#modification">Étape suivante <span aria-hidden="true">→</span></a></div>
+      </div>
+    </article>
+    <article id="modification" aria-labelledby="titre-modification">
+      <div class="directions">
+        <h3 id="titre-modification" tabindex="-1">Repère le changement.</h3>
+        <ol>
+            <li>Dans l’Explorateur Windows, copie <code>graphismes.ini</code> depuis <code>Essai → Mod</code>.</li>
+            <li>Colle-le dans <code>Essai → Jeu</code> et accepte de remplacer le fichier.</li>
+            <li>Clique sur « Relancer l’analyse ». Le rapport doit afficher un seul fichier « Modifié » et le message <b>« Test validé ! »</b></li>
+        </ol>
+        <p class="hint">Reste en ligne pour les deux scans. Attendre 24 h sans valider le test ne suffit pas.</p>
+        <details><summary>Fichier remplacé trop tôt ?</summary><p>Extrais le ZIP dans un nouveau dossier et reprends à la référence avant la fin des 24 h.</p></details>
+      </div>
+      <figure>
+        <a class="shot" data-view href="/assets/guide/analyse-fr.png">
+          <span class="caption-bar" aria-hidden="true"><i class="mini-mark"></i>Rewind PC Bêta<i class="window-icons"></i></span>
+          <img width="1280" height="822" src="/assets/guide/analyse-fr.png" alt="Un seul fichier modifié, graphismes.ini, et le message Test validé." loading="lazy">
+          <span class="expand"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6"/></svg>Agrandir</span>
+        </a>
+      </figure>
+      <div class="movement">
+        <label><input type="checkbox" data-guide="modification" autocomplete="off">J’ai vu « Test validé ! »</label>
+        <div><a class="prev" href="#reference">Précédent</a><a class="button button-main" href="#avis">Étape suivante <span aria-hidden="true">→</span></a></div>
+      </div>
+    </article>
+    <article id="avis" aria-labelledby="titre-avis">
+      <div class="directions">
+        <h3 id="titre-avis" tabindex="-1">Donne ton avis.</h3>
+        <ol>
+            <li>Après les 24 h, envoie <code>/avis</code> sur Discord avec le même compte. Le lien privé reste valable une heure.</li>
+            <li>Réponds aux trois questions sur le test. Un vrai jeu reste facultatif.</li>
+            <li>Le bot te donne ton rôle et t’envoie ta clé avec le lien officiel. Dans la version officielle, clique sur « Activer Premium ».</li>
+        </ol>
+        <p class="hint">Les 30 jours offerts commencent à la validation de ton avis, sans paiement ni renouvellement.</p>
+        <details><summary>Messages privés fermés ?</summary><p>Renvoie /avis sur Discord pour récupérer ta clé et le lien. Si le test n’a pas été validé, signale le souci dans #suggestions-bugs sans partager ton code.</p></details>
+      </div>
+      <figure>
+        <a class="shot" data-view href="/assets/guide/avis-fr.png">
+          <span class="caption-bar" aria-hidden="true"><i class="mini-mark"></i>Rewind PC Bêta<i class="window-icons"></i></span>
+          <img width="1280" height="822" src="/assets/guide/avis-fr.png" alt="Fin de l’essai validé avec le bouton Copier /avis." loading="lazy">
+          <span class="expand"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6"/></svg>Agrandir</span>
+        </a>
+      </figure>
+      <div class="movement">
+        <label><input type="checkbox" data-guide="avis" autocomplete="off">J’ai envoyé mon avis</label>
+        <div><a class="prev" href="#modification">Précédent</a><a class="button button-main" href="#activation"><span aria-hidden="true">↶</span> Revoir le guide</a></div>
+      </div>
+    </article>
+    <div class="completion" hidden>
+      <span role="status"></span>
+      <button type="button" class="reset-progress">Effacer mes coches</button>
+    </div>
+    <details class="tour">
+      <summary>Voir le tutoriel de l’appli</summary>
+      <div class="tour-shots">
+        <a data-view href="/assets/guide/tuto-1-fr.png"><img src="/assets/guide/tuto-1-fr.png" width="1280" height="822" alt="" loading="lazy"><span>01</span> Choisir Essai → Jeu</a>
+        <a data-view href="/assets/guide/tuto-2-fr.png"><img src="/assets/guide/tuto-2-fr.png" width="1280" height="822" alt="" loading="lazy"><span>02</span> Créer la référence</a>
+        <a data-view href="/assets/guide/tuto-3-fr.png"><img src="/assets/guide/tuto-3-fr.png" width="1280" height="822" alt="" loading="lazy"><span>03</span> Remplacer le fichier</a>
+        <a data-view href="/assets/guide/tuto-4-fr.png"><img src="/assets/guide/tuto-4-fr.png" width="1280" height="822" alt="" loading="lazy"><span>04</span> Après les 24 h</a>
+      </div>
+    </details>
+  </section>
+  <section class="path" data-path="stable" aria-label="Version officielle">
+    <h2 class="fallback">Version officielle</h2>
+    <nav class="step-nav" aria-label="Dans ce guide"><a href="#installation"><span>01</span><b>Installation</b></a><a href="#dossier"><span>02</span><b>Dossier</b></a><a href="#releve"><span>03</span><b>Référence</b></a><a href="#analyse"><span>04</span><b>Rapport</b></a></nav>
+    <article id="installation" aria-labelledby="titre-installation">
+      <div class="directions">
+        <h3 id="titre-installation" tabindex="-1">Installe Rewind.</h3>
+        <ol>
+            <li>Télécharge la version officielle sur le PC Windows où se trouve ton jeu.</li>
+            <li>Ouvre <b>Rewind-Setup.exe</b> et confirme l’installation pour ton compte Windows.</li>
+            <li>Pour rouvrir l’application, cherche « Rewind PC » dans le menu Démarrer.</li>
+        </ol>
+        <p class="hint">La version officielle a une interface classique en français. Tu peux commencer sans code Discord.</p>
+        <a class="example" href="/telecharger.html">Accéder au téléchargement <span aria-hidden="true">↗</span></a>
+      </div>
+      <figure>
+        <a class="shot" data-view href="/assets/guide/officiel.png">
+          <span class="caption-bar" aria-hidden="true"><i class="mini-mark"></i>Rewind PC<i class="window-icons"></i></span>
+          <img width="960" height="620" src="/assets/guide/officiel.png" alt="Fenêtre de la version officielle à la première ouverture." loading="lazy">
+          <span class="expand"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6"/></svg>Agrandir</span>
+        </a>
+      </figure>
+      <div class="movement">
+        <label><input type="checkbox" data-guide="installation" autocomplete="off">Rewind est installé</label>
+        <div><a class="button button-main" href="#dossier">Étape suivante <span aria-hidden="true">→</span></a></div>
+      </div>
+    </article>
+    <article id="dossier" aria-labelledby="titre-dossier">
+      <div class="directions">
+        <h3 id="titre-dossier" tabindex="-1">Choisis ton jeu.</h3>
+        <ol>
+            <li>Lance ton jeu pour vérifier qu’il fonctionne, puis ferme-le.</li>
+            <li>Dans Rewind, clique sur « Choisir le dossier ». Sélectionne le dossier qui contient le fichier de lancement du jeu.</li>
+            <li>Vérifie le chemin affiché, par exemple <code>D:\Jeux\Mon RPG</code>.</li>
+        </ol>
+        <p class="hint">Si ta bibliothèque contient plusieurs jeux, ouvre le sous-dossier du jeu à analyser.</p>
+        <details><summary>Jeu déjà en panne ?</summary><p>Tu peux analyser le dossier. Pour voir précisément les changements, il faut une référence créée quand le jeu fonctionnait.</p></details>
+      </div>
+      <figure id="fenetre-rewind">
+        <a class="shot" data-view href="/assets/guide/selection.png">
+          <span class="caption-bar" aria-hidden="true"><i class="mini-mark"></i>Rewind PC<i class="window-icons"></i></span>
+          <img width="960" height="620" src="/assets/guide/selection.png" alt="Chemin du jeu sous le titre Diagnostic et boutons d’analyse disponibles." loading="lazy">
+          <span class="expand"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6"/></svg>Agrandir</span>
+        </a>
+      </figure>
+      <div class="movement">
+        <label><input type="checkbox" data-guide="dossier" autocomplete="off">Mon dossier est sélectionné</label>
+        <div><a class="prev" href="#installation">Précédent</a><a class="button button-main" href="#releve">Étape suivante <span aria-hidden="true">→</span></a></div>
+      </div>
+    </article>
+    <article id="releve" aria-labelledby="titre-releve">
+      <div class="directions">
+        <h3 id="titre-releve" tabindex="-1">Garde un état fiable.</h3>
+        <ol>
+            <li>Avant de modifier le jeu, clique sur « Créer une référence » et confirme.</li>
+            <li>Attends « Référence enregistrée sur ce PC ». Une nouvelle référence remplace la précédente pour ce dossier.</li>
+            <li>Pour pouvoir restaurer tes fichiers, ouvre aussi « Sauvegardes » puis « Nouvelle sauvegarde » avant d’ajouter le mod.</li>
+        </ol>
+        <p class="hint">La référence sert à comparer. La sauvegarde contient les fichiers à restaurer.</p>
+        <details><summary>Quels fichiers sont copiés ?</summary><p>Standard inclut cinq sauvegardes par dossier de jeu. Pour inclure les fichiers de plus de 25 Mo, coche l’option correspondante avant la copie.</p></details>
+      </div>
+      <figure>
+        <a class="shot" data-view href="/assets/guide/releve.png">
+          <span class="caption-bar" aria-hidden="true"><i class="mini-mark"></i>Rewind PC<i class="window-icons"></i></span>
+          <img width="960" height="620" src="/assets/guide/releve.png" alt="Le message de confirmation indique que la référence est enregistrée sur ce PC." loading="lazy">
+          <span class="expand"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6"/></svg>Agrandir</span>
+        </a>
+      </figure>
+      <div class="movement">
+        <label><input type="checkbox" data-guide="releve" autocomplete="off">Ma référence est enregistrée</label>
+        <div><a class="prev" href="#dossier">Précédent</a><a class="button button-main" href="#analyse">Étape suivante <span aria-hidden="true">→</span></a></div>
+      </div>
+    </article>
+    <article id="analyse" aria-labelledby="titre-analyse">
+      <div class="directions">
+        <h3 id="titre-analyse" tabindex="-1">Lis ton rapport.</h3>
+        <ol>
+            <li>Après la mise à jour ou le mod, reprends exactement le même dossier et clique sur « Analyser ».</li>
+            <li>Regarde la colonne « État ». Dans cet exemple, graphismes.ini a changé, nouvelle-texture.txt a été ajouté et ancien-mod.txt manque.</li>
+            <li>Lis le chemin et l’explication de chaque ligne. Vérifie une piste à la fois.</li>
+        </ol>
+        <p class="hint">Si le jeu plante, garde ta référence pour comparer tes prochains essais.</p>
+        <details><summary>Comment restaurer une sauvegarde ?</summary><p>Ferme le jeu. Dans « Sauvegardes », choisis une copie, puis « Comparer » et « Tout restaurer ». Les fichiers ajoutés restent en place. « Annuler la restauration » rétablit l’état précédent.</p></details>
+      </div>
+      <figure id="capture-rapport">
+        <a class="shot" data-view href="/assets/guide/rapport.png">
+          <span class="caption-bar" aria-hidden="true"><i class="mini-mark"></i>Rewind PC<i class="window-icons"></i></span>
+          <img width="960" height="620" src="/assets/guide/rapport.png" alt="Rapport de Rewind montrant les fichiers ajoutés, modifiés et manquants après un scan." loading="lazy">
+          <span class="expand"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6"/></svg>Agrandir</span>
+        </a>
+      </figure>
+      <div class="movement">
+        <label><input type="checkbox" data-guide="analyse" autocomplete="off">J’ai lu mon rapport</label>
+        <div><a class="prev" href="#releve">Précédent</a><a class="button button-main" href="#installation"><span aria-hidden="true">↶</span> Revoir le guide</a></div>
+      </div>
+    </article>
+    <div class="completion" hidden>
+      <span role="status"></span>
+      <button type="button" class="reset-progress">Effacer mes coches</button>
+    </div>
+  </section>
+  <div class="guide-help">
+    <p>Les cases servent de pense-bête. Seule l’application peut valider le test.</p>
+    <a href="/aide.html">Besoin d’aide ? <span aria-hidden="true">↗</span></a>
+  </div>
+</div>
+<dialog class="viewer" aria-labelledby="shot-title">
+  <div class="viewer-bar">
+    <b id="shot-title"></b>
+    <button type="button" class="zoom" aria-pressed="false">Zoom</button>
+    <button type="button" class="close" aria-label="Fermer" autofocus>×</button>
+  </div>
+  <div class="pan" tabindex="0"><img alt=""></div>
+</dialog>
 </main>
 <footer class="site-footer">
   <div class="wrap footer-inner">
