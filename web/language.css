@@ -49,3 +49,14 @@ html[lang="en"] .fr-only { display:none; }
   .site-header .header-inner {width:calc(100% - 20px)}
   .site-header .nav-discord img {width:16px;height:16px}
 }
+
+/* Accès aux informations légales depuis les offres, le formulaire et les pages sans pied de page standard. */
+.rewind-legal { display:flex; flex-wrap:wrap; align-items:center; gap:8px 16px; padding:14px 0; font-size:.84rem; line-height:1.55 }
+.rewind-legal a,.review .privacy a,.test-download .beta-terms a { color:inherit; text-decoration:underline; text-underline-offset:3px }
+.rewind-legal a:hover,.review .privacy a:hover { color:#ff965e }
+.legal-tail { border-top:1px solid var(--line); padding-bottom:24px }
+.legal-tail .rewind-legal,.card .rewind-legal { justify-content:center }
+.site-footer .footer-inner nav { row-gap:12px }
+.offer-premium .rewind-legal { padding:0 0 16px; color:#f3efe8 }
+.offer-premium .rewind-legal a:hover { color:#ff965e }
+.win-contact .rewind-legal { width:100%; padding:0 }

@@ -1,0 +1,59 @@
+.law .wrap { max-width:1100px }
+.law .header-inner { justify-content:space-between; gap:10px }
+.law .intro { padding:clamp(38px,6vw,80px) 0 36px }
+.law h1 { margin:20px 0 }
+.law .intro > p:last-child { color:var(--muted); max-width:720px }
+.law .columns { display:grid; grid-template-columns: minmax(210px,1fr) minmax(0,3fr); gap:6%; align-items:start }
+.law nav { position:sticky; top:calc(var(--header-h) + 22px); max-height:calc(100vh - var(--header-h) - 48px); overflow:auto; border-top:3px solid var(--orange) }
+.law nav a { display:flex; align-items:baseline; gap:14px; padding:12px 0; border-bottom:1px solid var(--line); font-size:.88rem }
+.law nav span,.law h2 span { font:700 .85rem/1 var(--mono); color:var(--orange); vertical-align:middle }
+.law section { border-top:1px solid var(--line); padding:28px 0 46px; line-height:1.75; color:#d5d1ca; overflow-wrap:anywhere }
+.law h2 { font:700 clamp(2rem,4vw,3rem)/1.02 var(--display); letter-spacing:-.02em; text-transform:uppercase; color:var(--text); margin-bottom:22px }
+.law h2 span { margin-right:12px }
+.law h3 { margin:30px 0 10px; font-size:1.1rem; color:var(--text); line-height:1.4 }
+.law article p,.law article li { margin-top:12px }
+.law article a, .law footer a { color:#ff965e; text-decoration:underline; text-underline-offset:3px }
+.law nav a:hover { color:var(--orange) }
+.law dl,.law ol { margin:20px 0 }
+.law ol { padding-left:1.35rem }
+.law dt,.law strong { color:var(--text); font-weight:700 }
+.law dt { margin-top:18px }
+.law .highlight { background:#212120; padding:18px 22px; border-left:3px solid #827d76; margin:22px 0 0; font-size:.955rem }
+.law .controls { display:flex; gap:10px; flex-wrap:wrap; margin-top:18px }
+.law .outline { display:inline-block; padding:10px 12px; font-size:.87rem; font-weight:700; color:var(--text); border-radius:4px; background:var(--surface); border:1px solid var(--line) }
+.law .outline:hover { border-color:var(--orange) }
+.law footer { padding:20px 0 60px; border-top:1px solid var(--line); font-size:.88rem; line-height:2; overflow-wrap:anywhere }
+.law footer a { display:inline-block; margin-right:15px }
+@media(max-width:820px) {
+  .law .columns { display:block }
+  .law nav { position:static; max-height:none; margin-bottom:35px; display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:0 12px }
+  .law nav a { font-size:.8rem; gap:7px }
+  .law h1 { font-size:clamp(2.4rem,10vw,4.2rem) }
+  .law section { font-size:.96rem }
+}
+@media print {
+ .law, .law * { color:black !important; background:white !important }
+ .law nav,.law .controls,.law .skip { display:none }
+ .law .columns { display:block }
+ .law header { position:static }
+ .law section { padding:12pt 0 }
+ .law h2,.law h3,.law dt { break-after:avoid }
+}
+.law .header-inner { justify-content:flex-start }
+.law .law-help { margin-left:auto; font-size:.9rem; font-weight:700 }
+.law .law-help:hover { color:var(--orange) }
+.law .intro h1 { overflow-wrap:anywhere }
+.law article a:hover,.law footer a:hover { color:var(--text) }
+.law .outline { min-height:44px }
+.law h2 span { display:inline-block; margin-bottom:5px }
+.law nav a { min-height:44px }
+.law article code { font-size:.94em }
+.law #pref-status { color:var(--text) }
+@media (max-width:510px) {
+  .law nav { display:flex; flex-direction:column }
+  .law nav a { font-size:.89rem; gap:14px }
+  .law h2 { font-size:clamp(1.7rem,7.6vw,2.1rem) }
+  .law h2 span { display:block }
+}
+@media print { .law .rw-language,.law .law-help { display:none } }
+@view-transition { navigation:none }

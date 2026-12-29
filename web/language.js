@@ -16,6 +16,16 @@
   // Original markup is the French fallback. Only translate authored text and labels.
   // Never rewrite hrefs to downloads, input values, order codes, or executable paths.
   const english = {
+    "Mentions légales, conditions et confidentialité | Rewind PC": "Legal notice, terms and privacy | Rewind PC",
+    "Mentions légales": "Legal notice",
+    "CGU": "Terms of use",
+    "Conditions de Premium": "Premium terms",
+    "Informations légales": "Legal information",
+    "Utilisation de mes données": "How my data is used",
+    "Règles de la bêta et du cadeau": "Beta and reward terms",
+    "Tes réponses sont liées à ta participation et transmises à l’équipe sur Discord pour valider le test et améliorer Rewind. Les trois premières réponses sont obligatoires. Le jeu est facultatif. N’ajoute ni code, ni clé, ni information personnelle.": "Your answers are linked to your trial and shared with our team on Discord to validate participation and improve Rewind. The first three answers are required. Naming a game is optional. Do not include codes, keys or personal information.",
+    "Lire la politique de confidentialité": "Read the privacy policy",
+    "En mode test, tu ne souscris aucun abonnement payant. Le cadeau de la bêta prend fin automatiquement.": "Test mode does not start a paid subscription. The beta gift ends automatically.",
     "Rewind n’est pas signé. Windows peut afficher « Éditeur inconnu ».": "Rewind is unsigned. Windows may show “Unknown publisher”.",
     "Garde tes protections activées.": "Keep your protections on.",
     "Comprendre l’alerte et vérifier le fichier": "Understand the warning and check the file",
